@@ -263,6 +263,17 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
  </form>
 </div></div>
 
+  <!-- AI Generation Loading Modal -->
+<div class="modal" id="genModal" hidden role="dialog" aria-modal="true" aria-labelledby="genModalT">
+  <div class="sheet" style="text-align:center;max-width:440px">
+    <div style="width:46px;height:46px;border:4px solid var(--bd);border-top-color:var(--amber);border-radius:50%;margin:0 auto 1rem;animation:sp .8s linear infinite"></div>
+    <h2 id="genModalT">Preparing Your Exam</h2>
+    <p id="genStep" class="muted" style="margin:.4rem 0 .9rem">Checking shared question bank for unseen items...</p>
+    <div class="prog" style="height:12px;margin:.6rem 0"><i id="genBar" style="width:12%"></i></div>
+    <p id="genCount" class="mono" style="font-weight:700;color:var(--hd);margin:.5rem 0 0">0 / 0 items ready</p>
+  </div>
+</div>
+
 <!-- Specialization Required Picker Modal -->
 <div class="modal" id="specModal" hidden role="dialog" aria-modal="true" aria-labelledby="specModalT"><div class="sheet">
  <button class="x" data-close-spec aria-label="Close dialog">&times;</button>
@@ -411,7 +422,15 @@ g6:function(){var n=rnd([8,10,12,15]),U0=ri(Math.ceil(n*.6),n),L=ri(1,Math.max(1
 var GENS=[['g1','GenEd','Mathematics in the Modern World',''],['g2','GenEd','Mathematics in the Modern World',''],['g5','ProfEd','Assessment in Learning',''],['g6','ProfEd','Assessment in Learning',''],['g3','Spec','Mathematics','Plane & Solid Geometry'],['g4','Spec','Mathematics','Probability & Statistics']];
 function prep(r){var od=shuf([0,1,2,3]);return Object.assign({},r,{o:od.map(function(i){return r.o[i]}),x:od.map(function(i){return r.x[i]}),a:od.indexOf(r.a),raw:r})}
 
-/* ---------- AI Question Pool Cache (Reuse 15-20% of previous AI questions) ---------- */
+/* ---------- Shared Question Bank & Loading Screen ---------- */
+function setGenModal(show,step,pct,countTxt){
+  var m=$('#genModal');if(!m)return;
+  m.hidden=!show;
+  document.body.classList.toggle('lock',!!show);
+  if(step&&$('#genStep'))$('#genStep').textContent=step;
+  if(pct!=null&&$('#genBar'))$('#genBar').style.width=Math.max(5,Math.min(100,pct))+'%';
+  if(countTxt&&$('#genCount'))$('#genCount').textContent=countTxt;
+}
 function getAIPool(){return lsg('ai_pool_v1',[])}
 function saveToAIPool(items){
   if(!items||!items.length)return;
@@ -421,26 +440,31 @@ function saveToAIPool(items){
     var k=it.q.toLowerCase().trim();
     if(!seen[k]){seen[k]=1;pool.unshift(it)}
   });
-  lss('ai_pool_v1',pool.slice(0,600));
+  lss('ai_pool_v1',pool.slice(0,800));
+  if(window.LEPT_FB&&window.LEPT_FB.saveBankItems){
+    window.LEPT_FB.saveBankItems(items).catch(function(e){console.warn('Bank sync skipped',e)});
+  }
 }
-function sampleCachedAI(track,area,sub,count){
-  if(count<=0)return [];
-  var pool=getAIPool().filter(function(it){
-    if(it.track!==track)return false;
-    if(area&&it.area!==area)return false;
-    if(sub&&it.sub&&it.sub!==sub)return false;
-    return true;
+async function pullSharedBank(track,area,sub,need){
+  if(need<=0)return [];
+  var localPool=getAIPool(),cloudPool=[];
+  if(window.LEPT_FB&&window.LEPT_FB.getBankItems){
+    try{cloudPool=await window.LEPT_FB.getBankItems(track,area,300)}catch(e){console.warn('Cloud bank read skipped',e)}
+  }
+  var merged=[],seenStem={};
+  cloudPool.concat(localPool).forEach(function(it){
+    if(!it||!it.q||it.track!==track)return;
+    if(area&&it.area!==area)return;
+    if(sub&&it.sub&&it.sub!==sub)return;
+    var k=it.q.toLowerCase().trim();
+    if(!seenStem[k]){seenStem[k]=1;merged.push(it)}
   });
-  if(!pool.length)return [];
-  // Prefer unseen items first, then older seen items
-  var unseen=shuf(pool.filter(function(it){return !(S&&S.seen[it.id])}));
-  var seen=shuf(pool.filter(function(it){return S&&S.seen[it.id]}));
-  return unseen.concat(seen).slice(0,count).map(function(it){
-    return Object.assign({},it,{mode:'AI Bank (Reviewed)'});
+  var unseen=shuf(merged.filter(function(it){return !(S&&S.seen[it.id])}));
+  return unseen.slice(0,need).map(function(it){
+    return Object.assign({},it,{mode:'Shared Question Bank'});
   });
 }
 
-/* ---------- Smart Batched AI Generator ---------- */
 async function fetchAIBatch(opts){
   var track=opts.track,area=opts.area,sub=opts.sub||'',n=opts.n||10;
   var areaPrompt=area
@@ -448,7 +472,7 @@ async function fetchAIBatch(opts){
     : ('Cover official PRC '+TRN[track]+' areas: '+(AREAS[track]||[]).join(', '));
   var notes=opts.notesText?'\nBase strictly on these notes:\n'+opts.notesText.slice(0,10000):'';
   var avoid=opts.avoidStems&&opts.avoidStems.length
-    ? '\nDo NOT repeat these topics/stems:\n- '+opts.avoidStems.slice(-10).map(function(s){return s.slice(0,75)}).join('\n- ')
+    ? '\nDo NOT repeat these topics/stems:\n- '+opts.avoidStems.slice(-12).map(function(s){return s.slice(0,75)}).join('\n- ')
     : '';
   var prompt='Write '+n+' Philippine LEPT multiple-choice items. Track: '+track+'. '+areaPrompt+'.'+notes+avoid+'\n'
    +'Return ONLY a JSON array of '+n+' objects:\n'
@@ -472,9 +496,9 @@ async function fetchAIBatch(opts){
     if(!parsed)throw _e;
   }
   if(!Array.isArray(parsed))throw new Error('Invalid response format');
-  var out=parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it,idx){
+  var out=parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it){
    return {
-    id:'ai'+hsh(it.q+'|'+idx+'|'+Date.now()),
+    id:'ai'+hsh(it.q.toLowerCase().trim()),
     track:track,
     area:area||String(it.area||TRN[track]),
     sub:sub||String(it.sub||''),
@@ -493,82 +517,91 @@ async function fetchAIBatch(opts){
   return out;
 }
 
-/* Smart Batched Orchestrator: fast 10-item waves + guaranteed 100% completion */
+/* Full-screen Loading + Shared Bank First + Fast Parallel AI Generation */
 async function startSmartBatchedAIQuiz(opts){
   if(!U){openAuth('signup');return}
   var totalTarget=opts.n||10;
-  var reuseCap=totalTarget>=6?Math.max(1,Math.round(totalTarget*0.18)):0;
-  var reused=opts.notesText?[]:sampleCachedAI(opts.track,opts.area,opts.sub,reuseCap);
-  var BATCH_SIZE=10;
+  setGenModal(true,'Checking shared question bank for unseen items...',12,'0 / '+totalTarget+' items ready');
 
-  var initialItems=reused.slice();
-  var firstNeed=Math.min(BATCH_SIZE,Math.max(0,totalTarget-initialItems.length));
-
-  if(firstNeed>0){
-    var b1=await fetchAIBatch(Object.assign({},opts,{n:firstNeed,avoidStems:initialItems.map(function(x){return x.q})}));
-    initialItems=shuf(initialItems.concat(b1));
-  }
-  if(!initialItems.length)throw new Error('No items returned');
-
-  var stillNeeded=Math.max(0,totalTarget-initialItems.length);
-  var estTotal=1+Math.ceil(stillNeeded/BATCH_SIZE);
-  var genState={active:stillNeeded>0,done:1,total:estTotal,target:totalTarget};
-
-  startQuiz({
-    mode:opts.mode||'practice',
-    raw:initialItems,
-    n:totalTarget,
-    sel:opts.sel||{track:opts.track},
-    customMins:opts.customMins,
-    boardMeta:opts.boardMeta,
-    batchState:genState
-  });
-
-  if(stillNeeded>0){
-    (async function(){
-      var quizRef=Q,attempts=0,maxAttempts=20;
-      while(Q&&Q===quizRef&&!Q.fin&&Q.items.length<totalTarget&&attempts<maxAttempts){
-        attempts++;
-        var rem=totalTarget-Q.items.length;
-        // Request slightly more than rem (+2 buffer) on small remainders so duplicates never leave us short
-        var waveSizes=[];
-        var tempRem=rem<=8?Math.min(10,rem+2):rem;
-        while(tempRem>0&&waveSizes.length<3){
-          var take=Math.min(BATCH_SIZE,tempRem);
-          waveSizes.push(take);
-          tempRem-=take;
+  try{
+    var collected=[];
+    var seenStem={};
+    function addUnique(list){
+      (list||[]).forEach(function(it){
+        var k=it.q.toLowerCase().trim();
+        if(collected.length<totalTarget&&!seenStem[k]){
+          seenStem[k]=1;
+          collected.push(it);
         }
-        var existingStems=Q.items.map(function(x){return x.q});
-        var results=await Promise.allSettled(waveSizes.map(function(sz){
-          return fetchAIBatch(Object.assign({},opts,{n:sz,avoidStems:existingStems}));
-        }));
-        if(!Q||Q!==quizRef||Q.fin)break;
-        var seenSet={};
-        Q.items.forEach(function(x){seenSet[x.q.toLowerCase().trim()]=1});
-        results.forEach(function(r){
-          if(r.status==='fulfilled'&&Array.isArray(r.value)){
-            r.value.map(prep).forEach(function(item){
-              var k=item.q.toLowerCase().trim();
-              if(Q.items.length<totalTarget&&!seenSet[k]){
-                seenSet[k]=1;
-                Q.items.push(item);
-              }
-            });
-          }
-        });
-        genState.done=Math.min(genState.total,1+Math.ceil((Q.items.length-initialItems.length)/BATCH_SIZE));
-        if(Q.items.length>=totalTarget)genState.active=false;
-        if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
+      });
+    }
+
+    // 1. Pull unseen items from shared Firestore + local bank first (instant!)
+    if(!opts.notesText){
+      var bankItems=await pullSharedBank(opts.track,opts.area,opts.sub,totalTarget);
+      addUnique(bankItems);
+      setGenModal(true,
+        collected.length>=totalTarget?'Loaded '+collected.length+' fresh items from Shared Bank!':'Found '+collected.length+' unseen bank items. Generating remaining '+(totalTarget-collected.length)+' with AI...',
+        Math.max(18,Math.round(collected.length/totalTarget*100)),
+        collected.length+' / '+totalTarget+' items ready'
+      );
+    }
+
+    // 2. Generate any remaining shortage with Gemini AI in fast parallel waves
+    var BATCH_SIZE=12,attempts=0,maxAttempts=16;
+    while(collected.length<totalTarget&&attempts<maxAttempts){
+      attempts++;
+      var rem=totalTarget-collected.length;
+      var waveSizes=[];
+      var tempRem=rem<=8?Math.min(12,rem+2):rem;
+      while(tempRem>0&&waveSizes.length<3){
+        var take=Math.min(BATCH_SIZE,tempRem);
+        waveSizes.push(take);
+        tempRem-=take;
       }
-      // Final safety net: if still short by 1-2 items after retries, top up from cached/built-in items so count is ALWAYS exact
-      if(Q&&Q===quizRef&&!Q.fin&&Q.items.length<totalTarget){
-        var shortfall=totalTarget-Q.items.length;
-        var pad=build(opts.sel||{track:opts.track,areas:AREAS[opts.track]||[],subs:[]},shortfall,true);
-        pad.forEach(function(item){if(Q.items.length<totalTarget)Q.items.push(item)});
+      var existingStems=collected.map(function(x){return x.q});
+      var results=await Promise.allSettled(waveSizes.map(function(sz){
+        return fetchAIBatch(Object.assign({},opts,{n:sz,avoidStems:existingStems}));
+      }));
+      var gotAny=false;
+      results.forEach(function(r){
+        if(r.status==='fulfilled'&&Array.isArray(r.value)&&r.value.length){
+          gotAny=true;
+          addUnique(r.value);
+        }
+      });
+      if(!gotAny&&collected.length===0){
+        var firstErr=results.find(function(r){return r.status==='rejected'});
+        throw new Error(firstErr?firstErr.reason.message:'AI returned no items');
       }
-      genState.active=false;
-      if(Q===quizRef&&!$('#v-quiz').hidden&&!Q.fin)renderQ();
-    })();
+      setGenModal(true,
+        'Generating remaining items with AI (Wave '+attempts+')...',
+        Math.round(collected.length/totalTarget*100),
+        collected.length+' / '+totalTarget+' items ready'
+      );
+    }
+
+    // 3. Safety net if 1-2 items short
+    if(collected.length<totalTarget){
+      var pad=build(opts.sel||{track:opts.track,areas:AREAS[opts.track]||[],subs:[]},totalTarget-collected.length,true);
+      addUnique(pad.map(function(p){return p.raw||p}));
+    }
+
+    setGenModal(false);
+    if(!collected.length)throw new Error('No items available');
+
+    startQuiz({
+      mode:opts.mode||'practice',
+      raw:shuf(collected),
+      n:totalTarget,
+      sel:opts.sel||{track:opts.track},
+      customMins:opts.customMins,
+      boardMeta:opts.boardMeta,
+      batchState:null
+    });
+  }catch(err){
+    setGenModal(false);
+    throw err;
   }
 }
 
@@ -1264,8 +1297,23 @@ try{
   getUser:async uid=>{const s=await getDoc(doc(db,'users',uid));return s.exists()?s.data():null},
   putUser:(uid,data)=>setDoc(doc(db,'users',uid),data),
   putLB:(uid,data)=>setDoc(doc(db,'leaderboard',uid),{...data,updatedAt:serverTimestamp()}),
-  topLB:async per=>{const s=await getDocs(query(collection(db,'leaderboard'),orderBy(per==='weekly'?'weekXp':'xp','desc'),limit(100)));return s.docs.map(d=>({id:d.id,...d.data()}))}
+  topLB:async per=>{const s=await getDocs(query(collection(db,'leaderboard'),orderBy(per==='weekly'?'weekXp':'xp','desc'),limit(100)));return s.docs.map(d=>({id:d.id,...d.data()}))},
+  saveBankItems:async items=>{
+   for(const it of items){
+    if(!it||!it.id)continue;
+    await setDoc(doc(db,'question_bank',it.id),{
+     id:it.id,track:it.track,area:it.area,sub:it.sub||'',comp:it.comp,
+     lvl:it.lvl,diff:it.diff,q:it.q,o:it.o,a:it.a,why:it.why,x:it.x,
+     createdAt:serverTimestamp()
+    },{merge:true});
+   }
+  },
+  getBankItems:async(track,area,maxTake=200)=>{
+   const s=await getDocs(query(collection(db,'question_bank'),limit(400)));
+   return s.docs.map(d=>d.data()).filter(it=>it&&it.track===track&&(!area||it.area===area)).slice(0,maxTake);
+  }
  };
+
  if(isSignInWithEmailLink(auth,location.href)){const em=localStorage.getItem(LINK_KEY);if(em){try{await signInWithEmailLink(auth,em,location.href);localStorage.removeItem(LINK_KEY);history.replaceState(null,'',location.pathname)}catch(e){console.warn('Email link sign-in failed',e)}}}
  onAuthStateChanged(auth,u=>{if(window.LEPT_HOOK)window.LEPT_HOOK.auth(u)});
 }catch(e){console.warn('Firebase unavailable. Demo Mode stays active.',e)}
