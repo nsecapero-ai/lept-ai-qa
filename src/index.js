@@ -26,8 +26,8 @@ export default {
 
         let errs = [];
 
-        if (env.GEMINI_API_KEY) {
-          const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite"];
+               if (env.GEMINI_API_KEY) {
+          const models = ["gemini-3.8-flash", "gemini-2.5-flash-lite"];
           for (const model of models) {
             const geminiUrl =
               `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
@@ -45,11 +45,20 @@ export default {
               payload.tools = [{ google_search: {} }];
             }
 
-            const gRes = await fetch(geminiUrl, {
+            let gRes = await fetch(geminiUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(payload)
             });
+
+            if (gRes.status === 429) {
+              await new Promise((r) => setTimeout(r, 2500));
+              gRes = await fetch(geminiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              });
+            }
 
             if (gRes.ok) {
               const gData = await gRes.json();
@@ -63,7 +72,7 @@ export default {
               );
             } else {
               const errTxt = await gRes.text();
-              errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 160)}`);
+              errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 140)}`);
             }
           }
         }
