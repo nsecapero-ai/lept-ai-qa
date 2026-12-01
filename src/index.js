@@ -26,84 +26,104 @@ export default {
 
         let errs = [];
 
-        // 1. Primary: Google Gemini 3.8 Flash
+        // 1. Primary: Google Gemini (with automatic 503/429 retry + Lite backup)
         if (env.GEMINI_API_KEY) {
-          const model = "gemini-3.8-flash";
-          const geminiUrl =
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
-            encodeURIComponent(env.GEMINI_API_KEY);
+          const geminiModels = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+          for (const model of geminiModels) {
+            const geminiUrl =
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
+              encodeURIComponent(env.GEMINI_API_KEY);
 
-          const payload = {
-            contents: [{ parts: [{ text: fullPrompt }] }],
-            generationConfig: {
-              temperature: 0.7,
-              maxOutputTokens: 8192
+            const payload = {
+              contents: [{ parts: [{ text: fullPrompt }] }],
+              generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 8192
+              }
+            };
+
+            if (body.useSearch) {
+              payload.tools = [{ google_search: {} }];
             }
-          };
 
-          if (body.useSearch) {
-            payload.tools = [{ google_search: {} }];
-          }
+            let gRes = await fetch(geminiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
 
-          const gRes = await fetch(geminiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
+            if (gRes.status === 503 || gRes.status === 429) {
+              await new Promise((r) => setTimeout(r, 1800));
+              gRes = await fetch(geminiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+              });
+            }
 
-          if (gRes.ok) {
-            const gData = await gRes.json();
-            const rawText =
-              gData?.candidates?.[0]?.content?.parts
-                ?.map((p) => p.text || "")
-                .join("") || "[]";
-            return jsonResponse(
-              { text: salvageJsonArray(rawText), model },
-              200
-            );
-          } else {
-            const errTxt = await gRes.text();
-            errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 120)}`);
+            if (gRes.ok) {
+              const gData = await gRes.json();
+              const rawText =
+                gData?.candidates?.[0]?.content?.parts
+                  ?.map((p) => p.text || "")
+                  .join("") || "[]";
+              return jsonResponse(
+                { text: salvageJsonArray(rawText), model },
+                200
+              );
+            } else {
+              const errTxt = await gRes.text();
+              errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 110)}`);
+            }
           }
         }
 
-        // 2. High-Speed Free Fallback: Groq Llama 3.3 70B (14,400 req/day free)
+        // 2. High-Speed Free Fallback: Groq Production Models
         if (env.GROQ_API_KEY) {
-          const groqRes = await fetch(
-            "https://api.groq.com/openai/v1/chat/completions",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${env.GROQ_API_KEY}`
-              },
-              body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
-                messages: [
-                  {
-                    role: "system",
-                    content:
-                      "You write accurate Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array."
-                  },
-                  { role: "user", content: fullPrompt }
-                ],
-                temperature: 0.65,
-                max_tokens: 6000
-              })
-            }
-          );
-
-          if (groqRes.ok) {
-            const groqData = await groqRes.json();
-            const rawText =
-              groqData?.choices?.[0]?.message?.content || "[]";
-            return jsonResponse(
-              { text: salvageJsonArray(rawText), model: "groq-llama-3.3-70b" },
-              200
+          const groqModels = [
+            "llama-3.1-8b-instant",
+            "openai/gpt-oss-20b",
+            "qwen/qwen3-32b"
+          ];
+          for (const gModel of groqModels) {
+            const groqRes = await fetch(
+              "https://api.groq.com/openai/v1/chat/completions",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${env.GROQ_API_KEY}`
+                },
+                body: JSON.stringify({
+                  model: gModel,
+                  messages: [
+                    {
+                      role: "system",
+                      content:
+                        "You write accurate Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array."
+                    },
+                    { role: "user", content: fullPrompt }
+                  ],
+                  temperature: 0.65,
+                  max_tokens: 6000
+                })
+              }
             );
-          } else {
-            const errTxt = await groqRes.text();
-            errs.push(`Groq (${groqRes.status}): ${errTxt.slice(0, 120)}`);
+
+            if (groqRes.ok) {
+              const groqData = await groqRes.json();
+              const rawText =
+                groqData?.choices?.[0]?.message?.content || "[]";
+              return jsonResponse(
+                { text: salvageJsonArray(rawText), model: `groq-${gModel}` },
+                200
+              );
+            } else {
+              const errTxt = await groqRes.text();
+              errs.push(
+                `Groq ${gModel} (${groqRes.status}): ${errTxt.slice(0, 100)}`
+              );
+            }
           }
         }
 
