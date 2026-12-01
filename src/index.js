@@ -26,57 +26,88 @@ export default {
 
         let errs = [];
 
-               if (env.GEMINI_API_KEY) {
-          const models = ["gemini-3.8-flash", "gemini-2.5-flash-lite"];
-          for (const model of models) {
-            const geminiUrl =
-              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
-              encodeURIComponent(env.GEMINI_API_KEY);
+        // 1. Primary: Google Gemini 3.8 Flash
+        if (env.GEMINI_API_KEY) {
+          const model = "gemini-3.8-flash";
+          const geminiUrl =
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
+            encodeURIComponent(env.GEMINI_API_KEY);
 
-            const payload = {
-              contents: [{ parts: [{ text: fullPrompt }] }],
-              generationConfig: {
-                temperature: 0.7,
-                maxOutputTokens: 8192
-              }
-            };
-
-            if (body.useSearch) {
-              payload.tools = [{ google_search: {} }];
+          const payload = {
+            contents: [{ parts: [{ text: fullPrompt }] }],
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 8192
             }
+          };
 
-            let gRes = await fetch(geminiUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
+          if (body.useSearch) {
+            payload.tools = [{ google_search: {} }];
+          }
 
-            if (gRes.status === 429) {
-              await new Promise((r) => setTimeout(r, 2500));
-              gRes = await fetch(geminiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-              });
-            }
+          const gRes = await fetch(geminiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
 
-            if (gRes.ok) {
-              const gData = await gRes.json();
-              const rawText =
-                gData?.candidates?.[0]?.content?.parts
-                  ?.map((p) => p.text || "")
-                  .join("") || "[]";
-              return jsonResponse(
-                { text: salvageJsonArray(rawText), model },
-                200
-              );
-            } else {
-              const errTxt = await gRes.text();
-              errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 140)}`);
-            }
+          if (gRes.ok) {
+            const gData = await gRes.json();
+            const rawText =
+              gData?.candidates?.[0]?.content?.parts
+                ?.map((p) => p.text || "")
+                .join("") || "[]";
+            return jsonResponse(
+              { text: salvageJsonArray(rawText), model },
+              200
+            );
+          } else {
+            const errTxt = await gRes.text();
+            errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 120)}`);
           }
         }
 
+        // 2. High-Speed Free Fallback: Groq Llama 3.3 70B (14,400 req/day free)
+        if (env.GROQ_API_KEY) {
+          const groqRes = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${env.GROQ_API_KEY}`
+              },
+              body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [
+                  {
+                    role: "system",
+                    content:
+                      "You write accurate Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array."
+                  },
+                  { role: "user", content: fullPrompt }
+                ],
+                temperature: 0.65,
+                max_tokens: 6000
+              })
+            }
+          );
+
+          if (groqRes.ok) {
+            const groqData = await groqRes.json();
+            const rawText =
+              groqData?.choices?.[0]?.message?.content || "[]";
+            return jsonResponse(
+              { text: salvageJsonArray(rawText), model: "groq-llama-3.3-70b" },
+              200
+            );
+          } else {
+            const errTxt = await groqRes.text();
+            errs.push(`Groq (${groqRes.status}): ${errTxt.slice(0, 120)}`);
+          }
+        }
+
+        // 3. Final Fallback: Cloudflare Workers AI
         if (env.AI) {
           try {
             const aiRes = await env.AI.run(
