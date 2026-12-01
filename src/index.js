@@ -28,7 +28,7 @@ export default {
 
         // 1. Try Gemini 2.5 Flash & 2.0 Flash
         if (env.GEMINI_API_KEY) {
-          const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+          const models = ["gemini-3.8-flash", "gemini-2.5-flash"];
           for (const model of models) {
             const geminiUrl =
               `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
