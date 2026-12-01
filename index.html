@@ -487,30 +487,27 @@ async function fetchAIBatch(opts){
   return out;
 }
 
-/* Smart Batched Orchestrator: reuses ~18% cached AI questions + streams batches of 22 items */
+/* Smart Batched Orchestrator: parallel waves + auto top-up retry until exact target count is met */
 async function startSmartBatchedAIQuiz(opts){
   if(!U){openAuth('signup');return}
   var totalTarget=opts.n||10;
-  // Reuse up to 18% from previously generated AI questions (at least 1 if target >= 6 and pool exists)
   var reuseCap=totalTarget>=6?Math.max(1,Math.round(totalTarget*0.18)):0;
   var reused=opts.notesText?[]:sampleCachedAI(opts.track,opts.area,opts.sub,reuseCap);
-  var freshNeeded=Math.max(0,totalTarget-reused.length);
-  var BATCH_SIZE=12;
-  var batchSizes=[];
-  var rem=freshNeeded;
-  while(rem>0){var take=Math.min(BATCH_SIZE,rem);batchSizes.push(take);rem-=take;}
+  var BATCH_SIZE=15;
 
   var initialItems=reused.slice();
-  var firstBatchSize=batchSizes.shift()||0;
+  var firstNeed=Math.min(BATCH_SIZE,Math.max(0,totalTarget-initialItems.length));
 
-  if(firstBatchSize>0){
-    var b1=await fetchAIBatch(Object.assign({},opts,{n:firstBatchSize,avoidStems:initialItems.map(function(x){return x.q})}));
+  if(firstNeed>0){
+    var b1=await fetchAIBatch(Object.assign({},opts,{n:firstNeed,avoidStems:initialItems.map(function(x){return x.q})}));
     initialItems=shuf(initialItems.concat(b1));
   }
   if(!initialItems.length)throw new Error('No items returned');
 
-  var totalBatches=batchSizes.length+1;
-  var genState={active:batchSizes.length>0,done:1,total:totalBatches,target:totalTarget};
+  var stillNeeded=Math.max(0,totalTarget-initialItems.length);
+  var estTotal=1+Math.ceil(stillNeeded/BATCH_SIZE);
+  var genState={active:stillNeeded>0,done:1,total:estTotal,target:totalTarget};
+
   startQuiz({
     mode:opts.mode||'practice',
     raw:initialItems,
@@ -521,30 +518,41 @@ async function startSmartBatchedAIQuiz(opts){
     batchState:genState
   });
 
-  // Stream remaining batches in the background while user is already answering!
-  if(batchSizes.length>0){
+  if(stillNeeded>0){
     (async function(){
-      var quizRef=Q;
-      for(var bIdx=0;bIdx<batchSizes.length;bIdx++){
-        if(!Q||Q!==quizRef||Q.fin)break;
-        try{
-          var nextBatch=await fetchAIBatch(Object.assign({},opts,{
-            n:batchSizes[bIdx],
-            avoidStems:Q.items.map(function(x){return x.q})
-          }));
-          if(!Q||Q!==quizRef||Q.fin)break;
-          nextBatch.map(prep).forEach(function(item){
-            if(Q.items.length<totalTarget)Q.items.push(item);
-          });
-          genState.done++;
-          if(bIdx===batchSizes.length-1)genState.active=false;
-          if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
-        }catch(err){
-          console.warn('Background batch skipped:',err);
-          genState.done++;
-          if(bIdx===batchSizes.length-1)genState.active=false;
-          if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
+      var quizRef=Q,attempts=0,maxAttempts=14;
+      while(Q&&Q===quizRef&&!Q.fin&&Q.items.length<totalTarget&&attempts<maxAttempts){
+        attempts++;
+        var rem=totalTarget-Q.items.length;
+        // Fire up to 3 parallel requests per wave so 50-150 items finish in seconds
+        var waveSizes=[];
+        var tempRem=rem;
+        while(tempRem>0&&waveSizes.length<3){
+          var take=Math.min(BATCH_SIZE,tempRem);
+          waveSizes.push(take);
+          tempRem-=take;
         }
+        var existingStems=Q.items.map(function(x){return x.q});
+        var results=await Promise.allSettled(waveSizes.map(function(sz){
+          return fetchAIBatch(Object.assign({},opts,{n:sz,avoidStems:existingStems}));
+        }));
+        if(!Q||Q!==quizRef||Q.fin)break;
+        var seenSet={};
+        Q.items.forEach(function(x){seenSet[x.q.toLowerCase().trim()]=1});
+        results.forEach(function(r){
+          if(r.status==='fulfilled'&&Array.isArray(r.value)){
+            r.value.map(prep).forEach(function(item){
+              var k=item.q.toLowerCase().trim();
+              if(Q.items.length<totalTarget&&!seenSet[k]){
+                seenSet[k]=1;
+                Q.items.push(item);
+              }
+            });
+          }
+        });
+        genState.done=Math.min(genState.total,1+Math.ceil((Q.items.length-initialItems.length)/BATCH_SIZE));
+        if(Q.items.length>=totalTarget)genState.active=false;
+        if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
       }
       genState.active=false;
       if(Q===quizRef&&!$('#v-quiz').hidden&&!Q.fin)renderQ();
