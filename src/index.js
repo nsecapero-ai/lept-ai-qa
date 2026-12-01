@@ -24,11 +24,10 @@ export default {
           prompt +
           "\n\nRULES: Return ONLY a raw JSON array. Keep 'why' to max 12 words and each 'x' item to max 8 words. Escape internal quotes with \\\". No markdown.";
 
-        let geminiErr = "";
+        let errs = [];
 
-        // 1. Try Gemini 2.5 Flash & 2.0 Flash
         if (env.GEMINI_API_KEY) {
-          const models = ["gemini-3.8-flash", "gemini-2.5-flash"];
+          const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite"];
           for (const model of models) {
             const geminiUrl =
               `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
@@ -44,8 +43,6 @@ export default {
 
             if (body.useSearch) {
               payload.tools = [{ google_search: {} }];
-            } else {
-              payload.generationConfig.responseMimeType = "application/json";
             }
 
             const gRes = await fetch(geminiUrl, {
@@ -66,12 +63,11 @@ export default {
               );
             } else {
               const errTxt = await gRes.text();
-              geminiErr = `${model} (${gRes.status}): ${errTxt.slice(0, 180)}`;
+              errs.push(`${model} (${gRes.status}): ${errTxt.slice(0, 160)}`);
             }
           }
         }
 
-        // 2. Fallback to Cloudflare Workers AI if Gemini failed or key is missing
         if (env.AI) {
           try {
             const aiRes = await env.AI.run(
@@ -103,20 +99,13 @@ export default {
               200
             );
           } catch (aiErr) {
-            return jsonResponse(
-              {
-                error: geminiErr
-                  ? `Gemini failed [${geminiErr}] & Workers AI failed [${aiErr.message}]`
-                  : aiErr.message
-              },
-              502
-            );
+            errs.push(`Workers AI: ${aiErr.message}`);
           }
         }
 
         return jsonResponse(
-          { error: geminiErr || "No AI provider configured." },
-          500
+          { error: errs.join(" | ") || "No AI provider configured." },
+          502
         );
       } catch (err) {
         return jsonResponse(
