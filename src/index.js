@@ -22,9 +22,9 @@ export default {
 
         const fullPrompt =
           prompt +
-          "\n\nCRITICAL: Return ONLY a valid raw JSON array. Keep 'why' and each 'x' trap explanation concise (1 short sentence each). Escape double quotes with \\\". No markdown.";
+          "\n\nRULES: Return ONLY a raw JSON array. Keep 'why' to max 12 words and each 'x' item to max 8 words. Escape internal quotes with \\\". No markdown.";
 
-        // 1. Try Gemini 2.5 Flash first if configured
+        // 1. Gemini 2.5 Flash (if configured)
         if (env.GEMINI_API_KEY) {
           const geminiUrl =
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
@@ -33,7 +33,7 @@ export default {
           const payload = {
             contents: [{ parts: [{ text: fullPrompt }] }],
             generationConfig: {
-              temperature: 0.65,
+              temperature: 0.7,
               maxOutputTokens: 8192,
               responseMimeType: "application/json"
             }
@@ -63,7 +63,7 @@ export default {
           }
         }
 
-        // 2. Fast Cloudflare Workers AI model (3-4x faster for large exam sets)
+        // 2. Fast Cloudflare Workers AI (concise output = 5x faster)
         if (env.AI) {
           const aiRes = await env.AI.run(
             "@cf/meta/llama-3.1-8b-instruct-fast",
@@ -72,12 +72,12 @@ export default {
                 {
                   role: "system",
                   content:
-                    "You are a Philippine LEPT exam writer. Output ONLY a valid JSON array. Keep explanations to 1 crisp sentence. Escape internal double quotes with \\\"."
+                    "You write concise Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array. Max 12 words for 'why' and max 8 words per 'x' trap reason."
                 },
                 { role: "user", content: fullPrompt }
               ],
-              max_tokens: 8192,
-              temperature: 0.6
+              max_tokens: 4096,
+              temperature: 0.65
             }
           );
 
