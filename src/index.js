@@ -2,7 +2,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Handle CORS preflight
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: {
@@ -13,7 +12,6 @@ export default {
       });
     }
 
-    // AI Question Generation Endpoint
     if (url.pathname === "/api/generate" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -24,9 +22,9 @@ export default {
 
         const fullPrompt =
           prompt +
-          "\n\nCRITICAL: Return ONLY a valid raw JSON array. Escape any double quotes inside strings with \\\". Do not wrap in markdown code fences.";
+          "\n\nCRITICAL: Return ONLY a valid raw JSON array. Keep 'why' and each 'x' trap explanation concise (1 short sentence each). Escape double quotes with \\\". No markdown.";
 
-        // 1. Try Gemini API first if GEMINI_API_KEY is configured
+        // 1. Try Gemini 2.5 Flash first if configured
         if (env.GEMINI_API_KEY) {
           const geminiUrl =
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
@@ -65,16 +63,16 @@ export default {
           }
         }
 
-        // 2. Fallback to Cloudflare Workers AI (with 8192 token limit + JSON repair)
+        // 2. Fast Cloudflare Workers AI model (3-4x faster for large exam sets)
         if (env.AI) {
           const aiRes = await env.AI.run(
-            "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "@cf/meta/llama-3.1-8b-instruct-fast",
             {
               messages: [
                 {
                   role: "system",
                   content:
-                    "You are a Philippine LEPT exam item writer. Output ONLY a valid raw JSON array. Escape all double quotes inside strings with \\\" and never include markdown fences."
+                    "You are a Philippine LEPT exam writer. Output ONLY a valid JSON array. Keep explanations to 1 crisp sentence. Escape internal double quotes with \\\"."
                 },
                 { role: "user", content: fullPrompt }
               ],
@@ -91,7 +89,7 @@ export default {
           return jsonResponse(
             {
               text: salvageJsonArray(rawText),
-              model: "workers-ai-llama-3.3-70b"
+              model: "workers-ai-llama-3.1-8b-fast"
             },
             200
           );
@@ -109,7 +107,6 @@ export default {
       }
     }
 
-    // Serve static frontend (index.html)
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }
@@ -129,7 +126,6 @@ function salvageJsonArray(raw) {
     const parsed = JSON.parse(s);
     return Array.isArray(parsed) ? JSON.stringify(parsed) : "[]";
   } catch (_) {
-    // If truncated mid-array, trim back to the last complete '}' object and close ']'
     let cut = s.lastIndexOf("}");
     while (cut > 0) {
       const candidate = s.slice(0, cut + 1) + "]";
