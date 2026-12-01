@@ -445,26 +445,32 @@ async function fetchAIBatch(opts){
   var track=opts.track,area=opts.area,sub=opts.sub||'',n=opts.n||10;
   var areaPrompt=area
     ? ('Area: '+area+(sub?', Sub-area: '+sub:''))
-    : ('Distribute items across all official PRC '+TRN[track]+' areas: '+(AREAS[track]||[]).join(', '));
-  var notes=opts.notesText?'\nBase the questions strictly on these study notes:\n'+opts.notesText.slice(0,12000):'';
+    : ('Cover official PRC '+TRN[track]+' areas: '+(AREAS[track]||[]).join(', '));
+  var notes=opts.notesText?'\nBase strictly on these notes:\n'+opts.notesText.slice(0,10000):'';
   var avoid=opts.avoidStems&&opts.avoidStems.length
-    ? '\nAvoid duplicating these already-generated stems:\n- '+opts.avoidStems.slice(-15).join('\n- ')
+    ? '\nDo NOT repeat these topics/stems:\n- '+opts.avoidStems.slice(-10).map(function(s){return s.slice(0,75)}).join('\n- ')
     : '';
-  var prompt='Generate '+n+' Philippine Licensure Examination for Professional Teachers (LEPT) multiple-choice questions.\n'
-   +'Track: '+track+' ('+(TRN[track]||track)+'). '+areaPrompt+'.\n'
-   +'Align with 2026 PRC BPT Table of Specifications and DepEd MATATAG curriculum. Use realistic classroom/applied scenarios.'+notes+avoid+'\n\n'
-   +'Return ONLY a JSON array of '+n+' objects with these exact keys:\n'
-   +'{"track":"'+track+'","area":"'+(area||'General')+'","sub":"'+sub+'","comp":"'+(area||TRN[track])+(sub?': '+sub:'')+'","lvl":"Remembering|Understanding|Applying|Analyzing|Evaluating","diff":"Easy|Moderate|Hard","mode":"AI Generated","q":"question stem","o":["correct choice","trap 1","trap 2","trap 3"],"a":0,"why":"why option 0 is right","x":["","why trap 1 is wrong","why trap 2 is wrong","why trap 3 is wrong"]}';
+  var prompt='Write '+n+' Philippine LEPT multiple-choice items. Track: '+track+'. '+areaPrompt+'.'+notes+avoid+'\n'
+   +'Return ONLY a JSON array of '+n+' objects:\n'
+   +'{"q":"stem","o":["correct answer","distractor 1","distractor 2","distractor 3"],"why":"1 short sentence why o[0] is right","x":["","why o[1] is wrong","why o[2] is wrong","why o[3] is wrong"],"lvl":"Applying","diff":"Moderate"}';
 
   var res=await fetch('/api/generate',{
    method:'POST',
    headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({prompt:prompt,useSearch:!!opts.useSearch,searchQuery:'PRC LEPT DepEd MATATAG '+(area||TRN[track])+' '+sub})
+   body:JSON.stringify({prompt:prompt,useSearch:!!opts.useSearch})
   });
   var data=await res.json();
   if(!res.ok)throw new Error(data.error||'AI generation failed');
   var clean=String(data.text||'[]').replace(/^```json\s*|```\s*$/g,'').replace(/\\\\circ/g,'\u00b0').replace(/\\circ/g,'\u00b0').trim();
-  var parsed;try{parsed=JSON.parse(clean)}catch(_e){var s0=clean.indexOf('['),cut=clean.lastIndexOf('}');while(s0>=0&&cut>s0&&!parsed){try{var tmp=JSON.parse(clean.slice(s0,cut+1)+']');if(Array.isArray(tmp)&&tmp.length)parsed=tmp}catch(__e){}cut=clean.lastIndexOf('}',cut-1)}if(!parsed)throw _e}
+  var parsed;
+  try{parsed=JSON.parse(clean)}catch(_e){
+    var s0=clean.indexOf('['),cut=clean.lastIndexOf('}');
+    while(s0>=0&&cut>s0&&!parsed){
+      try{var tmp=JSON.parse(clean.slice(s0,cut+1)+']');if(Array.isArray(tmp)&&tmp.length)parsed=tmp}catch(__e){}
+      cut=clean.lastIndexOf('}',cut-1);
+    }
+    if(!parsed)throw _e;
+  }
   if(!Array.isArray(parsed))throw new Error('Invalid response format');
   var out=parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it,idx){
    return {
@@ -480,20 +486,20 @@ async function fetchAIBatch(opts){
     o:it.o.map(String),
     a:0,
     why:String(it.why||''),
-    x:Array.isArray(it.x)&&it.x.length===4?it.x.map(String):['','Incorrect option.','Incorrect option.','Incorrect option.']
+    x:Array.isArray(it.x)&&it.x.length===4?it.x.map(String):['','Incorrect choice.','Incorrect choice.','Incorrect choice.']
    };
   });
   saveToAIPool(out);
   return out;
 }
 
-/* Smart Batched Orchestrator: parallel waves + auto top-up retry until exact target count is met */
+/* Smart Batched Orchestrator: fast 10-item waves + guaranteed 100% completion */
 async function startSmartBatchedAIQuiz(opts){
   if(!U){openAuth('signup');return}
   var totalTarget=opts.n||10;
   var reuseCap=totalTarget>=6?Math.max(1,Math.round(totalTarget*0.18)):0;
   var reused=opts.notesText?[]:sampleCachedAI(opts.track,opts.area,opts.sub,reuseCap);
-  var BATCH_SIZE=15;
+  var BATCH_SIZE=10;
 
   var initialItems=reused.slice();
   var firstNeed=Math.min(BATCH_SIZE,Math.max(0,totalTarget-initialItems.length));
@@ -520,13 +526,13 @@ async function startSmartBatchedAIQuiz(opts){
 
   if(stillNeeded>0){
     (async function(){
-      var quizRef=Q,attempts=0,maxAttempts=14;
+      var quizRef=Q,attempts=0,maxAttempts=20;
       while(Q&&Q===quizRef&&!Q.fin&&Q.items.length<totalTarget&&attempts<maxAttempts){
         attempts++;
         var rem=totalTarget-Q.items.length;
-        // Fire up to 3 parallel requests per wave so 50-150 items finish in seconds
+        // Request slightly more than rem (+2 buffer) on small remainders so duplicates never leave us short
         var waveSizes=[];
-        var tempRem=rem;
+        var tempRem=rem<=8?Math.min(10,rem+2):rem;
         while(tempRem>0&&waveSizes.length<3){
           var take=Math.min(BATCH_SIZE,tempRem);
           waveSizes.push(take);
@@ -553,6 +559,12 @@ async function startSmartBatchedAIQuiz(opts){
         genState.done=Math.min(genState.total,1+Math.ceil((Q.items.length-initialItems.length)/BATCH_SIZE));
         if(Q.items.length>=totalTarget)genState.active=false;
         if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
+      }
+      // Final safety net: if still short by 1-2 items after retries, top up from cached/built-in items so count is ALWAYS exact
+      if(Q&&Q===quizRef&&!Q.fin&&Q.items.length<totalTarget){
+        var shortfall=totalTarget-Q.items.length;
+        var pad=build(opts.sel||{track:opts.track,areas:AREAS[opts.track]||[],subs:[]},shortfall,true);
+        pad.forEach(function(item){if(Q.items.length<totalTarget)Q.items.push(item)});
       }
       genState.active=false;
       if(Q===quizRef&&!$('#v-quiz').hidden&&!Q.fin)renderQ();
