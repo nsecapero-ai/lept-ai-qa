@@ -464,7 +464,7 @@ async function fetchAIBatch(opts){
   var data=await res.json();
   if(!res.ok)throw new Error(data.error||'AI generation failed');
   var clean=String(data.text||'[]').replace(/^```json\s*|```\s*$/g,'').replace(/\\\\circ/g,'\u00b0').replace(/\\circ/g,'\u00b0').trim();
-  var parsed=JSON.parse(clean);
+  var parsed;try{parsed=JSON.parse(clean)}catch(_e){var s0=clean.indexOf('['),cut=clean.lastIndexOf('}');while(s0>=0&&cut>s0&&!parsed){try{var tmp=JSON.parse(clean.slice(s0,cut+1)+']');if(Array.isArray(tmp)&&tmp.length)parsed=tmp}catch(__e){}cut=clean.lastIndexOf('}',cut-1)}if(!parsed)throw _e}
   if(!Array.isArray(parsed))throw new Error('Invalid response format');
   var out=parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it,idx){
    return {
@@ -495,7 +495,7 @@ async function startSmartBatchedAIQuiz(opts){
   var reuseCap=totalTarget>=6?Math.max(1,Math.round(totalTarget*0.18)):0;
   var reused=opts.notesText?[]:sampleCachedAI(opts.track,opts.area,opts.sub,reuseCap);
   var freshNeeded=Math.max(0,totalTarget-reused.length);
-  var BATCH_SIZE=22;
+  var BATCH_SIZE=12;
   var batchSizes=[];
   var rem=freshNeeded;
   while(rem>0){var take=Math.min(BATCH_SIZE,rem);batchSizes.push(take);rem-=take;}
