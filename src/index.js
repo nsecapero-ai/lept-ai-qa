@@ -31,28 +31,43 @@ export default {
           }
         }
 
-        const res = await fetch(
-         `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${env.GEMINI_API_KEY}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt + searchContext }] }],
-              generationConfig: {
-                responseMimeType: "application/json",
-                temperature: 0.7
-              }
-            })
-          }
-        );
+        const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite"];
+        let lastError = "Gemini API error";
+        let lastStatus = 500;
 
-        const data = await res.json();
-        if (!res.ok) {
-          return jsonResponse({ error: data.error?.message || "Gemini API error" }, res.status);
+        for (const model of models) {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt + searchContext }] }],
+                generationConfig: {
+                  responseMimeType: "application/json",
+                  temperature: 0.7,
+                  thinkingConfig: { thinkingBudget: 0 }
+                }
+              })
+            }
+          );
+
+          const data = await res.json();
+          if (res.ok) {
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+            return jsonResponse({ text, model }, 200);
+          }
+
+          lastError = data.error?.message || lastError;
+          lastStatus = res.status;
+
+          // Retry on next model only if busy/overloaded (503 or 429)
+          if (res.status !== 503 && res.status !== 429) {
+            break;
+          }
         }
 
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
-        return jsonResponse({ text }, 200);
+        return jsonResponse({ error: lastError }, lastStatus);
       } catch (err) {
         return jsonResponse({ error: err.message || "Worker error" }, 500);
       }
