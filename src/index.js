@@ -24,79 +24,98 @@ export default {
           prompt +
           "\n\nRULES: Return ONLY a raw JSON array. Keep 'why' to max 12 words and each 'x' item to max 8 words. Escape internal quotes with \\\". No markdown.";
 
-        // 1. Gemini 2.5 Flash (if configured)
+        let geminiErr = "";
+
+        // 1. Try Gemini 2.5 Flash & 2.0 Flash
         if (env.GEMINI_API_KEY) {
-          const geminiUrl =
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
-            encodeURIComponent(env.GEMINI_API_KEY);
+          const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+          for (const model of models) {
+            const geminiUrl =
+              `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
+              encodeURIComponent(env.GEMINI_API_KEY);
 
-          const payload = {
-            contents: [{ parts: [{ text: fullPrompt }] }],
-            generationConfig: {
-              temperature: 0.7,
-              maxOutputTokens: 8192,
-              responseMimeType: "application/json"
+            const payload = {
+              contents: [{ parts: [{ text: fullPrompt }] }],
+              generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 8192
+              }
+            };
+
+            if (body.useSearch) {
+              payload.tools = [{ google_search: {} }];
+            } else {
+              payload.generationConfig.responseMimeType = "application/json";
             }
-          };
 
-          if (body.useSearch) {
-            payload.tools = [{ google_search: {} }];
-            delete payload.generationConfig.responseMimeType;
+            const gRes = await fetch(geminiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+
+            if (gRes.ok) {
+              const gData = await gRes.json();
+              const rawText =
+                gData?.candidates?.[0]?.content?.parts
+                  ?.map((p) => p.text || "")
+                  .join("") || "[]";
+              return jsonResponse(
+                { text: salvageJsonArray(rawText), model },
+                200
+              );
+            } else {
+              const errTxt = await gRes.text();
+              geminiErr = `${model} (${gRes.status}): ${errTxt.slice(0, 180)}`;
+            }
           }
+        }
 
-          const gRes = await fetch(geminiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
+        // 2. Fallback to Cloudflare Workers AI if Gemini failed or key is missing
+        if (env.AI) {
+          try {
+            const aiRes = await env.AI.run(
+              "@cf/meta/llama-3.1-8b-instruct-fast",
+              {
+                messages: [
+                  {
+                    role: "system",
+                    content:
+                      "You write concise Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array."
+                  },
+                  { role: "user", content: fullPrompt }
+                ],
+                max_tokens: 4096,
+                temperature: 0.65
+              }
+            );
 
-          if (gRes.ok) {
-            const gData = await gRes.json();
             const rawText =
-              gData?.candidates?.[0]?.content?.parts
-                ?.map((p) => p.text || "")
-                .join("") || "[]";
+              typeof aiRes.response === "string"
+                ? aiRes.response
+                : JSON.stringify(aiRes.response || []);
+
             return jsonResponse(
-              { text: salvageJsonArray(rawText), model: "gemini-2.5-flash" },
+              {
+                text: salvageJsonArray(rawText),
+                model: "workers-ai-llama-3.1-8b-fast"
+              },
               200
+            );
+          } catch (aiErr) {
+            return jsonResponse(
+              {
+                error: geminiErr
+                  ? `Gemini failed [${geminiErr}] & Workers AI failed [${aiErr.message}]`
+                  : aiErr.message
+              },
+              502
             );
           }
         }
 
-        // 2. Fast Cloudflare Workers AI (concise output = 5x faster)
-        if (env.AI) {
-          const aiRes = await env.AI.run(
-            "@cf/meta/llama-3.1-8b-instruct-fast",
-            {
-              messages: [
-                {
-                  role: "system",
-                  content:
-                    "You write concise Philippine LEPT multiple-choice questions. Output ONLY a valid raw JSON array. Max 12 words for 'why' and max 8 words per 'x' trap reason."
-                },
-                { role: "user", content: fullPrompt }
-              ],
-              max_tokens: 4096,
-              temperature: 0.65
-            }
-          );
-
-          const rawText =
-            typeof aiRes.response === "string"
-              ? aiRes.response
-              : JSON.stringify(aiRes.response || []);
-
-          return jsonResponse(
-            {
-              text: salvageJsonArray(rawText),
-              model: "workers-ai-llama-3.1-8b-fast"
-            },
-            200
-          );
-        }
-
         return jsonResponse(
-          { error: "Neither GEMINI_API_KEY nor AI binding is configured." },
+          { error: geminiErr || "No AI provider configured." },
           500
         );
       } catch (err) {
