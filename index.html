@@ -3,119 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEPT Hub - Review for the Licensure Examination for Professional Teachers</title>
-<meta name="description" content="TOS-aligned LEPT reviewers, timed mock exams, rationales and progress analytics.">
+<title>LEPT Hub — Official PRC-Aligned Licensure Exam Review Studio</title>
+<meta name="description" content="PRC TOS-aligned LEPT reviewers, Full 3-Part Mock Board Exams, smart-batched AI question generation, and readiness analytics.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F172A;--amber:#F59E0B;--bg:#F8FAFC;--card:#fff;--bd:#E2E8F0;--tx:#475569;--hd:#0F172A;--em:#047857;--emb:#D1FAE5;--ro:#BE123C;--rob:#FFE4E6;--fs:16px}
-body.dark{--bg:#0B1220;--card:#111C33;--bd:#27385A;--tx:#CBD5E1;--hd:#F1F5F9;--em:#34D399;--emb:#064E3B;--ro:#FDA4AF;--rob:#4C0519}
+:root{
+  --navy:#0B1120;--navy2:#131C31;--amber:#F59E0B;--amber-d:#D97706;--indigo:#4F46E5;--indigo-l:#EEF2FF;
+  --bg:#F1F5F9;--card:#FFFFFF;--card2:#F8FAFC;--bd:#E2E8F0;--bd2:#CBD5E1;
+  --tx:#475569;--hd:#0F172A;--em:#059669;--emb:#D1FAE5;--ro:#E11D48;--rob:#FFE4E6;
+  --fs:16px;--sh:0 4px 20px -2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+  --sh-lg:0 20px 35px -10px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.05);
+}
+body.dark{
+  --bg:#070B14;--card:#0F172A;--card2:#162036;--bd:#1E293B;--bd2:#334155;
+  --tx:#94A3B8;--hd:#F8FAFC;--em:#34D399;--emb:#064E3B;--ro:#FB7185;--rob:#4C0519;
+  --indigo:#818CF8;--indigo-l:#1E1B4B;
+  --sh:0 4px 24px rgba(0,0,0,.35);--sh-lg:0 20px 40px rgba(0,0,0,.5);
+}
 *{box-sizing:border-box}html{font-size:var(--fs);scroll-behavior:smooth}
-body{margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-body.lock{overflow:hidden}h1,h2,h3{color:var(--hd);line-height:1.2;margin:0 0 .5rem}
-h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}h3{font-size:1.1rem;font-weight:700}
-a{color:inherit}:focus-visible{outline:3px solid #2563EB;outline-offset:2px}.sr{position:absolute;left:-9999px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.1rem}.pad{padding:1.5rem 1.1rem 6rem}
-.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}body.focus .top,body.focus #bn{display:none}
-.bar{display:flex;align-items:center;gap:1rem;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none}
-.links{display:flex;gap:1.1rem;margin-left:auto;overflow-x:auto}.links a{color:#E2E8F0;text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;padding:.3rem 0}.links a:hover{color:var(--amber)}
-.acts{display:flex;gap:.5rem}
-.btn{font:inherit;font-weight:700;border-radius:10px;padding:.7rem 1.1rem;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;display:inline-flex;align-items:center;gap:.5rem;justify-content:center}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.15)}.btn:active{transform:none}.btn[disabled]{opacity:.5;cursor:not-allowed}
-.sm{padding:.45rem .8rem;font-size:.88rem}.btn-p{background:var(--amber);color:var(--navy)}.btn-n{background:var(--navy);color:#fff;border-color:#334155}body.dark .btn-n{background:#1E3A8A}
-.btn-o{background:transparent;color:inherit;border-color:#94A3B8}.top .btn-o{color:#fff}.link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:.3rem 0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.2rem;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05)}
-.hero{background:var(--navy);color:#CBD5E1;padding:3.5rem 0}.hero h1{color:#fff}.hero .grid{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:center}
-.hero p.sub{font-size:1.1rem;max-width:34rem}.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
-.gbtn{background:#fff;color:#1F2937;border:1px solid #CBD5E1}
-section.s{padding:3.5rem 0}.g3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;border:1px solid var(--bd);margin:0 .3rem .3rem 0;background:var(--bg);color:var(--tx)}
-.tag.g{background:var(--amber);color:var(--navy);border-color:var(--amber)}
-.opt{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--hd);background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:.8rem 1rem;margin:.5rem 0;cursor:pointer;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--amber)}.opt .l{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.opt.ok{border-color:var(--em);background:var(--emb)}.opt.bad{border-color:var(--ro);background:var(--rob)}.opt b.st{display:block;font-size:.82rem}.opt.ok b.st{color:var(--em)}.opt.bad b.st{color:var(--ro)}
-.fb{border-left:5px solid var(--navy);background:var(--bg);border-radius:10px;padding:.9rem 1rem;margin-top:.8rem;animation:in .25s}.fb.ok{border-color:var(--em)}.fb.bad{border-color:var(--ro)}.fb ul{margin:.4rem 0 0;padding-left:1.1rem}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.prog{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--em);transition:width .5s}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.7);display:grid;place-items:center;z-index:50;padding:1rem}.modal[hidden]{display:none}
-.sheet{background:var(--card);color:var(--tx);border-radius:16px;width:100%;max-width:420px;padding:1.5rem;position:relative;max-height:92vh;overflow:auto;animation:in .25s}
-.x{position:absolute;right:.7rem;top:.5rem;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--tx)}
-.tabs{display:flex;border-bottom:2px solid var(--bd);margin:.5rem 0 1rem}.tabs button{flex:1;background:none;border:0;font:inherit;font-weight:700;padding:.6rem;cursor:pointer;color:var(--tx);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button[aria-selected=true]{color:var(--hd);border-color:var(--amber)}
-label{display:block;font-weight:600;font-size:.9rem;margin:.7rem 0 .2rem;color:var(--hd)}input,select{font:inherit;width:100%;padding:.65rem .8rem;border:1.5px solid #94A3B8;border-radius:10px;background:var(--card);color:var(--hd)}
-.pw{display:flex;gap:.4rem}.pw button{font:inherit;border:1.5px solid #94A3B8;background:var(--card);color:var(--hd);border-radius:10px;padding:0 .8rem;cursor:pointer}
-.err{min-height:1.3rem;font-size:.88rem;color:var(--ro);font-weight:600;margin:.4rem 0}.err.good{color:var(--em)}.or{text-align:center;font-size:.85rem;margin:.8rem 0}.sheet .btn{width:100%;margin-top:.5rem}
-.stat{font-size:1.9rem;font-weight:800;color:var(--hd);font-variant-numeric:tabular-nums}.muted{font-size:.88rem}
-.ring{width:130px;height:130px}.pal{display:flex;flex-wrap:wrap;gap:.35rem}.pb{min-width:2.4rem;height:2.4rem;border-radius:8px;border:2px solid var(--bd);background:var(--card);color:var(--hd);font:inherit;font-weight:700;cursor:pointer}
-.pb.done{background:var(--navy);color:#fff}.pb.flg{border-color:var(--amber)}.pb.cur{outline:3px solid #2563EB}
-.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:.7rem;align-items:end;margin:1rem 0}.pod .card{text-align:center;padding:1rem .6rem}.pod .p1{padding-bottom:2rem;border-color:var(--amber);border-width:2px}
-.av{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.8rem;flex:none}
-.medal{font-weight:800;border-radius:99px;padding:.1rem .7rem;display:inline-block;color:var(--navy)}.m1{background:#FBBF24}.m2{background:#CBD5E1}.m3{background:#F4A261}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}th,td{padding:.6rem .5rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--hd)}tr.me{background:var(--emb)}
-.mine{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:12px;padding:.8rem 1rem;margin-top:1rem;box-shadow:0 -6px 20px rgba(15,23,42,.25)}
-.up{color:var(--em);font-weight:700}.dn{color:var(--ro);font-weight:700}
-#bn{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:none;z-index:20;padding:.3rem}#bn button{flex:1;background:none;border:0;color:#E2E8F0;font:inherit;font-size:.75rem;font-weight:600;padding:.5rem 0;cursor:pointer}
-details{border-bottom:1px solid var(--bd);padding:.8rem 0}summary{cursor:pointer;font-weight:700;color:var(--hd)}
-#toast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.7rem 1rem;border-radius:10px;z-index:60;max-width:90%;display:none;border:1px solid var(--amber)}
-.tb{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.tb button{font:inherit;font-size:.85rem;border:1.5px solid var(--bd);background:var(--card);color:var(--hd);border-radius:8px;padding:.3rem .7rem;cursor:pointer}.tb button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--navy)}
-footer{background:var(--navy);color:#CBD5E1;padding:2.5rem 0 5rem;font-size:.9rem}footer a{color:#fff}
+body{margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{color:var(--hd);line-height:1.22;margin:0 0 .5rem;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,4.8vw,3.15rem);font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:700}
+a{color:inherit}:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}.sr{position:absolute;left:-9999px}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.2rem}.pad{padding:1.6rem 1.2rem 6.5rem}
 
-.seg{display:flex;border:2px solid var(--bd);border-radius:12px;overflow:hidden;margin:.4rem 0 1rem}.seg button{flex:1;font:inherit;font-weight:700;padding:.65rem .4rem;border:0;background:var(--card);color:var(--hd);cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}body.dark .seg button[aria-pressed=true]{background:#1E3A8A}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.chip{font:inherit;font-size:.9rem;font-weight:600;border:2px solid var(--bd);background:var(--card);color:var(--hd);border-radius:99px;padding:.35rem .85rem;cursor:pointer;transition:background .15s,border-color .15s}.chip:hover{border-color:var(--amber)}.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}.chip[aria-pressed=true]::before{content:"\2713  "}body.dark .chip[aria-pressed=true]{background:#1E3A8A;border-color:#93C5FD}
+/* Top Glass Header */
+.top{position:sticky;top:0;z-index:35;background:rgba(11,17,32,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+body.focus .top,body.focus #bn{display:none}
+.bar{display:flex;align-items:center;gap:1rem;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.22rem;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.brand-badge{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:rgba(245,158,11,.18);color:#FBBF24;border:1px solid rgba(245,158,11,.35);padding:.12rem .45rem;border-radius:6px}
+.links{display:flex;gap:1.2rem;margin-left:auto;overflow-x:auto}
+.links a{color:#CBD5E1;text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;padding:.35rem 0;transition:color .15s}
+.links a:hover{color:#FBBF24}
+.acts{display:flex;gap:.5rem;align-items:center}
+
+/* Buttons */
+.btn{font:inherit;font-weight:700;border-radius:11px;padding:.68rem 1.15rem;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;display:inline-flex;align-items:center;gap:.5rem;justify-content:center;text-decoration:none}
+.btn:hover:not([disabled]){transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(15,23,42,.2)}.btn:active{transform:none}.btn[disabled]{opacity:.52;cursor:not-allowed}
+.sm{padding:.44rem .85rem;font-size:.86rem;border-radius:9px}
+.btn-p{background:linear-gradient(135deg,#F59E0B,#D97706);color:#0B1120;box-shadow:0 4px 14px rgba(245,158,11,.3)}
+.btn-p:hover:not([disabled]){background:linear-gradient(135deg,#FBBF24,#F59E0B)}
+.btn-i{background:linear-gradient(135deg,#4F46E5,#4338CA);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+.btn-n{background:#0F172A;color:#fff;border-color:#334155}body.dark .btn-n{background:#1E293B;border-color:#475569}
+.btn-o{background:transparent;color:inherit;border-color:var(--bd2)}.top .btn-o{color:#fff;border-color:rgba(255,255,255,.25)}
+.link{background:none;border:0;color:var(--indigo);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;padding:.2rem 0}
+
+/* Cards & Surfaces */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.35rem;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.card-elev{box-shadow:var(--sh-lg)}
+.hero{background:radial-gradient(1200px circle at 15% 10%,#1E293B 0%,#0B1120 55%,#060913 100%);color:#CBD5E1;padding:3.8rem 0 4.2rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.hero h1{color:#fff}.hero .grid{display:grid;gap:2.2rem;grid-template-columns:1.12fr .88fr;align-items:center}
+.hero p.sub{font-size:1.08rem;max-width:35rem;color:#94A3B8}.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.gbtn{background:#fff;color:#0F172A;border:1px solid #CBD5E1;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1)}
+.hero-stats div b{display:block;color:#fff;font-size:1.2rem}.hero-stats div span{font-size:.82rem;color:#94A3B8}
+
+section.s{padding:3.6rem 0}
+.g3{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g2{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g4{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+
+/* Badges & Tags */
+.tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.76rem;font-weight:700;padding:.18rem .65rem;border-radius:99px;border:1px solid var(--bd);margin:0 .35rem .35rem 0;background:var(--card2);color:var(--tx)}
+.tag.g{background:#FEF3C7;color:#92400E;border-color:#FCD34D}body.dark .tag.g{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(245,158,11,.35)}
+.tag.em{background:var(--emb);color:var(--em);border-color:transparent}
+.tag.in{background:var(--indigo-l);color:var(--indigo);border-color:transparent}
+.tag.ro{background:var(--rob);color:var(--ro);border-color:transparent}
+
+/* Options & Rationales */
+.opt{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--hd);background:var(--card);border:2px solid var(--bd);border-radius:13px;padding:.88rem 1.05rem;margin:.55rem 0;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not([disabled]){border-color:var(--amber);background:var(--card2)}
+.opt .l{flex:none;width:1.9rem;height:1.9rem;border-radius:9px;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.opt.sel{border-color:var(--indigo);background:var(--indigo-l)}.opt.sel .l{background:var(--indigo)}
+.opt.ok{border-color:var(--em);background:var(--emb)}.opt.ok .l{background:var(--em);color:#fff}
+.opt.bad{border-color:var(--ro);background:var(--rob)}.opt.bad .l{background:var(--ro);color:#fff}
+.opt b.st{display:block;font-size:.82rem;margin-top:.2rem}.opt.ok b.st{color:var(--em)}.opt.bad b.st{color:var(--ro)}
+.fb{border-left:5px solid var(--navy);background:var(--card2);border-radius:12px;padding:1rem 1.15rem;margin-top:.9rem;animation:in .22s}.fb.ok{border-color:var(--em)}.fb.bad{border-color:var(--ro)}.fb ul{margin:.45rem 0 0;padding-left:1.2rem}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Progress & HUD */
+.prog{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#10B981,#059669);transition:width .4s ease}
+.hud{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--bd);padding:.75rem 0;box-shadow:var(--sh)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.timer-box{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:10px;background:var(--card2);border:1.5px solid var(--bd);font-weight:800;color:var(--hd)}
+.timer-box.warn{border-color:#F59E0B;background:#FEF3C7;color:#92400E}
+.timer-box.crit{border-color:#E11D48;background:#FFE4E6;color:#BE123C;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.72}}
+.batch-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;padding:.25rem .7rem;border-radius:99px;background:var(--indigo-l);color:var(--indigo)}
+.spin{width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Modals & Inputs */
+.modal{position:fixed;inset:0;background:rgba(7,11,20,.75);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:1rem}.modal[hidden]{display:none}
+.sheet{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;width:100%;max-width:450px;padding:1.6rem;position:relative;max-height:92vh;overflow:auto;animation:in .22s;box-shadow:var(--sh-lg)}
+.x{position:absolute;right:.85rem;top:.65rem;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--tx)}
+.tabs{display:flex;border-bottom:2px solid var(--bd);margin:.5rem 0 1rem}.tabs button{flex:1;background:none;border:0;font:inherit;font-weight:700;padding:.6rem;cursor:pointer;color:var(--tx);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button[aria-selected=true]{color:var(--hd);border-color:var(--amber)}
+label{display:block;font-weight:600;font-size:.9rem;margin:.75rem 0 .25rem;color:var(--hd)}
+input,select,textarea{font:inherit;width:100%;padding:.65rem .85rem;border:1.5px solid var(--bd2);border-radius:11px;background:var(--card);color:var(--hd);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--indigo);outline:none}
+.pw{display:flex;gap:.4rem}.pw button{font:inherit;border:1.5px solid var(--bd2);background:var(--card2);color:var(--hd);border-radius:11px;padding:0 .85rem;cursor:pointer}
+.err{min-height:1.3rem;font-size:.88rem;color:var(--ro);font-weight:600;margin:.4rem 0}.err.good{color:var(--em)}.or{text-align:center;font-size:.85rem;margin:.8rem 0}.sheet .btn{width:100%;margin-top:.5rem}
+
+/* Stats, Palette & Leaderboard */
+.stat{font-size:1.95rem;font-weight:800;color:var(--hd);font-variant-numeric:tabular-nums}.muted{font-size:.88rem}
+.ring{width:132px;height:132px;flex:none}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.45rem,1fr));gap:.38rem}
+.pb{height:2.4rem;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--hd);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:transform .1s}
+.pb:hover{transform:translateY(-1px)}.pb.done{background:var(--navy2);color:#fff;border-color:var(--navy2)}.pb.flg{border-color:var(--amber);border-width:2px}.pb.cur{outline:3px solid #3B82F6;outline-offset:1px}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:.8rem;align-items:end;margin:1rem 0}.pod .card{text-align:center;padding:1.1rem .7rem}.pod .p1{padding-bottom:2rem;border-color:var(--amber);border-width:2px}
+.av{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy2);color:#fff;font-weight:800;font-size:.8rem;flex:none}
+.medal{font-weight:800;border-radius:99px;padding:.15rem .75rem;display:inline-block;color:#0F172A;font-size:.82rem}.m1{background:#FBBF24}.m2{background:#CBD5E1}.m3{background:#F4A261}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}th,td{padding:.65rem .55rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--hd);background:var(--card2)}tr.me{background:var(--emb)}
+.mine{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:14px;padding:.85rem 1.1rem;margin-top:1rem;box-shadow:0 -6px 24px rgba(15,23,42,.25)}
+.up{color:var(--em);font-weight:700}.dn{color:var(--ro);font-weight:700}
+
+/* Controls */
+.seg{display:flex;border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden;margin:.4rem 0 1rem;background:var(--card2)}.seg button{flex:1;font:inherit;font-weight:700;padding:.68rem .5rem;border:0;background:transparent;color:var(--hd);cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy2);color:#fff}body.dark .seg button[aria-pressed=true]{background:#4F46E5}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.chip{font:inherit;font-size:.88rem;font-weight:600;border:1.5px solid var(--bd2);background:var(--card);color:var(--hd);border-radius:99px;padding:.38rem .88rem;cursor:pointer;transition:all .15s}.chip:hover{border-color:var(--amber)}.chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}.chip[aria-pressed=true]::before{content:"\2713  "}body.dark .chip[aria-pressed=true]{background:#4F46E5;border-color:#818CF8}
 .lbl{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--hd);margin:1.1rem 0 .45rem;font-size:.92rem;gap:.5rem;flex-wrap:wrap}
-.nrow{display:flex;gap:.8rem;align-items:center;margin:.7rem 0}.nrow input[type=range]{flex:1;padding:0}.nrow input[type=number]{width:5.5rem}
-.sum{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;color:var(--hd)}.chk{display:flex;gap:.5rem;align-items:center;font-weight:500}.chk input{width:auto}.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
-.pill{display:inline-block;background:var(--emb);color:var(--em);border-radius:99px;padding:.15rem .7rem;font-size:.82rem;font-weight:700}.hero .pill{background:#064E3B;color:#6EE7B7}
-.dz{border:2px dashed #94A3B8;border-radius:14px;padding:1.6rem 1rem;text-align:center;cursor:pointer;color:var(--hd);transition:background .15s,border-color .15s}.dz:hover,.dz.on{border-color:var(--amber);background:var(--bg)}
-textarea{font:inherit;width:100%;padding:.7rem .8rem;border:1.5px solid #94A3B8;border-radius:10px;background:var(--card);color:var(--hd);resize:vertical}
-.pv{max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:.7rem;white-space:pre-wrap;font-size:.88rem}
-.card{padding:1.1rem 1.2rem}.card h3{margin-bottom:.6rem}
-@media(max-width:820px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1rem}body.in #bn{display:flex}}
+.nrow{display:flex;gap:.8rem;align-items:center;margin:.7rem 0}.nrow input[type=range]{flex:1;padding:0}.nrow input[type=number]{width:5.8rem}
+.sum{background:var(--card2);border:1px solid var(--bd);border-radius:11px;padding:.7rem .9rem;margin:.7rem 0;color:var(--hd);font-size:.92rem}
+.chk{display:flex;gap:.55rem;align-items:center;font-weight:500;cursor:pointer}.chk input{width:auto}
+.row{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.95rem}
+.pill{display:inline-block;background:var(--emb);color:var(--em);border-radius:99px;padding:.18rem .75rem;font-size:.82rem;font-weight:700}.hero .pill{background:rgba(16,185,129,.18);color:#6EE7B7}
+.dz{border:2px dashed var(--bd2);border-radius:14px;padding:1.7rem 1rem;text-align:center;cursor:pointer;color:var(--hd);background:var(--card2);transition:all .15s}.dz:hover,.dz.on{border-color:var(--amber);background:var(--card)}
+.pv{max-height:220px;overflow:auto;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:.75rem;white-space:pre-wrap;font-size:.88rem}
+.board-banner{background:linear-gradient(135deg,#0F172A 0%,#1E1B4B 100%);color:#fff;border:1px solid rgba(129,140,248,.3)}
+.board-banner h2,.board-banner h3{color:#fff}.board-banner p{color:#CBD5E1}
+.spec-alert{border:1.5px solid #F59E0B;background:rgba(245,158,11,.1);border-radius:12px;padding:.75rem .95rem;margin:.6rem 0;color:var(--hd);font-weight:600}
+
+#bn{position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.1);display:none;z-index:25;padding:.35rem}#bn button{flex:1;background:none;border:0;color:#E2E8F0;font:inherit;font-size:.75rem;font-weight:600;padding:.5rem 0;cursor:pointer}
+details{border-bottom:1px solid var(--bd);padding:.85rem 0}summary{cursor:pointer;font-weight:700;color:var(--hd)}
+#toast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.75rem 1.15rem;border-radius:12px;z-index:60;max-width:92%;display:none;border:1px solid var(--amber);box-shadow:var(--sh-lg);font-weight:600}
+.tb{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.tb button{font:inherit;font-size:.84rem;border:1.5px solid var(--bd);background:var(--card);color:var(--hd);border-radius:9px;padding:.32rem .75rem;cursor:pointer}.tb button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0B1120;font-weight:700}
+footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9rem;border-top:1px solid rgba(255,255,255,.08)}footer a{color:#fff}
+@media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <noscript>LEPT Hub needs JavaScript enabled.</noscript>
 <div id="live" class="sr" aria-live="polite"></div><div id="toast" role="status"></div>
+
 <header class="top"><div class="wrap bar">
- <a href="#" class="brand" data-go="landing"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>LEPT Hub</a>
- <nav class="links" aria-label="Main"><a href="#features" data-go="landing">Features</a><a href="#tracks" data-go="landing">Review Tracks</a><a href="#mock" data-go="landing">Mock Exams</a><a href="#" data-go="board">Leaderboard</a><a href="#" data-act="notes">From Notes</a><a href="#faq" data-go="landing">FAQ</a></nav>
+ <a href="#" class="brand" data-go="landing">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
+  <span>LEPT Hub</span>
+  <span class="brand-badge">PRC TOS</span>
+ </a>
+ <nav class="links" aria-label="Main">
+  <a href="#tracks" data-go="landing">Review Tracks</a>
+  <a href="#mock" data-go="landing">Full Mock Board</a>
+  <a href="#" data-go="board">Leaderboard</a>
+  <a href="#" data-act="notes">From Notes</a>
+  <a href="#faq" data-go="landing">FAQ</a>
+ </nav>
  <div class="acts" id="acts"></div>
 </div></header>
 
 <main id="v-landing">
  <section class="hero"><div class="wrap grid">
-  <div><h1>Pass the Licensure Examination for Professional Teachers with Confidence.</h1>
-   <p class="sub">PRC Table of Specifications-aligned reviewers, timed mock exams, and progress analytics for General Education, Professional Education, and every Specialization majorship.</p>
-   <div class="cta" id="heroCta"></div><p class="muted" id="heroNote" style="color:#CBD5E1;margin-top:.9rem"></p></div>
-  <div class="card" id="diag" style="color:var(--tx)" aria-label="3-question diagnostic"></div>
+  <div>
+   <span class="pill" style="margin-bottom:.8rem">2026 PRC BPT Table of Specifications Aligned</span>
+   <h1>Pass the Licensure Examination for Professional Teachers with Confidence.</h1>
+   <p class="sub">Official 150-item &amp; 120-item PRC mock board simulations, smart-batched AI question generation, and trap-by-trap rationales across Gen Ed, Prof Ed, and your chosen Majorship.</p>
+   <div class="cta" id="heroCta"></div>
+   <p class="muted" id="heroNote" style="color:#CBD5E1;margin-top:.9rem"></p>
+   <div class="hero-stats">
+    <div><b>20% • 40% • 40%</b><span>Official Secondary Weighting</span></div>
+    <div><b>150 / 150 / 120–150</b><span>Real Exam Item Counts</span></div>
+    <div><b>75% GWA + 50% Floor</b><span>PRC Passing Standard</span></div>
+   </div>
+  </div>
+  <div class="card card-elev" id="diag" style="color:var(--tx)" aria-label="3-question diagnostic"></div>
  </div></section>
 
- <section class="s" id="tracks"><div class="wrap"><h2>Review tracks</h2><p>Pick the part of the LEPT you want to drill today.</p>
-  <div class="g3">
-   <article class="card"><h3>General Education</h3><p>English, Filipino, Mathematics, Natural Sciences, and Social Sciences.</p><button class="btn btn-n" data-drill="GenEd">Start a GenEd drill</button></article>
-   <article class="card"><h3>Professional Education</h3><p>Child and Adolescent Development, Facilitating Learning, Principles and Strategies of Teaching, Curriculum Development, Assessment in Learning, Educational Technology, Social Dimensions of Education, and The Teaching Profession.</p><button class="btn btn-n" data-drill="ProfEd">Start a ProfEd drill</button></article>
-   <article class="card"><h3>Specialization / Majorship</h3><p>Choose a majorship (Mathematics, English, Filipino, Biological Science, Physical Science, Social Studies, Values Education, MAPEH, or TLE / TVTEd) and its sub-areas. Aligned with the updated DepEd MATATAG curriculum.</p><button class="btn btn-n" data-drill="Spec">Start a Majorship drill</button></article>
-  </div></div></section>
-
- <section class="s" id="features" style="background:var(--card)"><div class="wrap"><h2>Built for exam-day thinking</h2>
-  <div class="g3">
-   <article class="card"><h3>Daily timed drills</h3><p>Short, timed sets keep your pace sharp and your streak alive.</p></article>
-   <article class="card"><h3>Why is my answer wrong?</h3><p>Every rationale explains the right answer and the exact trap behind each wrong option.</p></article>
-   <article class="card"><h3>Readiness score tracker</h3><p>See accuracy by competency and a clear gauge against the 75% passing mark.</p></article>
-   <article class="card"><h3>Exam countdown timer</h3><p>Set your exam date and watch the days left on your dashboard.</p></article>
-  </div></div></section>
-
- <section class="s" id="mock"><div class="wrap g2">
-  <div><h2>Mock exams that feel like the real thing</h2><p>20-item timed sets with no instant feedback, a question palette, flags for uncertain items, and a breakdown by competency when you submit. Unseen questions come first, so every mock feels fresh.</p><button class="btn btn-p" data-act="mock">Start a mock exam</button></div>
-  <div class="card"><h3>Exam countdown</h3><label for="cd">Your exam date</label><input type="date" id="cd"><p class="stat" id="cdo" style="margin-top:.8rem">Set a date</p></div>
+ <section class="s" id="tracks"><div class="wrap">
+  <h2>Official PRC LEPT Review Tracks</h2>
+  <p>Select a specific board component or simulate the complete 3-part Secondary examination.</p>
+  <div class="g3" style="margin-top:1.1rem">
+   <article class="card">
+    <span class="tag em">Weight: 20% • 150 Items • 2 Hrs</span>
+    <h3>General Education</h3>
+    <p>Purposive Communication, Malayuning Komunikasyon, Mathematics, Science &amp; Tech, Philippine History, Rizal, Contemporary World, Art Appreciation, Ethics, and Understanding the Self.</p>
+    <button class="btn btn-n" data-drill="GenEd">Drill Gen Ed</button>
+   </article>
+   <article class="card">
+    <span class="tag in">Weight: 40% • 150 Items • 3 Hrs</span>
+    <h3>Professional Education</h3>
+    <p>Child &amp; Adolescent Learners, Facilitating Learner-Centered Teaching, Principles &amp; Strategies, Curriculum Development, Assessment in Learning, EdTech, and The Teaching Profession.</p>
+    <button class="btn btn-n" data-drill="ProfEd">Drill Prof Ed</button>
+   </article>
+   <article class="card">
+    <span class="tag g">Weight: 40% • 120–150 Items • 3.5 Hrs</span>
+    <h3>Specialization / Majorship</h3>
+    <p>Choose your exact major first—Mathematics (120 items), TVTEd (100 items), or English, Filipino, Biological/Physical Science, Social Studies, Values Ed, PE, and Culture &amp; Arts (150 items).</p>
+    <button class="btn btn-n" data-drill="Spec">Choose Major &amp; Drill</button>
+   </article>
+  </div>
  </div></section>
 
- <section class="s" id="faq" style="background:var(--card)"><div class="wrap" style="max-width:760px"><h2>Frequently asked questions</h2>
-  <details><summary>Is LEPT Hub free?</summary><p>Yes. Create an account with Gmail or any email and start reviewing.</p></details>
-  <details><summary>Where is my progress saved?</summary><p>In this browser, and backed up to your private account when you sign in with Gmail or email, so it follows you across devices. Only your leaderboard name, track, XP and accuracy are public.</p></details>
-  <details><summary>Are these actual past LEPT questions?</summary><p>No. Items are newly written around tested competencies and cognitive levels. Some are tagged Benchmark Item, which means a classic competency check.</p></details>
-  <details><summary>Are the leaderboard rivals real?</summary><p>Yes, when you are signed in with Gmail or email. If the live board cannot be reached, sample profiles are shown and labeled. New accounts appear as Anonymous Teacher by default; change this in your profile.</p></details>
+ <section class="s" id="mock" style="background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)"><div class="wrap g2">
+  <div class="card board-banner">
+   <span class="tag g">Full Board Simulation</span>
+   <h2 style="margin-top:.4rem">All 3 Areas: Gen Ed + Prof Ed + Specialization</h2>
+   <p>Simulate the complete Secondary LEPT in three timed parts with official PRC weighting (20% Gen Ed, 40% Prof Ed, 40% Specialization) and automatic 75% GWA + 50% subject-floor verification.</p>
+   <button class="btn btn-p" data-act="fullboard">Launch Full Mock Board Exam</button>
+  </div>
+  <div class="card">
+   <h3>Exam Day Countdown</h3>
+   <p class="muted">Set your target PRC LEPT examination date to track your daily preparation window.</p>
+   <label for="cd">Your exam date</label><input type="date" id="cd">
+   <p class="stat mono" id="cdo" style="margin-top:.9rem">Set a date</p>
+  </div>
+ </div></section>
+
+ <section class="s" id="faq"><div class="wrap" style="max-width:780px">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>How many items are in the real PRC Secondary LEPT?</summary><p>General Education has 150 items (2 hours, 20%), Professional Education has 150 items (3 hours, 40%), and Specialization has 120 items for Mathematics, 100 items for TVTEd, or 150 items for other majors (3.5 hours, 40%). To pass, you need at least a 75.00% General Weighted Average and no individual test below 50.00%.</p></details>
+  <details><summary>How does Smart Batched AI generation work?</summary><p>For large 120- to 150-item mock exams, LEPT Hub blends up to 15–20% reviewed items from your cached AI question bank with fresh AI batches of 22 items. Batch 1 opens immediately so you start answering in seconds while remaining batches load seamlessly in the background.</p></details>
+  <details><summary>Where is my progress saved?</summary><p>In your browser and synced to your private Firebase account when signed in with Gmail or email.</p></details>
  </div></section>
 </main>
 
@@ -123,12 +236,15 @@ textarea{font:inherit;width:100%;padding:.7rem .8rem;border:1.5px solid #94A3B8;
 <main id="v-quiz" hidden></main>
 <main id="v-board" hidden></main>
 <main id="v-notes" hidden></main>
-<nav id="bn" aria-label="Student navigation"><button data-act="home">Home</button><button data-act="practice">Practice</button><button data-act="mock">Mock Exam</button><button data-act="board">Leaderboard</button><button data-act="profile">Profile</button></nav>
+<nav id="bn" aria-label="Student navigation"><button data-act="home">Home</button><button data-act="practice">Practice</button><button data-act="fullboard">Mock Board</button><button data-act="board">Leaderboard</button><button data-act="profile">Profile</button></nav>
 
-<footer><div class="wrap g2"><div><b style="color:#fff;font-size:1.1rem">LEPT Hub</b><p>An independent review aid. It is not affiliated with the PRC or DepEd.</p><p>Copyright <span id="yr"></span> LEPT Hub. All rights reserved.</p></div>
- <div><p><a href="#features" data-go="landing">Features</a> | <a href="#tracks" data-go="landing">Review Tracks</a> | <a href="#" data-go="board">Leaderboard</a> | <a href="#faq" data-go="landing">FAQ</a></p>
- <p><b style="color:#fff">PRC reminders:</b> confirm the exam schedule, requirements and venue on the official PRC website, and bring your valid ID and Notice of Admission.</p></div></div></footer>
+<footer><div class="wrap g2">
+ <div><b style="color:#fff;font-size:1.15rem">LEPT Hub</b><p>An independent PRC TOS-aligned review studio. Not affiliated with PRC or DepEd.</p><p>Copyright <span id="yr"></span> LEPT Hub. All rights reserved.</p></div>
+ <div><p><a href="#tracks" data-go="landing">Review Tracks</a> | <a href="#mock" data-go="landing">Full Mock Board</a> | <a href="#" data-go="board">Leaderboard</a> | <a href="#faq" data-go="landing">FAQ</a></p>
+ <p><b style="color:#fff">PRC Reminders:</b> Verify your room assignment and Notice of Admission (NOA) on the official PRC portal before exam day.</p></div>
+</div></footer>
 
+<!-- Auth Modal -->
 <div class="modal" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="authT"><div class="sheet">
  <button class="x" data-close aria-label="Close dialog">&times;</button>
  <h2 id="authT">Welcome back</h2>
@@ -147,6 +263,17 @@ textarea{font:inherit;width:100%;padding:.7rem .8rem;border:1.5px solid #94A3B8;
  </form>
 </div></div>
 
+<!-- Specialization Required Picker Modal -->
+<div class="modal" id="specModal" hidden role="dialog" aria-modal="true" aria-labelledby="specModalT"><div class="sheet">
+ <button class="x" data-close-spec aria-label="Close dialog">&times;</button>
+ <h2 id="specModalT">Select Your Specialization</h2>
+ <p class="muted">Before generating Specialization or Full 3-Part Mock Board questions, choose your PRC Majorship so item counts and topics match your exam:</p>
+ <label for="modalMajor">Field of Specialization (Majorship)</label>
+ <select id="modalMajor"></select>
+ <p class="sum" id="modalMajorInfo" style="margin-top:.7rem"></p>
+ <button class="btn btn-p" id="confirmSpecBtn" type="button">Confirm Majorship &amp; Continue</button>
+</div></div>
+
 <script>
 (function(){
 'use strict';
@@ -161,190 +288,412 @@ var wkKey=function(){var d=new Date(),j=new Date(d.getFullYear(),0,1);return d.g
 var shuf=function(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t}return b};
 var ri=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
 var rnd=function(a){return a[Math.floor(Math.random()*a.length)]};
-var AREAS={GenEd:['English','Filipino','Mathematics','Natural Sciences','Social Sciences'],ProfEd:['Child & Adolescent Development','Facilitating Learning','Principles & Strategies of Teaching','Curriculum Development','Assessment in Learning','Educational Technology','Social Dimensions of Education','The Teaching Profession']};
-var SPEC={'Mathematics':['Arithmetic & Number Theory','Algebra','Geometry','Trigonometry','Analytic Geometry','Calculus','Probability & Statistics','History & Teaching of Mathematics'],'English':['Grammar & Rhetoric','Literature','Language Teaching & Assessment'],'Filipino':['Gramatika at Retorika','Panitikan','Pagtuturo ng Filipino'],'Biological Science':['Cell Biology & Genetics','Ecology & Evolution','Human Biology'],'Physical Science':['Mechanics & Energy','Chemistry','Earth & Space'],'Social Studies':['Philippine History','Economics & Governance','Geography & Culture'],'Values Education':['Moral Development & Ethics','Philosophy of the Human Person','Teaching Values'],'MAPEH':['Music & Arts','Physical Education & Health'],'TLE / TVTEd':['Home Economics & Entrepreneurship','ICT & Industrial Arts']};
-var MAJ=Object.keys(SPEC);
-var TRN={GenEd:'General Education',ProfEd:'Professional Education',Spec:'Specialization'};
-var P=Object.assign({dark:false,fs:0,exam:''},lsg('prefs',{}));
-var U=lsg('session',null),S=null,Q=null,TM=null,lastF=null,mode='login';
 
-/* ---------- user data ---------- */
-function blank(){return {xp:0,wk:{k:wkKey(),xp:0},streak:0,last:'',day:{d:'',xp:0},seen:{},cred:{},missed:{},topics:{},sess:[],exams:0,passed:0,right:0,total:0,anon:true,aid:ri(1000,9999),track:'ProfEd',major:'Mathematics',diag:null,lastS:null,pref:{track:'ProfEd',areas:[],major:'Mathematics',subs:[],n:10,bench:true}}}
+/* Official PRC LEPT Coverage & Item Counts */
+var AREAS={
+  GenEd:['Purposive Communication (English)','Malayuning Komunikasyon (Filipino)','Mathematics in the Modern World','Science, Technology & Society','Readings in Philippine History','Life & Works of Rizal','The Contemporary World','Art Appreciation','Ethics','Understanding the Self'],
+  ProfEd:['Child & Adolescent Learners','Facilitating Learner-Centered Teaching','Principles & Strategies of Teaching','Curriculum Development','Assessment in Learning','Educational Technology','Social Dimensions & Inclusive Education','The Teaching Profession & Action Research']
+};
+var SPEC={
+  'Mathematics':['Arithmetic & Number Theory','Plane & Solid Geometry','Algebra','Trigonometry','Analytic Geometry','Calculus','Probability & Statistics','Linear & Abstract Algebra','History & Teaching of Mathematics'],
+  'English':['Language Teaching & Macro Skills','Grammar & Rhetoric','Philippine & World Literature','Stylistics, Discourse & Literary Criticism','Campus Journalism & Speech Arts'],
+  'Filipino':['Gramatika at Retorika','Panitikan ng Pilipinas','Pagtuturo at Pagtataya ng Filipino','Pagsasaling-wika at Pananaliksik'],
+  'Biological Science':['Cell Biology & Genetics','Ecology & Evolution','Human Anatomy & Physiology','Botany, Zoology & Microbiology'],
+  'Physical Science':['Mechanics, Waves & Energy','Electricity & Magnetism','General & Organic Chemistry','Earth & Space Science'],
+  'Social Studies':['Philippine History & Rizal','Asian & World History','Economics & Taxation','Philippine Governance & Constitution','Geography & Culture'],
+  'Values Education':['Moral Development & Ethics','Philosophy of the Human Person','Filipino Values & Culture','Teaching & Assessing Values'],
+  'Physical Education & Culture and Arts':['Foundations of PE & Sports','Anatomical & Physiological Bases','Philippine & World Music & Arts','Health Education & Dance'],
+  'TLE / TVTEd':['Agri-Fishery Arts','Home Economics & Entrepreneurship','Information & Communications Technology','Industrial Arts & Drafting']
+};
+var MAJ=Object.keys(SPEC);
+var SPEC_META={
+  'Mathematics':{items:120,mins:210,note:'120 items • 3 hrs 30 mins (Official PRC Math Majorship)'},
+  'TLE / TVTEd':{items:100,mins:210,note:'100 items • 3 hrs 30 mins (Official PRC TVTEd Majorship)'}
+};
+function officialCount(track,major){
+  if(track==='GenEd')return 150;
+  if(track==='ProfEd')return 150;
+  return (SPEC_META[major]&&SPEC_META[major].items)||150;
+}
+function officialMinutes(track,major){
+  if(track==='GenEd')return 120;
+  if(track==='ProfEd')return 180;
+  return (SPEC_META[major]&&SPEC_META[major].mins)||210;
+}
+var TRN={GenEd:'General Education',ProfEd:'Professional Education',Spec:'Specialization'};
+var TRW={GenEd:'20%',ProfEd:'40%',Spec:'40%'};
+var P=Object.assign({dark:false,fs:0,exam:''},lsg('prefs',{}));
+var U=lsg('session',null),S=null,Q=null,FBQ=null,TM=null,lastF=null,mode='login',pendingSpecAction=null;
+
+/* ---------- user data (No default major — ask first!) ---------- */
+function blank(){
+  return {
+    xp:0,wk:{k:wkKey(),xp:0},streak:0,last:'',day:{d:'',xp:0},
+    seen:{},cred:{},missed:{},topics:{},sess:[],exams:0,passed:0,right:0,total:0,
+    anon:true,aid:ri(1000,9999),track:'ProfEd',major:'',diag:null,lastS:null,
+    pref:{track:'ProfEd',areas:[],major:'',subs:[],n:10,bench:true}
+  };
+}
 function fbOn(){return !!window.LEPT_FB}
-function loadS(){S=Object.assign(blank(),lsg('u_'+U.uid,{}));if(S.wk.k!==wkKey())S.wk={k:wkKey(),xp:0}}
+function loadS(){
+  S=Object.assign(blank(),lsg('u_'+U.uid,{}));
+  if(S.wk.k!==wkKey())S.wk={k:wkKey(),xp:0};
+  if(S.pref&&S.pref.major===undefined)S.pref.major=S.major||'';
+}
 function saveS(){if(U&&S){S._t=Date.now();lss('u_'+U.uid,S);syncScore()}}
 function dispName(){return S&&S.anon?'Anonymous Teacher #'+S.aid:U.name}
 function addXP(n){if(S.day.d!==today())S.day={d:today(),xp:0};var g=Math.max(0,Math.min(n,800-S.day.xp));S.day.xp+=g;S.xp+=g;S.wk.xp+=g;return g}
-function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},4200);$('#live').textContent=m}
+function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},4500);$('#live').textContent=m}
 function dailyLogin(){var t=today();if(S.last!==t){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;var g=addXP(50);toast('Daily streak: '+S.streak+' day(s). +'+g+' XP login bonus.')}}
 
-/* ---------- question bank ---------- */
+/* ---------- Specialization Picker ("Ask First") ---------- */
+function openSpecPicker(onChosen){
+  pendingSpecAction=onChosen||null;
+  var sel=$('#modalMajor');
+  sel.innerHTML='<option value="">-- Choose your Specialization / Majorship --</option>'
+    +MAJ.map(function(m){return '<option value="'+esc(m)+'"'+(S&&S.pref.major===m?' selected':'')+'>'+esc(m)+' ('+officialCount('Spec',m)+' items)</option>'}).join('');
+  updateModalMajorInfo();
+  $('#specModal').hidden=false;
+  document.body.classList.add('lock');
+  setTimeout(function(){sel.focus()},30);
+}
+function closeSpecPicker(){
+  $('#specModal').hidden=true;
+  document.body.classList.remove('lock');
+}
+function updateModalMajorInfo(){
+  var m=$('#modalMajor').value,el=$('#modalMajorInfo');
+  if(!m){el.textContent='Select a major above to see official PRC item count and sub-areas.';return;}
+  var cnt=officialCount('Spec',m),mins=officialMinutes('Spec',m);
+  el.innerHTML='<b>'+esc(m)+'</b>: Official PRC exam has <b>'+cnt+' items</b> ('+Math.floor(mins/60)+'h '+(mins%60)+'m) &middot; Weight: <b>40%</b>.<br><span class="muted">Topics: '+SPEC[m].slice(0,4).join(', ')+'...</span>';
+}
+
+/* ---------- built-in question bank ---------- */
 function mk(id,track,comp,lvl,diff,md,q,o,a,why,x){return {id:id,track:track,comp:comp,lvl:lvl,diff:diff,mode:md,q:q,o:o,a:a,why:why,x:x}}
 var FM='LEPT-Pattern Formulated',BM='Benchmark Item';
 var B=[
 mk('s1','ProfEd','Assessment in Learning: Item Analysis','Analyzing','Hard',FM,'For Item 12, all 10 learners in the upper group and all 10 learners in the lower group answered correctly. Which conclusion is BEST?',['The item is highly discriminating because everyone answered it correctly.','The item is too easy and does not discriminate; revise it or keep it only as a warm-up item.','The item is too difficult and should be discarded.','The item is invalid because validity depends on how many learners got it right.'],1,'Difficulty is very high (easy) and discrimination = (10 - 10)/10 = 0, so the item does not separate strong from weak learners.',['Difficulty and discrimination are different indices; discrimination needs the upper group to outperform the lower group.','','A difficulty index near 1.0 means easy, not difficult.','Validity concerns whether the item measures the intended outcome, not how many answered correctly.']),
 mk('s2','ProfEd','Assessment in Learning: Types of Assessment','Evaluating','Moderate',BM,'Which of the following does NOT describe formative assessment?',['It monitors learner progress during instruction.','It gives feedback so the teacher can adjust the lesson.','It is used mainly to compute the final grade at the end of the term.','It helps identify who needs reteaching before the unit test.'],2,'Formative assessment improves learning during instruction. Computing final grades is the purpose of summative assessment.',['Monitoring progress is a core formative purpose, so it cannot answer a NOT item.','Feedback for adjusting teaching is a defining formative feature.','','Finding reteaching needs is a formative purpose.']),
-mk('s3','ProfEd','Child and Adolescent Development: Socio-cultural Theory','Analyzing','Hard',FM,'Mr. Dela Cruz models a fraction word problem, gives sentence starters, then lets learners solve it alone. Which term names his temporary supports?',['Zone of proximal development','Scaffolding','Accommodation','Operant shaping'],1,'Scaffolding is the temporary, fading support. The ZPD is the gap that the support helps learners cross.',['The ZPD is the range between independent and assisted performance; the supports themselves are not the ZPD.','','Accommodation is Piaget changing a schema to fit new information.','Shaping reinforces successive approximations of behavior; it is not fading instructional support.']),
-mk('s4','ProfEd','Teaching Profession: Laws','Remembering','Moderate',BM,'Which law institutionalized K to 12 by adding Kindergarten and Grades 11 and 12 to basic education?',['RA 7836','RA 10533','RA 9155','RA 4670'],1,'RA 10533, the Enhanced Basic Education Act of 2013, defines the K to 12 structure.',['RA 7836 professionalizes teaching through licensure.','','RA 9155 is the Governance of Basic Education Act.','RA 4670 is the Magna Carta for Public School Teachers.']),
-mk('s5','ProfEd','Facilitating Learning: Classroom Management and Questioning','Evaluating','Hard',FM,'In a Grade 8 class of 35, only three learners volunteer after each question. Which action BEST raises participation while keeping questions demanding?',['Call only on volunteers to keep the pace.','Pose the question, allow silent think time, let pairs rehearse answers, then invite responses.','Cold-call the quietest learners in front of the class.','Re-explain the lesson in simpler terms and skip the question.'],1,'Think time plus pair rehearsal lowers risk for everyone and keeps the cognitive demand high.',['This keeps the same few learners talking.','','Public cold-calling without preparation raises anxiety and lowers answer quality.','Lowering the demand removes rigor and ignores participation.']),
-mk('s6','GenEd','Science: Motion and Gravity','Analyzing','Hard',FM,'A learner insists heavier objects fall faster. With negligible air resistance, a 1-kg and a 5-kg ball released together land at the same time. Which conclusion is BEST supported?',['Gravity pulls the 5-kg ball harder, so it should have landed first.','Near Earth, free-fall acceleration is the same for both balls, so mass does not change fall time.','The 1-kg ball is pulled less, but air resistance equalizes the motion.','Both balls landed together only because they were released together.'],1,'The 5-kg ball has more force but also more inertia, so acceleration (about 9.8 m/s2) is equal.',['A larger force does not mean larger acceleration; inertia grows with mass too.','','Air resistance was stated as negligible, so it cannot explain the result.','Equal acceleration, not simultaneous release, causes equal arrival.']),
-mk('s7','GenEd','English: Subject-Verb Agreement','Applying','Moderate',FM,'Choose the correct verb: "Neither the principal nor the teachers ______ informed of the schedule change."',['was','were','has been','is'],1,'With neither/nor, the verb agrees with the nearer subject, "teachers", which is plural.',['"Was" agrees with the first subject, which is the common slip.','','"Has been" is singular and does not agree with "teachers".','"Is" is singular and the wrong tense for this sentence.']),
-mk('s8','GenEd','Social Studies: Philippine History','Remembering','Easy',BM,'Which event occurred EARLIEST?',['Founding of the Katipunan','Cavite Mutiny','Pact of Biak-na-Bato','Treaty of Paris'],1,'Cavite Mutiny (1872), Katipunan (1892), Biak-na-Bato (1897), Treaty of Paris (1898).',['The Katipunan was founded in 1892.','','Biak-na-Bato dates to 1897.','The Treaty of Paris dates to 1898.']),
+mk('s3','ProfEd','Child & Adolescent Learners: Socio-cultural Theory','Analyzing','Hard',FM,'Mr. Dela Cruz models a fraction word problem, gives sentence starters, then lets learners solve it alone. Which term names his temporary supports?',['Zone of proximal development','Scaffolding','Accommodation','Operant shaping'],1,'Scaffolding is the temporary, fading support. The ZPD is the gap that the support helps learners cross.',['The ZPD is the range between independent and assisted performance; the supports themselves are not the ZPD.','','Accommodation is Piaget changing a schema to fit new information.','Shaping reinforces successive approximations of behavior; it is not fading instructional support.']),
+mk('s4','ProfEd','The Teaching Profession & Action Research: Laws','Remembering','Moderate',BM,'Which law institutionalized K to 12 by adding Kindergarten and Grades 11 and 12 to basic education?',['RA 7836','RA 10533','RA 9155','RA 4670'],1,'RA 10533, the Enhanced Basic Education Act of 2013, defines the K to 12 structure.',['RA 7836 professionalizes teaching through licensure.','','RA 9155 is the Governance of Basic Education Act.','RA 4670 is the Magna Carta for Public School Teachers.']),
+mk('s5','ProfEd','Facilitating Learner-Centered Teaching: Questioning','Evaluating','Hard',FM,'In a Grade 8 class of 35, only three learners volunteer after each question. Which action BEST raises participation while keeping questions demanding?',['Call only on volunteers to keep the pace.','Pose the question, allow silent think time, let pairs rehearse answers, then invite responses.','Cold-call the quietest learners in front of the class.','Re-explain the lesson in simpler terms and skip the question.'],1,'Think time plus pair rehearsal lowers risk for everyone and keeps the cognitive demand high.',['This keeps the same few learners talking.','','Public cold-calling without preparation raises anxiety and lowers answer quality.','Lowering the demand removes rigor and ignores participation.']),
+mk('s6','GenEd','Science, Technology & Society: Motion and Gravity','Analyzing','Hard',FM,'A learner insists heavier objects fall faster. With negligible air resistance, a 1-kg and a 5-kg ball released together land at the same time. Which conclusion is BEST supported?',['Gravity pulls the 5-kg ball harder, so it should have landed first.','Near Earth, free-fall acceleration is the same for both balls, so mass does not change fall time.','The 1-kg ball is pulled less, but air resistance equalizes the motion.','Both balls landed together only because they were released together.'],1,'The 5-kg ball has more force but also more inertia, so acceleration (about 9.8 m/s2) is equal.',['A larger force does not mean larger acceleration; inertia grows with mass too.','','Air resistance was stated as negligible, so it cannot explain the result.','Equal acceleration, not simultaneous release, causes equal arrival.']),
+mk('s7','GenEd','Purposive Communication (English): Subject-Verb Agreement','Applying','Moderate',FM,'Choose the correct verb: "Neither the principal nor the teachers ______ informed of the schedule change."',['was','were','has been','is'],1,'With neither/nor, the verb agrees with the nearer subject, "teachers", which is plural.',['"Was" agrees with the first subject, which is the common slip.','','"Has been" is singular and does not agree with "teachers".','"Is" is singular and the wrong tense for this sentence.']),
+mk('s8','GenEd','Readings in Philippine History: Timeline','Remembering','Easy',BM,'Which event occurred EARLIEST?',['Founding of the Katipunan','Cavite Mutiny','Pact of Biak-na-Bato','Treaty of Paris'],1,'Cavite Mutiny (1872), Katipunan (1892), Biak-na-Bato (1897), Treaty of Paris (1898).',['The Katipunan was founded in 1892.','','Biak-na-Bato dates to 1897.','The Treaty of Paris dates to 1898.']),
 mk('s9','ProfEd','Assessment in Learning: Validity and Reliability','Evaluating','Hard',FM,'A math test yields nearly identical scores when re-administered, but its long word problems mostly measure reading speed. Which statement is TRUE?',['The test is reliable but not valid for measuring math skill.','The test is valid but not reliable.','The test is neither reliable nor valid.','The test is both reliable and valid because scores are consistent.'],0,'Consistent scores show reliability. Measuring reading speed instead of the intended math skill means poor validity.',['','Validity cannot exist without consistency in this case, and the scores here ARE consistent.','The scores are consistent, so reliability is present.','Consistency alone never proves the test measures the intended skill.'])
 ];
 function W(id,track,area,sub,lvl,diff,q,r,w,why,xs){B.push({id:id,track:track,area:area,sub:sub,comp:area+(sub?': '+sub:''),lvl:lvl,diff:diff,mode:lvl==='Remembering'?BM:FM,q:q,o:[r].concat(w),a:0,why:why,x:[''].concat(xs)})}
-var AMAP={s1:'Assessment in Learning',s2:'Assessment in Learning',s3:'Child & Adolescent Development',s4:'The Teaching Profession',s5:'Facilitating Learning',s6:'Natural Sciences',s7:'English',s8:'Social Sciences',s9:'Assessment in Learning'};
+var AMAP={s1:'Assessment in Learning',s2:'Assessment in Learning',s3:'Child & Adolescent Learners',s4:'The Teaching Profession & Action Research',s5:'Facilitating Learner-Centered Teaching',s6:'Science, Technology & Society',s7:'Purposive Communication (English)',s8:'Readings in Philippine History',s9:'Assessment in Learning'};
 B.forEach(function(q){if(AMAP[q.id])q.area=AMAP[q.id]});
-W('e2','GenEd','English','Grammar','Applying','Moderate','Which sentence uses parallel structure correctly?','The new policy requires teachers to submit lesson plans, attend meetings, and mentor interns.',['The new policy requires teachers to submit lesson plans, attending meetings, and to mentor interns.','The new policy requires teachers submitting lesson plans, attend meetings, and mentoring interns.','The new policy requires lesson plans submitted, attending meetings, and to mentor interns.'],'All items in the series use the same verb form (base form after "to").',['It mixes a base form with "attending" and a repeated "to".','It mixes -ing forms with base forms.','It mixes a participle, a gerund, and an infinitive.']);
-W('e3','GenEd','English','Cohesion','Analyzing','Moderate','Choose the transition that best completes the sentence: "The class scored poorly on the first quiz; ______, their scores rose steadily after remedial sessions."','however',['therefore','moreover','similarly'],'The sentence contrasts an early poor result with later improvement, so a contrast transition is needed.',['"Therefore" signals a result, but the later improvement is not a result of the poor score.','"Moreover" adds a similar idea instead of contrasting.','"Similarly" signals likeness, but the two ideas differ.']);
-W('f1','GenEd','Filipino','Gramatika','Applying','Moderate','Alin ang may wastong gamit ng "ng" at "nang"?','Umalis siya nang walang paalam.',['Bumili siya nang libro sa tindahan.','Si Ana ay kumakain ng mabilis.','Natapos ang gawain nang mga bata.'],'Ang "nang" ay pang-abay (paraan, panahon, o sanhi), gaya ng "nang walang paalam".',['Ang wasto ay "ng" bago ang layon: bumili ng libro.','Ang wasto ay "nang" sa pang-abay na paraan: kumakain nang mabilis.','Ang wasto ay "ng" sa gumaganap: natapos ng mga bata.']);
-W('f2','GenEd','Filipino','Gramatika','Analyzing','Moderate','Anong pokus ng pandiwa ang ginamit sa pangungusap na "Kumain ng mansanas ang bata"?','Pokus sa tagaganap (aktor)',['Pokus sa layon','Pokus sa direksyon','Pokus sa kagamitan'],'Ang paksa (ang bata) ang gumaganap ng kilos na kumain, kaya pokus sa tagaganap.',['Pokus sa layon kung ang paksa ang tinanggap ng kilos (hal. kinain ang mansanas).','Pokus sa direksyon kung ang paksa ang pinaroroonan ng kilos.','Pokus sa kagamitan kung ang paksa ang gamit sa kilos.']);
-W('f3','GenEd','Filipino','Kasaysayan ng Wika','Remembering','Easy','Sino ang itinuturing na "Ama ng Wikang Pambansa"?','Manuel L. Quezon',['Jose Rizal','Lope K. Santos','Francisco Balagtas'],'Itinatag ni Pangulong Quezon ang Surian ng Wikang Pambansa noong 1936.',['Si Rizal ay pambansang bayani ngunit hindi ito ang kaniyang titulo.','Si Lope K. Santos ay kilala sa Balarila ng Wikang Pambansa.','Si Balagtas ay kilala bilang Prinsipe ng Makatang Tagalog.']);
-W('n2','GenEd','Natural Sciences','Chemistry','Analyzing','Hard','A learner says boiling water is a chemical change because bubbles form. Which response is most accurate?','Boiling is a physical change: water changes state but remains H2O.',['It is chemical because a new gas forms.','It is chemical because heat is absorbed.','It is both chemical and physical because bubbles appear.'],'The bubbles are water vapor. No new substance forms, so only the state of matter changes.',['The gas is water vapor, the same substance as the liquid.','Absorbing heat also happens in physical changes such as melting.','A change is chemical only if a new substance forms.']);
-W('n3','GenEd','Natural Sciences','Biology','Analyzing','Hard','Which statement correctly compares photosynthesis and cellular respiration?','Photosynthesis stores energy in glucose, while cellular respiration releases it as usable ATP.',['Photosynthesis releases energy from glucose, while cellular respiration stores it.','Both processes occur only in plant cells.','Cellular respiration produces oxygen, while photosynthesis consumes it.'],'Photosynthesis builds glucose using light energy; respiration breaks it down to make ATP.',['The roles are reversed.','Respiration occurs in plant and animal cells.','Oxygen is produced by photosynthesis and consumed by respiration.']);
-W('ss2','GenEd','Social Sciences','Economics','Applying','Moderate','After a typhoon, the price of rice rises sharply and families buy less. Which principle explains the drop in quantity bought?','Law of demand',['Law of supply','Law of diminishing returns','Comparative advantage'],'As price rises, quantity demanded falls, other things equal.',['The law of supply describes producers offering more as price rises.','Diminishing returns concern added inputs in production.','Comparative advantage concerns trade specialization.']);
-W('ss3','GenEd','Social Sciences','Political Science','Remembering','Easy','Under the 1987 Constitution, which body tries and decides impeachment cases?','The Senate',['The House of Representatives','The Supreme Court','The Sandiganbayan'],'The House has the exclusive power to initiate impeachment; the Senate has the sole power to try and decide.',['The House initiates but does not try the case.','The Supreme Court does not try impeachment cases.','The Sandiganbayan handles graft cases, not impeachment trials.']);
-W('c2','ProfEd','Child & Adolescent Development','Psychosocial','Applying','Moderate','A Grade 10 learner keeps switching friend groups, hobbies, and career plans while asking, "Who am I?" Which Erikson crisis is most evident?','Identity vs. role confusion',['Industry vs. inferiority','Intimacy vs. isolation','Initiative vs. guilt'],'Adolescents explore roles to form a coherent sense of self.',['Industry vs. inferiority is a school-age crisis about competence.','Intimacy vs. isolation is a young-adult crisis about close relationships.','Initiative vs. guilt is a preschool crisis about starting activities.']);
-W('c3','ProfEd','Child & Adolescent Development','Cognitive','Analyzing','Hard','A 6-year-old says a tall thin glass holds more juice than a short wide glass after the same juice is poured. Which concept does the child lack?','Conservation',['Object permanence','Hypothetical-deductive reasoning','Metacognition'],'Preoperational children center on one dimension (height) and have not yet attained conservation.',['Object permanence develops in infancy.','Hypothetical-deductive reasoning is a formal operational skill.','Metacognition is thinking about thinking and does not explain this error.']);
-W('fl2','ProfEd','Facilitating Learning','Differentiation','Evaluating','Hard','Mr. Reyes has learners reading at three different levels. Which approach best reflects differentiated instruction?','Offer tiered tasks on the same concept with varied supports.',['Give the same worksheet and extra time only to slower readers.','Group learners permanently by ability and teach each group different content.','Teach to the middle and let advanced learners tutor the rest.'],'Differentiation keeps the learning goal while varying content, process, or product.',['Extra time alone does not adjust the task or supports.','Permanent ability grouping with different content lowers expectations and equity.','Teaching to the middle ignores the needs of both ends.']);
-W('p1','ProfEd','Principles & Strategies of Teaching','Strategies','Applying','Moderate','A teacher wants learners to discover the relationship between a circle circumference and its diameter by measuring objects. Which strategy fits best?','Guided inquiry',['Lecture with demonstration','Drill and practice','Programmed instruction'],'Learners investigate and discover relationships with teacher guidance.',['A lecture tells the relationship instead of letting learners discover it.','Drill builds fluency, not discovery.','Programmed instruction uses sequenced frames, not open investigation.']);
+W('e2','GenEd','Purposive Communication (English)','Grammar','Applying','Moderate','Which sentence uses parallel structure correctly?','The new policy requires teachers to submit lesson plans, attend meetings, and mentor interns.',['The new policy requires teachers to submit lesson plans, attending meetings, and to mentor interns.','The new policy requires teachers submitting lesson plans, attend meetings, and mentoring interns.','The new policy requires lesson plans submitted, attending meetings, and to mentor interns.'],'All items in the series use the same verb form (base form after "to").',['It mixes a base form with "attending" and a repeated "to".','It mixes -ing forms with base forms.','It mixes a participle, a gerund, and an infinitive.']);
+W('f1','GenEd','Malayuning Komunikasyon (Filipino)','Gramatika','Applying','Moderate','Alin ang may wastong gamit ng "ng" at "nang"?','Umalis siya nang walang paalam.',['Bumili siya nang libro sa tindahan.','Si Ana ay kumakain ng mabilis.','Natapos ang gawain nang mga bata.'],'Ang "nang" ay pang-abay (paraan, panahon, o sanhi), gaya ng "nang walang paalam".',['Ang wasto ay "ng" bago ang layon: bumili ng libro.','Ang wasto ay "nang" sa pang-abay na paraan: kumakain nang mabilis.','Ang wasto ay "ng" sa gumaganap: natapos ng mga bata.']);
+W('n2','GenEd','Science, Technology & Society','Chemistry','Analyzing','Hard','A learner says boiling water is a chemical change because bubbles form. Which response is most accurate?','Boiling is a physical change: water changes state but remains H2O.',['It is chemical because a new gas forms.','It is chemical because heat is absorbed.','It is both chemical and physical because bubbles appear.'],'The bubbles are water vapor. No new substance forms, so only the state of matter changes.',['The gas is water vapor, the same substance as the liquid.','Absorbing heat also happens in physical changes such as melting.','A change is chemical only if a new substance forms.']);
+W('ss2','GenEd','The Contemporary World','Economics','Applying','Moderate','After a typhoon, the price of rice rises sharply and families buy less. Which principle explains the drop in quantity bought?','Law of demand',['Law of supply','Law of diminishing returns','Comparative advantage'],'As price rises, quantity demanded falls, other things equal.',['The law of supply describes producers offering more as price rises.','Diminishing returns concern added inputs in production.','Comparative advantage concerns trade specialization.']);
+W('ss3','GenEd','Readings in Philippine History','Constitution','Remembering','Easy','Under the 1987 Constitution, which body tries and decides impeachment cases?','The Senate',['The House of Representatives','The Supreme Court','The Sandiganbayan'],'The House has the exclusive power to initiate impeachment; the Senate has the sole power to try and decide.',['The House initiates but does not try the case.','The Supreme Court does not try impeachment cases.','The Sandiganbayan handles graft cases, not impeachment trials.']);
+W('c2','ProfEd','Child & Adolescent Learners','Psychosocial','Applying','Moderate','A Grade 10 learner keeps switching friend groups, hobbies, and career plans while asking, "Who am I?" Which Erikson crisis is most evident?','Identity vs. role confusion',['Industry vs. inferiority','Intimacy vs. isolation','Initiative vs. guilt'],'Adolescents explore roles to form a coherent sense of self.',['Industry vs. inferiority is a school-age crisis about competence.','Intimacy vs. isolation is a young-adult crisis about close relationships.','Initiative vs. guilt is a preschool crisis about starting activities.']);
+W('fl2','ProfEd','Facilitating Learner-Centered Teaching','Differentiation','Evaluating','Hard','Mr. Reyes has learners reading at three different levels. Which approach best reflects differentiated instruction?','Offer tiered tasks on the same concept with varied supports.',['Give the same worksheet and extra time only to slower readers.','Group learners permanently by ability and teach each group different content.','Teach to the middle and let advanced learners tutor the rest.'],'Differentiation keeps the learning goal while varying content, process, or product.',['Extra time alone does not adjust the task or supports.','Permanent ability grouping with different content lowers expectations and equity.','Teaching to the middle ignores the needs of both ends.']);
 W('p2','ProfEd','Principles & Strategies of Teaching','Objectives','Analyzing','Hard','Which objective is written at the Analyzing level of the revised Bloom taxonomy?','Differentiate fact from opinion in a news article.',['List the parts of a news article.','Write an original news article.','Judge which article is most credible using criteria.'],'Differentiating components and relationships is analysis.',['Listing is Remembering.','Writing an original article is Creating.','Judging against criteria is Evaluating.']);
-W('p3','ProfEd','Principles & Strategies of Teaching','Instruction','Remembering','Easy','According to Gagne, which event of instruction comes right after gaining attention?','Informing learners of the objective',['Presenting the content','Providing feedback','Assessing performance'],'Gagne sequence begins: gain attention, inform learners of the objective, stimulate recall of prior learning.',['Content is presented after recall of prior learning.','Feedback comes after learners perform.','Assessment comes near the end.']);
-W('cu1','ProfEd','Curriculum Development','Types','Remembering','Easy','Which type of curriculum refers to what the teacher actually teaches in the classroom?','Taught curriculum',['Recommended curriculum','Written curriculum','Tested curriculum'],'The taught curriculum is the delivered version in actual teaching.',['Recommended is proposed by experts or agencies.','Written is documented in guides and plans.','Tested is what assessments measure.']);
 W('cu2','ProfEd','Curriculum Development','K to 12','Applying','Moderate','A teacher in Bacolod uses a local festival as the setting of word problems. Which K to 12 curricular principle is applied?','Contextualization and localization',['Spiral progression','Rote memorization','Core curriculum design'],'RA 10533 supports contextualizing lessons to the learners community.',['Spiral progression revisits concepts at greater depth across grades.','Rote memorization is not a curricular principle.','A core curriculum organizes common learnings, not local linkage.']);
-W('cu3','ProfEd','Curriculum Development','Design','Understanding','Moderate','A planner first identifies desired results, then acceptable evidence, then the learning plan. Which model is followed?','Understanding by Design (backward design)',['Taba model','Forward design from activities','Hidden curriculum planning'],'Backward design starts with results and assessment evidence before activities.',['Taba begins by diagnosing needs.','Forward design begins with activities.','Hidden curriculum is not a planning model.']);
-W('t1','ProfEd','Educational Technology','Online Learning','Applying','Moderate','Which is an example of asynchronous online learning?','Learners watch a recorded lecture and post to a discussion board within the week.',['A live video class at a set time','A real-time chat quiz','A webinar with live questions'],'Asynchronous learning does not require everyone online at the same time.',['A live class is synchronous.','A real-time chat quiz is synchronous.','A live webinar is synchronous.']);
 W('t2','ProfEd','Educational Technology','SAMR','Applying','Moderate','A teacher replaces a paper worksheet with an identical PDF on a tablet with no change in the task. Which SAMR level is this?','Substitution',['Augmentation','Modification','Redefinition'],'Technology acts as a direct substitute with no functional change.',['Augmentation adds functional improvement.','Modification significantly redesigns the task.','Redefinition creates tasks that were previously inconceivable.']);
-W('t3','ProfEd','Educational Technology','Digital Citizenship','Evaluating','Hard','Which practice best respects copyright when using an online image in a class presentation?','Use an image with a Creative Commons license and give the required attribution.',['Use any image found online because it is for education.','Crop out the watermark.','Cite only the search engine.'],'Licensed images with proper attribution respect the creator rights.',['Educational use does not automatically remove copyright.','Removing a watermark hides ownership and is improper.','Citing a search engine does not credit the creator.']);
-W('sd1','ProfEd','Social Dimensions of Education','Inclusion','Evaluating','Hard','A learner with a hearing impairment joins a regular class. Which action best reflects inclusive education?','Adjust seating, use visual supports, and keep the learner in the regular class.',['Transfer the learner to a separate class.','Excuse the learner from graded work.','Let a classmate complete the learner tasks.'],'Inclusion adapts the environment and teaching so the learner participates fully.',['Segregation contradicts inclusion.','Excusing graded work lowers expectations.','Doing the work for the learner removes learning opportunities.']);
-W('sd2','ProfEd','Social Dimensions of Education','Gender','Applying','Moderate','Which classroom practice is gender-fair?','Assign leadership roles regardless of gender.',['Assign heavy tasks to boys and clerical tasks to girls.','Use "he" for all teachers in examples.','Group boys and girls separately in science.'],'Gender-fair practice gives equal opportunity and avoids stereotypes.',['This assigns tasks based on stereotypes.','Generic "he" reinforces stereotypes.','Separate grouping limits equal participation.']);
-W('sd3','ProfEd','Social Dimensions of Education','Laws','Remembering','Moderate','Which law recognizes and promotes the rights of Indigenous Cultural Communities and Indigenous Peoples?','RA 8371 (Indigenous Peoples Rights Act)',['RA 7277','RA 9155','RA 10533'],'IPRA (RA 8371) recognizes the rights of ICCs/IPs.',['RA 7277 is the Magna Carta for Disabled Persons.','RA 9155 is the Governance of Basic Education Act.','RA 10533 is the Enhanced Basic Education Act.']);
-W('tp2','ProfEd','The Teaching Profession','Ethics','Applying','Moderate','Days before grades are due, a parent gives Ms. Dela Cruz an expensive appliance and hints that the learner grade be considered. What should she do?','Politely decline and report to the school head if needed.',['Accept it because grades are already computed.','Accept it and give the same gift to all parents.','Accept it quietly to avoid offending the parent.'],'A gift tied to a requested concession compromises fairness; declining protects integrity.',['Computed grades can still be changed; the appearance of influence remains.','Equal gifts do not cure the breach.','Concealment worsens the violation.']);
-W('tp3','ProfEd','The Teaching Profession','Laws','Remembering','Moderate','Which law is known as the Magna Carta for Public School Teachers?','RA 4670',['RA 7836','RA 9155','RA 10912'],'RA 4670 protects the rights and welfare of public school teachers.',['RA 7836 professionalizes teaching through licensure.','RA 9155 governs basic education.','RA 10912 is the Continuing Professional Development Act of 2016.']);
+W('sd1','ProfEd','Social Dimensions & Inclusive Education','Inclusion','Evaluating','Hard','A learner with a hearing impairment joins a regular class. Which action best reflects inclusive education?','Adjust seating, use visual supports, and keep the learner in the regular class.',['Transfer the learner to a separate class.','Excuse the learner from graded work.','Let a classmate complete the learner tasks.'],'Inclusion adapts the environment and teaching so the learner participates fully.',['Segregation contradicts inclusion.','Excusing graded work lowers expectations.','Doing the work for the learner removes learning opportunities.']);
 W('m1','Spec','Mathematics','History & Teaching of Mathematics','Applying','Moderate','A teacher guides learners to understand the problem, plan, carry out the plan, and look back. Which framework is this?','Polya four-step problem solving',['Bloom taxonomy','Gagne events of instruction','Van Hiele levels'],'Polya: understand the problem, devise a plan, carry out the plan, look back.',['Bloom classifies cognitive levels.','Gagne describes events of instruction.','Van Hiele describes levels of geometric thinking.']);
-W('m2','Spec','Mathematics','History & Teaching of Mathematics','Understanding','Moderate','A learner recognizes shapes only by their overall appearance. At which Van Hiele level is the learner?','Level 0: Visualization',['Level 1: Analysis','Level 2: Informal deduction','Level 3: Formal deduction'],'Recognizing shapes by appearance is the visualization level.',['Analysis recognizes properties of shapes.','Informal deduction relates properties.','Formal deduction involves proofs.']);
-W('m3','Spec','Mathematics','Geometry','Analyzing','Hard','A rectangle has its length doubled and its width tripled. By what factor does its area change?','6',['5','2','9'],'Area scales by 2 x 3 = 6.',['Adding the factors is a common slip.','Doubling only the length ignores the width.','Squaring one factor mixes up the scale factors.']);
-W('en1','Spec','English','Literature','Analyzing','Moderate','A story ends with a character receiving exactly what he tried to avoid, the opposite of what readers expect. Which device is used?','Situational irony',['Foreshadowing','Flashback','Allegory'],'An outcome contrary to expectation is situational irony.',['Foreshadowing hints at later events.','Flashback shows earlier events.','Allegory uses characters to represent abstract ideas.']);
-W('en2','Spec','English','Language Teaching & Assessment','Applying','Moderate','Which activity best reflects communicative language teaching?','A role-play in which learners negotiate a restaurant order.',['Choral repetition of a dialogue','Translation of sentences','Memorizing verb tables'],'CLT emphasizes meaningful communication and negotiation of meaning.',['Choral repetition is drill.','Translation is form-focused.','Memorization focuses on form, not communication.']);
-W('en3','Spec','English','Grammar & Rhetoric','Analyzing','Moderate','Which sentence contains a dangling modifier?','Walking to school, the rain began to pour.',['Walking to school, Ana felt the rain begin to pour.','As Ana walked to school, the rain began to pour.','The rain began to pour while Ana walked to school.'],'The introductory phrase seems to describe "the rain", which cannot walk.',['Here the phrase correctly modifies Ana.','The clause names the doer, so no modifier dangles.','The clause names the doer, so no modifier dangles.']);
-W('fi1','Spec','Filipino','Panitikan','Remembering','Moderate','Alin ang epiko ng mga Ilokano?','Biag ni Lam-ang',['Ibalon','Hudhud','Darangen'],'Ang Biag ni Lam-ang ay epikong Ilokano.',['Ang Ibalon ay epiko ng mga Bikolano.','Ang Hudhud ay epiko ng mga Ifugao.','Ang Darangen ay epiko ng mga Maranao.']);
-W('fi2','Spec','Filipino','Gramatika at Retorika','Applying','Easy','Ano ang kayarian ng salitang "bahay-kubo"?','Tambalan',['Payak','Maylapi','Inuulit'],'Binubuo ito ng dalawang salitang pinagsama.',['Ang payak ay salitang-ugat lamang.','Ang maylapi ay may panlapi.','Ang inuulit ay inuulit ang buo o bahagi ng salita.']);
-W('fi3','Spec','Filipino','Pagtuturo ng Filipino','Understanding','Moderate','Aling teorya ang nagsasabing likas sa tao ang kakayahang matuto ng wika?','Teoryang Nativist ni Chomsky',['Teoryang Behaviorist ni Skinner','Teoryang Interaksyonista ni Vygotsky','Teoryang Kognitibo ni Piaget'],'Ayon kay Chomsky, may likas na kakayahan sa wika ang tao (Language Acquisition Device).',['Binibigyang-diin ni Skinner ang paulit-ulit na pagpapatibay.','Binibigyang-diin ni Vygotsky ang panlipunang interaksyon.','Binibigyang-diin ni Piaget ang kognitibong pag-unlad.']);
-W('b1','Spec','Biological Science','Cell Biology & Genetics','Applying','Hard','Two heterozygous tall pea plants (Tt) are crossed. What fraction of offspring is expected to be short?','1/4',['1/2','3/4','0'],'Tt x Tt gives TT, Tt, Tt, tt; only tt (1/4) is short.',['1/2 is the fraction of heterozygotes.','3/4 is the fraction showing the dominant tall trait.','Short plants can appear because both parents carry t.']);
-W('b2','Spec','Biological Science','Cell Biology & Genetics','Understanding','Moderate','Which process produces genetically varied gametes through crossing over?','Meiosis I (prophase I)',['Mitosis','Binary fission','Meiosis II'],'Crossing over between homologous chromosomes occurs in prophase I of meiosis.',['Mitosis produces identical cells.','Binary fission is asexual reproduction.','Meiosis II separates sister chromatids without crossing over.']);
-W('b3','Spec','Biological Science','Human Biology','Remembering','Easy','Which vessel carries oxygenated blood from the lungs to the heart?','Pulmonary vein',['Pulmonary artery','Aorta','Vena cava'],'The pulmonary veins return oxygenated blood to the left atrium.',['The pulmonary artery carries deoxygenated blood to the lungs.','The aorta carries oxygenated blood from the heart to the body.','The vena cava returns deoxygenated blood from the body.']);
-W('b4','Spec','Biological Science','Ecology & Evolution','Applying','Moderate','Barnacles attach to a whale without helping or harming it. Which interaction is this?','Commensalism',['Mutualism','Parasitism','Predation'],'One organism benefits while the other is unaffected.',['Mutualism benefits both.','Parasitism harms the host.','Predation involves killing and eating prey.']);
-W('ph1','Spec','Physical Science','Mechanics & Energy','Applying','Moderate','A 2 kg cart accelerates at 3 m/s2. What is the net force?','6 N',['1.5 N','5 N','18.6 N'],'F = ma = 2 x 3 = 6 N.',['This divides instead of multiplying.','This adds mass and acceleration.','This also multiplies by 9.8, which is not needed.']);
-W('ph2','Spec','Physical Science','Chemistry','Understanding','Moderate','Which statement describes an exothermic reaction?','It releases heat, so the container feels warm.',['It absorbs heat, so the container feels cold.','It involves no energy change.','It always needs a spark to continue.'],'Exothermic reactions release energy to the surroundings.',['That describes an endothermic reaction.','Chemical reactions involve energy changes.','Activation conditions vary and are unrelated to heat release.']);
-W('ph3','Spec','Physical Science','Earth & Space','Remembering','Easy','Which layer of Earth is liquid?','Outer core',['Mantle','Inner core','Crust'],'The outer core is molten iron and nickel.',['The mantle is mostly solid rock.','The inner core is solid.','The crust is solid rock.']);
-W('so1','Spec','Social Studies','Philippine History','Remembering','Easy','Which event restored democratic institutions in the Philippines in 1986?','EDSA People Power Revolution',['Declaration of Martial Law','Ratification of the 1973 Constitution','Hukbalahap rebellion'],'The 1986 People Power Revolution ended the Marcos regime.',['Martial law (1972) began authoritarian rule.','The 1973 Constitution supported the Marcos regime.','The Huk rebellion was an earlier peasant uprising.']);
-W('so2','Spec','Social Studies','Economics & Governance','Understanding','Moderate','Which measures the value of goods and services produced within a country borders, regardless of ownership?','Gross Domestic Product (GDP)',['Gross National Income','Inflation rate','Unemployment rate'],'GDP counts production inside the territory.',['GNI counts income earned by citizens, wherever produced.','Inflation measures price changes.','Unemployment measures jobless workers.']);
-W('so3','Spec','Social Studies','Geography & Culture','Remembering','Easy','Which imaginary line is at 0 degrees latitude?','Equator',['Prime Meridian','Tropic of Cancer','International Date Line'],'The equator is at 0 degrees latitude.',['The Prime Meridian is 0 degrees longitude.','The Tropic of Cancer is about 23.5 degrees north.','The International Date Line is near 180 degrees longitude.']);
-W('v1','Spec','Values Education','Teaching Values','Applying','Moderate','A teacher asks learners to choose, prize, and act on a value after weighing alternatives. Which approach is this?','Values clarification',['Inculcation','Moral reasoning','Action learning'],'Values clarification helps learners choose freely and prize their values.',['Inculcation transmits values directly.','Moral reasoning develops justifications at stages.','Action learning focuses on solving real problems.']);
-W('v2','Spec','Values Education','Moral Development & Ethics','Analyzing','Moderate','A learner returns a lost wallet only to avoid punishment. At which Kohlberg level is the reasoning?','Preconventional',['Conventional','Postconventional','Universal principles'],'Avoiding punishment is Preconventional Stage 1.',['Conventional reasoning appeals to social approval or law and order.','Postconventional reasoning uses social contract and principles.','Universal principles belong to the postconventional level.']);
-W('v3','Spec','Values Education','Philosophy of the Human Person','Remembering','Easy','Which philosopher is known for "I think, therefore I am"?','Rene Descartes',['Immanuel Kant','Socrates','John Locke'],'Descartes used this statement as the foundation of certain knowledge.',['Kant is known for the categorical imperative.','Socrates is known for the Socratic method.','Locke is known for empiricism.']);
-W('ma1','Spec','MAPEH','Music & Arts','Remembering','Easy','Which musical term means gradually getting louder?','Crescendo',['Diminuendo','Staccato','Legato'],'Crescendo means gradually louder.',['Diminuendo means gradually softer.','Staccato means short, detached notes.','Legato means smooth, connected notes.']);
-W('ma2','Spec','MAPEH','Music & Arts','Understanding','Moderate','Which element of art refers to the lightness or darkness of a color?','Value',['Hue','Texture','Line'],'Value describes how light or dark a color is.',['Hue is the name of the color.','Texture is the surface quality.','Line is a mark connecting points.']);
-W('ma3','Spec','MAPEH','Physical Education & Health','Applying','Moderate','Which fitness component is measured by the number of push-ups done in one minute?','Muscular endurance',['Flexibility','Cardiorespiratory endurance','Body composition'],'Repeated contractions over time measure muscular endurance.',['Flexibility is range of motion.','Cardiorespiratory endurance is measured by sustained aerobic tests.','Body composition measures fat and lean mass.']);
-W('tl1','Spec','TLE / TVTEd','Home Economics & Entrepreneurship','Understanding','Moderate','Which financial statement shows income and expenses over a period?','Income statement',['Balance sheet','Cash receipts journal','Trial balance'],'An income statement reports revenues and expenses for a period.',['A balance sheet shows assets, liabilities, and equity at a point in time.','A cash receipts journal records cash received.','A trial balance lists account balances to check that debits equal credits.']);
-W('tl2','Spec','TLE / TVTEd','Home Economics & Entrepreneurship','Applying','Moderate','Which practice best prevents cross-contamination in the kitchen?','Use separate cutting boards for raw meat and vegetables.',['Rinse the same board with cold water between uses.','Store raw meat above cooked foods.','Wipe knives with a dry cloth.'],'Separate tools prevent transfer of bacteria.',['Cold water does not remove bacteria.','Raw meat above cooked food can drip onto it.','A dry cloth does not sanitize.']);
-W('tl3','Spec','TLE / TVTEd','ICT & Industrial Arts','Applying','Moderate','Which spreadsheet reference stays fully fixed when a formula is copied to other cells?','$B$2',['B2','B$2','$B2'],'Absolute references lock both column and row.',['B2 is relative and changes with both.','B$2 locks only the row.','$B2 locks only the column.']);
+W('m3','Spec','Mathematics','Plane & Solid Geometry','Analyzing','Hard','A rectangle has its length doubled and its width tripled. By what factor does its area change?','6',['5','2','9'],'Area scales by 2 x 3 = 6.',['Adding the factors is a common slip.','Doubling only the length ignores the width.','Squaring one factor mixes up the scale factors.']);
+
 function money(n){return '\u20b1'+n.toFixed(2)}
 var G={
-g1:function(){var P=rnd([800,1000,1500,2000,2400]),a=rnd([10,20,25,30]),b=rnd([10,15,20]),f=P*(100-a)*(100-b)/10000,t=P*(100-a-b)/100,fa=P*(100-a)/100,d2=P*(100-(a+b)/2)/100,o=[money(f),money(t),money(fa),money(d2)];if(new Set(o).size<4)return null;return mk('g1:'+P+'-'+a+'-'+b,'GenEd','Mathematics: Percent and Successive Discounts','Applying','Hard',FM,'A bookstore marks a reviewer at '+money(P)+', then gives successive discounts of '+a+'% and '+b+'%. What is the final price?',o,0,'Price after first discount: '+P+' x '+(100-a)/100+' = '+money(fa)+'. Then '+(100-b)+'% of that: '+money(fa)+' x '+(100-b)/100+' = '+money(f)+'.',['','Adding '+a+'% and '+b+'% ignores that the second discount applies to the reduced price.','This is the price after only the first discount.','This applies the average of the two rates as one discount, which is not how successive discounts work.'])},
-g2:function(){var S0=ri(30,90),D=ri(2,20);if((S0+D)%2)D++;var L=(S0+D)/2,o=[L,(S0-D)/2,S0/2,S0-D];if(new Set(o).size<4)return null;return mk('g2:'+S0+'-'+D,'GenEd','Mathematics: Algebra and Systems of Equations','Applying','Moderate',FM,'The sum of two numbers is '+S0+' and their difference is '+D+'. What is the larger number?',o.map(String),0,'Add the equations: 2x = '+S0+' + '+D+' = '+(S0+D)+', so x = '+L+'.',['','This is the smaller number, (sum - difference)/2.','This is the average of the two numbers, not the larger one.','This subtracts without solving the system.'])},
-g3:function(){var b1=ri(6,14),b2=ri(16,26),h=ri(4,12);if((b1+b2)*h%2)h++;var A=(b1+b2)*h/2,o=[A,(b1+b2)*h,b2*h,b1*h/2];if(new Set(o).size<4)return null;return mk('g3:'+b1+'-'+b2+'-'+h,'Spec','Mathematics: Plane Geometry, Area of a Trapezoid','Applying','Hard',FM,'A trapezoid has parallel sides '+b1+' cm and '+b2+' cm and height '+h+' cm. What is its area?',o.map(function(v){return v+' cm\u00b2'}),0,'A = (b1 + b2)h/2 = ('+b1+' + '+b2+')('+h+')/2 = '+A+' cm\u00b2.',['','This forgets to divide by 2.','This treats the figure as a rectangle using the longer base.','This computes only a triangle area from the shorter base.'])},
-g4:function(){var k=ri(3,6),n=Math.pow(2,k);return mk('g4:'+k,'Spec','Mathematics: Probability, Complementary Events','Analyzing','Hard',FM,'A fair coin is tossed '+k+' times. What is the probability of getting at least one head?',[(n-1)+'/'+n,'1/'+n,k+'/'+n,'1/2'],0,'P(at least one head) = 1 - P(all tails) = 1 - 1/'+n+' = '+(n-1)+'/'+n+'.',['','1/'+n+' is the probability of ALL tails, the complement.',k+'/'+n+' counts only outcomes with exactly one head.','1/2 is the probability for a single toss.'])},
+g1:function(){var P=rnd([800,1000,1500,2000,2400]),a=rnd([10,20,25,30]),b=rnd([10,15,20]),f=P*(100-a)*(100-b)/10000,t=P*(100-a-b)/100,fa=P*(100-a)/100,d2=P*(100-(a+b)/2)/100,o=[money(f),money(t),money(fa),money(d2)];if(new Set(o).size<4)return null;return mk('g1:'+P+'-'+a+'-'+b,'GenEd','Mathematics in the Modern World: Successive Discounts','Applying','Hard',FM,'A bookstore marks a reviewer at '+money(P)+', then gives successive discounts of '+a+'% and '+b+'%. What is the final price?',o,0,'Price after first discount: '+P+' x '+(100-a)/100+' = '+money(fa)+'. Then '+(100-b)+'% of that: '+money(fa)+' x '+(100-b)/100+' = '+money(f)+'.',['','Adding '+a+'% and '+b+'% ignores that the second discount applies to the reduced price.','This is the price after only the first discount.','This applies the average of the two rates as one discount, which is not how successive discounts work.'])},
+g2:function(){var S0=ri(30,90),D=ri(2,20);if((S0+D)%2)D++;var L=(S0+D)/2,o=[L,(S0-D)/2,S0/2,S0-D];if(new Set(o).size<4)return null;return mk('g2:'+S0+'-'+D,'GenEd','Mathematics in the Modern World: Systems of Equations','Applying','Moderate',FM,'The sum of two numbers is '+S0+' and their difference is '+D+'. What is the larger number?',o.map(String),0,'Add the equations: 2x = '+S0+' + '+D+' = '+(S0+D)+', so x = '+L+'.',['','This is the smaller number, (sum - difference)/2.','This is the average of the two numbers, not the larger one.','This subtracts without solving the system.'])},
+g3:function(){var b1=ri(6,14),b2=ri(16,26),h=ri(4,12);if((b1+b2)*h%2)h++;var A=(b1+b2)*h/2,o=[A,(b1+b2)*h,b2*h,b1*h/2];if(new Set(o).size<4)return null;return mk('g3:'+b1+'-'+b2+'-'+h,'Spec','Mathematics: Plane & Solid Geometry','Applying','Hard',FM,'A trapezoid has parallel sides '+b1+' cm and '+b2+' cm and height '+h+' cm. What is its area?',o.map(function(v){return v+' cm\u00b2'}),0,'A = (b1 + b2)h/2 = ('+b1+' + '+b2+')('+h+')/2 = '+A+' cm\u00b2.',['','This forgets to divide by 2.','This treats the figure as a rectangle using the longer base.','This computes only a triangle area from the shorter base.'])},
+g4:function(){var k=ri(3,6),n=Math.pow(2,k);return mk('g4:'+k,'Spec','Mathematics: Probability & Statistics','Analyzing','Hard',FM,'A fair coin is tossed '+k+' times. What is the probability of getting at least one head?',[(n-1)+'/'+n,'1/'+n,k+'/'+n,'1/2'],0,'P(at least one head) = 1 - P(all tails) = 1 - 1/'+n+' = '+(n-1)+'/'+n+'.',['','1/'+n+' is the probability of ALL tails, the complement.',k+'/'+n+' counts only outcomes with exactly one head.','1/2 is the probability for a single toss.'])},
 g5:function(){var m=ri(28,38),s=rnd([4,6,8]),z=rnd([-2,-1.5,-1,1,1.5,2]),x=m+z*s,o=[z.toFixed(2),(-z).toFixed(2),(z/s).toFixed(2),(x/s).toFixed(2)];if(new Set(o).size<4)return null;return mk('g5:'+m+'-'+s+'-'+x,'ProfEd','Assessment in Learning: Standard (z) Scores','Applying','Hard',FM,'On a 50-item test the mean is '+m+' and the standard deviation is '+s+'. A learner scored '+x+'. What is the learner z-score?',o,0,'z = (X - mean)/SD = ('+x+' - '+m+')/'+s+' = '+z.toFixed(2)+'.',['','The sign is reversed: the mean was subtracted from the score in the wrong order.','This divides the z-score by SD again, which is (X - mean)/SD squared.','This divides the raw score by SD and never subtracts the mean.'])},
 g6:function(){var n=rnd([8,10,12,15]),U0=ri(Math.ceil(n*.6),n),L=ri(1,Math.max(1,U0-2)),D=(U0-L)/n,o=[D.toFixed(2),((U0+L)/(2*n)).toFixed(2),((U0-L)/(U0+L)).toFixed(2),((L-U0)/n).toFixed(2)];if(U0<=L||new Set(o).size<4)return null;return mk('g6:'+n+'-'+U0+'-'+L,'ProfEd','Assessment in Learning: Discrimination Index','Applying','Hard',FM,'For one item, '+U0+' of '+n+' learners in the upper group and '+L+' of '+n+' learners in the lower group answered correctly. What is the discrimination index?',o,0,'D = (U - L)/n = ('+U0+' - '+L+')/'+n+' = '+D.toFixed(2)+'.',['','This is the difficulty index, (U + L)/2n.','This divides by (U + L), which is not the formula.','This subtracts in the wrong order, giving a negative index.'])}
 };
-var GENS=[['g1','GenEd','Mathematics',''],['g2','GenEd','Mathematics',''],['g5','ProfEd','Assessment in Learning',''],['g6','ProfEd','Assessment in Learning',''],['g3','Spec','Mathematics','Geometry'],['g4','Spec','Mathematics','Probability & Statistics'],['g7','Spec','Mathematics','Calculus'],['g8','Spec','Mathematics','Trigonometry'],['g9','Spec','Mathematics','Analytic Geometry'],['g10','Spec','Mathematics','Arithmetic & Number Theory'],['g11','Spec','Mathematics','Algebra']];
-G.g7=function(){var a=ri(2,9),n=ri(2,6),sp=function(e){return e===1?'':String(e).split('').map(function(c){return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'[+c]}).join('')},T=function(c,e){return c+'x'+sp(e)},o=[T(a*n,n-1),T(a,n-1),T(a*(n-1),n-1),T(a,n+1)+'/'+(n+1)];if(new Set(o).size<4)return null;return mk('g7:'+a+'-'+n,'Spec','Calculus: Power Rule','Applying','Hard',FM,'Differentiate f(x) = '+T(a,n)+'.',o,0,'d/dx ('+T(a,n)+') = '+a+'\u00b7'+n+'\u00b7x'+sp(n-1)+' = '+o[0]+'.',['','The exponent was not multiplied into the coefficient.','The coefficient was multiplied by n - 1 instead of n.','This is the integral pattern, not the derivative.'])};
-G.g8=function(){var t=rnd([[3,4,5],[5,12,13],[8,15,17]]),k=ri(1,6),r=rnd(['sin','cos','tan']),f={sin:[0,2],cos:[1,2],tan:[0,1]}[r],S1=function(i,j){return t[i]+'/'+t[j]},c=S1(f[0],f[1]),oth={sin:[S1(1,2),S1(0,1)],cos:[S1(0,2),S1(0,1)],tan:[S1(0,2),S1(1,2)]}[r],o=[c,oth[0],oth[1],S1(f[1],f[0])],nm={sin:'opposite/hypotenuse',cos:'adjacent/hypotenuse',tan:'opposite/adjacent'}[r];return mk('g8:'+r+t.join('-')+'-'+k,'Spec','Trigonometry: Right-Triangle Ratios','Applying','Moderate',FM,'In a right triangle the side opposite angle \u03b8 is '+t[0]*k+', the adjacent side is '+t[1]*k+' and the hypotenuse is '+t[2]*k+'. What is '+r+' \u03b8?',o,0,r+' \u03b8 = '+nm+' = '+t[f[0]]*k+'/'+t[f[1]]*k+' = '+c+'.',['','This ratio belongs to a different trigonometric function.','This ratio belongs to a different trigonometric function.','This is the reciprocal of the correct ratio (inverted step).'])};
-G.g9=function(){var k=ri(1,5),x=ri(-3,3),y=ri(-3,3);return mk('g9:'+k+'-'+x+'-'+y,'Spec','Analytic Geometry: Distance Formula','Applying','Moderate',FM,'What is the distance between ('+x+', '+y+') and ('+(x+3*k)+', '+(y+4*k)+')?',[String(5*k),String(7*k),String(25*k*k),String(k)],0,'d = \u221a[('+3*k+')\u00b2 + ('+4*k+')\u00b2] = \u221a'+(25*k*k)+' = '+5*k+'.',['','Adding the horizontal and vertical changes ignores the Pythagorean theorem.','This is d squared, so the square root was skipped.','This is only the scale factor, not the distance.'])};
-G.g10=function(){var t=rnd([[2,3],[3,5],[4,5],[5,7],[2,7]]),g=rnd([3,4,6,8,12]),A=g*t[0],B2=g*t[1];return mk('g10:'+A+'-'+B2,'Spec','Arithmetic and Number Theory: GCF','Applying','Moderate',FM,'What is the greatest common factor of '+A+' and '+B2+'?',[String(g),String(g*t[0]*t[1]),String(g*t[0]),String(g*t[1])],0,'Both numbers are multiples of '+g+'; the cofactors '+t[0]+' and '+t[1]+' share no common factor, so the GCF is '+g+'.',['','This is the least common multiple, not the GCF.','This number does not divide the other number.','This number does not divide the other number.'])};
-G.g11=function(){for(var t=0;t<30;t++){var p=ri(1,8),q=p+ri(1,6),S0=p+q,P0=p*q;if(new Set([q,p,-q,S0]).size<4)continue;return mk('g11:'+p+'-'+q,'Spec','Algebra: Quadratic Equations','Applying','Moderate',FM,'What is the larger root of x\u00b2 - '+S0+'x + '+P0+' = 0?',[q,p,-q,S0].map(String),0,'Find two numbers with sum '+S0+' and product '+P0+': '+p+' and '+q+'. So (x - '+p+')(x - '+q+') = 0 and the larger root is '+q+'.',['','This is the smaller root.','This has the wrong sign: the factor (x - '+q+') was misread.','This is the sum of the roots, not a root.'])}return null};
+var GENS=[['g1','GenEd','Mathematics in the Modern World',''],['g2','GenEd','Mathematics in the Modern World',''],['g5','ProfEd','Assessment in Learning',''],['g6','ProfEd','Assessment in Learning',''],['g3','Spec','Mathematics','Plane & Solid Geometry'],['g4','Spec','Mathematics','Probability & Statistics']];
 function prep(r){var od=shuf([0,1,2,3]);return Object.assign({},r,{o:od.map(function(i){return r.o[i]}),x:od.map(function(i){return r.x[i]}),a:od.indexOf(r.a),raw:r})}
 
-/* ---------- AI generator ---------- */
-async function generateAIItems(opts){
- var track=opts.track,area=opts.area,sub=opts.sub||'',n=opts.n||10;
- var notes=opts.notesText?'\nBase the questions strictly on these study notes:\n'+opts.notesText.slice(0,12000):'';
- var prompt='Generate '+n+' Philippine Licensure Examination for Professional Teachers (LEPT) multiple-choice questions.\n'
-  +'Track: '+track+' ('+(TRN[track]||track)+'), Area: '+area+(sub?', Sub-area: '+sub:'')+'.\n'
-  +'Align with PRC Table of Specifications and DepEd MATATAG curriculum. Use situational classroom scenarios where appropriate.'+notes+'\n\n'
-  +'Return ONLY a valid JSON array of '+n+' objects with these exact keys:\n'
-  +'{"track":"'+track+'","area":"'+area+'","sub":"'+sub+'","comp":"'+area+(sub?': '+sub:'')+'","lvl":"Remembering|Understanding|Applying|Analyzing|Evaluating","diff":"Easy|Moderate|Hard","mode":"AI Generated","q":"question stem","o":["correct choice","trap 1","trap 2","trap 3"],"a":0,"why":"why option 0 is right","x":["","why trap 1 is wrong","why trap 2 is wrong","why trap 3 is wrong"]}';
- var res=await fetch('/api/generate',{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({prompt:prompt,useSearch:!!opts.useSearch,searchQuery:'DepEd MATATAG PRC LEPT '+area+' '+sub})
- });
- var data=await res.json();
- if(!res.ok)throw new Error(data.error||'AI generation failed');
- var clean=String(data.text||'[]').replace(/^```json\s*|```\s*$/g,'').replace(/\\\\circ/g,'\u00b0').replace(/\\circ/g,'\u00b0').trim();
- var parsed=JSON.parse(clean);
- if(!Array.isArray(parsed))throw new Error('Invalid response format');
- return parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it,idx){
-  return {
-   id:'ai'+hsh(it.q+'|'+idx+'|'+Date.now()),
-   track:track,
-   area:area,
-   sub:sub,
-   comp:it.comp||(area+(sub?': '+sub:'')),
-   lvl:it.lvl||'Applying',
-   diff:it.diff||'Moderate',
-   mode:'AI Generated',
-   q:String(it.q),
-   o:it.o.map(String),
-   a:0,
-   why:String(it.why||''),
-   x:Array.isArray(it.x)&&it.x.length===4?it.x.map(String):['','Incorrect option.','Incorrect option.','Incorrect option.']
-  };
- });
+/* ---------- AI Question Pool Cache (Reuse 15-20% of previous AI questions) ---------- */
+function getAIPool(){return lsg('ai_pool_v1',[])}
+function saveToAIPool(items){
+  if(!items||!items.length)return;
+  var pool=getAIPool(),seen={};
+  pool.forEach(function(it){seen[it.q.toLowerCase().trim()]=1});
+  items.forEach(function(it){
+    var k=it.q.toLowerCase().trim();
+    if(!seen[k]){seen[k]=1;pool.unshift(it)}
+  });
+  lss('ai_pool_v1',pool.slice(0,600));
+}
+function sampleCachedAI(track,area,sub,count){
+  if(count<=0)return [];
+  var pool=getAIPool().filter(function(it){
+    if(it.track!==track)return false;
+    if(area&&it.area!==area)return false;
+    if(sub&&it.sub&&it.sub!==sub)return false;
+    return true;
+  });
+  if(!pool.length)return [];
+  // Prefer unseen items first, then older seen items
+  var unseen=shuf(pool.filter(function(it){return !(S&&S.seen[it.id])}));
+  var seen=shuf(pool.filter(function(it){return S&&S.seen[it.id]}));
+  return unseen.concat(seen).slice(0,count).map(function(it){
+    return Object.assign({},it,{mode:'AI Bank (Reviewed)'});
+  });
 }
 
-/* ---------- selection, strict subject isolation ---------- */
-function inSel(q,p){if(q.track!==p.track)return false;if(p.track==='Spec')return q.area===p.major&&(!p.subs.length||p.subs.indexOf(q.sub)>=0);return p.areas.indexOf(q.area)>=0}
-function selOK(p){return p.track==='Spec'||p.areas.length>0}
-function pickList(p){return p.track==='Spec'?(SPEC[p.major]||[]):AREAS[p.track]}
+/* ---------- Smart Batched AI Generator ---------- */
+async function fetchAIBatch(opts){
+  var track=opts.track,area=opts.area,sub=opts.sub||'',n=opts.n||10;
+  var areaPrompt=area
+    ? ('Area: '+area+(sub?', Sub-area: '+sub:''))
+    : ('Distribute items across all official PRC '+TRN[track]+' areas: '+(AREAS[track]||[]).join(', '));
+  var notes=opts.notesText?'\nBase the questions strictly on these study notes:\n'+opts.notesText.slice(0,12000):'';
+  var avoid=opts.avoidStems&&opts.avoidStems.length
+    ? '\nAvoid duplicating these already-generated stems:\n- '+opts.avoidStems.slice(-15).join('\n- ')
+    : '';
+  var prompt='Generate '+n+' Philippine Licensure Examination for Professional Teachers (LEPT) multiple-choice questions.\n'
+   +'Track: '+track+' ('+(TRN[track]||track)+'). '+areaPrompt+'.\n'
+   +'Align with 2026 PRC BPT Table of Specifications and DepEd MATATAG curriculum. Use realistic classroom/applied scenarios.'+notes+avoid+'\n\n'
+   +'Return ONLY a JSON array of '+n+' objects with these exact keys:\n'
+   +'{"track":"'+track+'","area":"'+(area||'General')+'","sub":"'+sub+'","comp":"'+(area||TRN[track])+(sub?': '+sub:'')+'","lvl":"Remembering|Understanding|Applying|Analyzing|Evaluating","diff":"Easy|Moderate|Hard","mode":"AI Generated","q":"question stem","o":["correct choice","trap 1","trap 2","trap 3"],"a":0,"why":"why option 0 is right","x":["","why trap 1 is wrong","why trap 2 is wrong","why trap 3 is wrong"]}';
+
+  var res=await fetch('/api/generate',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({prompt:prompt,useSearch:!!opts.useSearch,searchQuery:'PRC LEPT DepEd MATATAG '+(area||TRN[track])+' '+sub})
+  });
+  var data=await res.json();
+  if(!res.ok)throw new Error(data.error||'AI generation failed');
+  var clean=String(data.text||'[]').replace(/^```json\s*|```\s*$/g,'').replace(/\\\\circ/g,'\u00b0').replace(/\\circ/g,'\u00b0').trim();
+  var parsed=JSON.parse(clean);
+  if(!Array.isArray(parsed))throw new Error('Invalid response format');
+  var out=parsed.filter(function(it){return it&&it.q&&Array.isArray(it.o)&&it.o.length===4}).map(function(it,idx){
+   return {
+    id:'ai'+hsh(it.q+'|'+idx+'|'+Date.now()),
+    track:track,
+    area:area||String(it.area||TRN[track]),
+    sub:sub||String(it.sub||''),
+    comp:it.comp||((area||TRN[track])+(sub?': '+sub:'')),
+    lvl:it.lvl||'Applying',
+    diff:it.diff||'Moderate',
+    mode:'AI Generated',
+    q:String(it.q),
+    o:it.o.map(String),
+    a:0,
+    why:String(it.why||''),
+    x:Array.isArray(it.x)&&it.x.length===4?it.x.map(String):['','Incorrect option.','Incorrect option.','Incorrect option.']
+   };
+  });
+  saveToAIPool(out);
+  return out;
+}
+
+/* Smart Batched Orchestrator: reuses ~18% cached AI questions + streams batches of 22 items */
+async function startSmartBatchedAIQuiz(opts){
+  if(!U){openAuth('signup');return}
+  var totalTarget=opts.n||10;
+  // Reuse up to 18% from previously generated AI questions (at least 1 if target >= 6 and pool exists)
+  var reuseCap=totalTarget>=6?Math.max(1,Math.round(totalTarget*0.18)):0;
+  var reused=opts.notesText?[]:sampleCachedAI(opts.track,opts.area,opts.sub,reuseCap);
+  var freshNeeded=Math.max(0,totalTarget-reused.length);
+  var BATCH_SIZE=22;
+  var batchSizes=[];
+  var rem=freshNeeded;
+  while(rem>0){var take=Math.min(BATCH_SIZE,rem);batchSizes.push(take);rem-=take;}
+
+  var initialItems=reused.slice();
+  var firstBatchSize=batchSizes.shift()||0;
+
+  if(firstBatchSize>0){
+    var b1=await fetchAIBatch(Object.assign({},opts,{n:firstBatchSize,avoidStems:initialItems.map(function(x){return x.q})}));
+    initialItems=shuf(initialItems.concat(b1));
+  }
+  if(!initialItems.length)throw new Error('No items returned');
+
+  var totalBatches=batchSizes.length+1;
+  var genState={active:batchSizes.length>0,done:1,total:totalBatches,target:totalTarget};
+  startQuiz({
+    mode:opts.mode||'practice',
+    raw:initialItems,
+    n:totalTarget,
+    sel:opts.sel||{track:opts.track},
+    customMins:opts.customMins,
+    boardMeta:opts.boardMeta,
+    batchState:genState
+  });
+
+  // Stream remaining batches in the background while user is already answering!
+  if(batchSizes.length>0){
+    (async function(){
+      var quizRef=Q;
+      for(var bIdx=0;bIdx<batchSizes.length;bIdx++){
+        if(!Q||Q!==quizRef||Q.fin)break;
+        try{
+          var nextBatch=await fetchAIBatch(Object.assign({},opts,{
+            n:batchSizes[bIdx],
+            avoidStems:Q.items.map(function(x){return x.q})
+          }));
+          if(!Q||Q!==quizRef||Q.fin)break;
+          nextBatch.map(prep).forEach(function(item){
+            if(Q.items.length<totalTarget)Q.items.push(item);
+          });
+          genState.done++;
+          if(bIdx===batchSizes.length-1)genState.active=false;
+          if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
+        }catch(err){
+          console.warn('Background batch skipped:',err);
+          genState.done++;
+          if(bIdx===batchSizes.length-1)genState.active=false;
+          if(!$('#v-quiz').hidden&&!Q.fin)renderQ();
+        }
+      }
+      genState.active=false;
+      if(Q===quizRef&&!$('#v-quiz').hidden&&!Q.fin)renderQ();
+    })();
+  }
+}
+
+/* ---------- selection & setup ---------- */
+function inSel(q,p){if(q.track!==p.track)return false;if(p.track==='Spec')return q.area===p.major&&(!p.subs.length||p.subs.indexOf(q.sub)>=0);return !p.areas.length||p.areas.indexOf(q.area)>=0}
+function selOK(p){if(p.track==='Spec')return !!p.major;return p.areas.length>0}
+function pickList(p){return p.track==='Spec'?(p.major?(SPEC[p.major]||[]):[]):AREAS[p.track]}
 function build(p,n,bench){
  var items=shuf(B.filter(function(q){return inSel(q,p)&&(bench||q.mode!==BM)&&!S.seen[q.id]})).slice(0,n),gs=GENS.filter(function(g){return inSel({track:g[1],area:g[2],sub:g[3]},p)});
  for(var t=0;t<150&&items.length<n&&gs.length;t++){var g=rnd(gs),it=G[g[0]]();if(it&&!S.seen[it.id]&&!items.some(function(x){return x.id===it.id})){it.track=g[1];it.area=g[2];it.sub=g[3];items.push(it)}}
  return shuf(items).map(prep)}
 function avail(p){var st=B.filter(function(q){return inSel(q,p)&&(p.bench||q.mode!==BM)&&!S.seen[q.id]}).length,inf=GENS.some(function(g){return inSel({track:g[1],area:g[2],sub:g[3]},p)});return {st:st,inf:inf}}
 function missedFor(p){var a=Object.keys(S.missed).map(function(k){return S.missed[k]});return selOK(p)?a.filter(function(q){return inSel(q,p)}):a}
-function sumHTML(){var p=S.pref,av=avail(p),ok=selOK(p),mins=Math.ceil(p.n*1.5);return '<b>'+p.n+' item'+(p.n===1?'':'s')+'</b> &middot; about '+mins+' min &middot; '+(ok?(av.inf?av.st+' authored fresh items plus unlimited generated variants':av.st+' fresh item'+(av.st===1?'':'s')+' available'+(av.st<p.n?' (fewer than requested: reset seen questions or use From Notes)':'')):'choose at least one area to continue')}
+function sumHTML(){
+  var p=S.pref;
+  if(p.track==='Spec'&&!p.major)return '<b>Action needed:</b> Choose your Specialization / Majorship above before starting.';
+  var av=avail(p),ok=selOK(p),offN=officialCount(p.track,p.major),offM=officialMinutes(p.track,p.major);
+  var mins=p.n===offN?offM:Math.ceil(p.n*1.2);
+  return '<b>'+p.n+' item'+(p.n===1?'':'s')+'</b> &middot; '+mins+' min timer'+(p.n===offN?' <span class="tag em">Official PRC Length</span>':'')+' &middot; '+(ok?(av.inf?av.st+' built-in items + smart-batched AI':av.st+' built-in items + smart-batched AI'):'choose at least one area above');
+}
 function renderSetup(){
  var el=$('#setup');if(!el||!S)return;
  var p=S.pref,isS=p.track==='Spec',L=pickList(p),cur=isS?p.subs:p.areas,ok=selOK(p),nm=missedFor(p).length;
- el.innerHTML='<h3>Build your session</h3><div class="seg" role="group" aria-label="Review track">'+['GenEd','ProfEd','Spec'].map(function(t){return '<button type="button" data-pt="'+t+'" aria-pressed="'+(p.track===t)+'">'+TRN[t]+'</button>'}).join('')+'</div>'
- +(isS?'<label for="smj">Majorship</label><select id="smj">'+MAJ.map(function(m){return '<option'+(m===p.major?' selected':'')+'>'+esc(m)+'</option>'}).join('')+'</select>':'')
- +'<div class="lbl"><span>'+(isS?'Sub-areas (optional; none selected = all)':'Areas (choose at least one)')+'</span><span><button type="button" class="link" data-chips="all">Select all</button> &middot; <button type="button" class="link" data-chips="none">Clear</button></span></div>'
- +'<div class="chips" role="group" aria-label="Areas">'+L.map(function(a,i){return '<button type="button" class="chip" data-chip="'+i+'" aria-pressed="'+(cur.indexOf(a)>=0)+'">'+esc(a)+'</button>'}).join('')+'</div>'
- +'<div class="lbl"><span>Number of items</span></div><div class="chips" role="group" aria-label="Item count presets">'+[5,10,15,20,30,50].map(function(n){return '<button type="button" class="chip" data-n="'+n+'" aria-pressed="'+(p.n===n)+'">'+n+'</button>'}).join('')+'</div>'
- +'<div class="nrow"><input type="range" id="nrg" min="1" max="50" value="'+p.n+'" aria-label="Item count slider"><input type="number" id="nin" min="1" max="50" value="'+p.n+'" aria-label="Custom item count, 1 to 50"></div>'
+ var offN=officialCount(p.track,p.major||'Mathematics');
+ var presets=isS&&!p.major?[10,20,30,50,120,150]:[10,20,30,50,offN].filter(function(v,i,a){return a.indexOf(v)===i});
+ el.innerHTML='<h3>Single-Track Practice &amp; Official Subject Exam</h3>'
+ +'<div class="seg" role="group" aria-label="Review track">'+['GenEd','ProfEd','Spec'].map(function(t){return '<button type="button" data-pt="'+t+'" aria-pressed="'+(p.track===t)+'">'+TRN[t]+' ('+TRW[t]+')</button>'}).join('')+'</div>'
+ +(isS?'<label for="smj">Specialization / Majorship <span class="tag g">Required</span></label><select id="smj"><option value="">-- Select your Specialization first --</option>'+MAJ.map(function(m){return '<option value="'+esc(m)+'"'+(m===p.major?' selected':'')+'>'+esc(m)+' (Official: '+officialCount('Spec',m)+' items)</option>'}).join('')+'</select>':'')
+ +(isS&&!p.major?'<div class="spec-alert">Please choose your Majorship from the dropdown above so item counts (120 vs 150) and TOS sub-areas load accurately.</div>':
+   '<div class="lbl"><span>'+(isS?'Sub-areas (optional; none selected = all TOS areas)':'Areas (choose at least one)')+'</span><span><button type="button" class="link" data-chips="all">Select all</button> &middot; <button type="button" class="link" data-chips="none">Clear</button></span></div>'
+   +'<div class="chips" role="group" aria-label="Areas">'+L.map(function(a,i){return '<button type="button" class="chip" data-chip="'+i+'" aria-pressed="'+(cur.indexOf(a)>=0)+'">'+esc(a)+'</button>'}).join('')+'</div>')
+ +'<div class="lbl"><span>Number of items (use '+offN+' for full official PRC exam length)</span></div>'
+ +'<div class="chips" role="group" aria-label="Item count presets">'+presets.map(function(n){return '<button type="button" class="chip" data-n="'+n+'" aria-pressed="'+(p.n===n)+'">'+n+(n===offN?' (Official)':'')+'</button>'}).join('')+'</div>'
+ +'<div class="nrow"><input type="range" id="nrg" min="5" max="150" value="'+p.n+'" aria-label="Item count slider"><input type="number" id="nin" min="1" max="150" value="'+p.n+'" aria-label="Custom item count, 1 to 150"></div>'
  +'<p class="sum" id="sumline" role="status">'+sumHTML()+'</p>'
  +'<label class="chk"><input type="checkbox" id="sbm"'+(p.bench?' checked':'')+'> Include Benchmark Items (classic competency checks)</label>'
  +'<label class="chk"><input type="checkbox" id="aisearch"> Ground AI questions with Search (DepEd MATATAG / Philippine laws)</label>'
- +'<div class="row"><button class="btn btn-p" id="aigenb" data-act="aigen"'+(ok?'':' disabled')+'>Generate with AI ('+p.n+' items)</button><button class="btn btn-n" data-act="start"'+(ok?'':' disabled')+'>Start practice</button><button class="btn btn-p" id="mockb" data-act="mock"'+(ok?'':' disabled')+'>Timed mock ('+p.n+' items)</button><button class="btn btn-o" data-act="missed"'+(nm?'':' disabled')+'>Review Missed ('+nm+')</button><button class="btn btn-o" data-act="resetseen">Reset Seen</button></div>'}
-function refreshN(src){var p=S.pref;if(src!=='nin'&&$('#nin'))$('#nin').value=p.n;if(src!=='nrg'&&$('#nrg'))$('#nrg').value=p.n;$$('[data-n]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===p.n))});var s=$('#sumline');if(s)s.innerHTML=sumHTML();var m=$('#mockb');if(m)m.textContent='Timed mock ('+p.n+' items)';var ai=$('#aigenb');if(ai)ai.textContent='Generate with AI ('+p.n+' items)'}
+ +'<div class="row"><button class="btn btn-p" data-act="aigen"'+(ok?'':' disabled')+'>Generate with AI ('+p.n+' items)</button><button class="btn btn-n" data-act="start"'+(ok?'':' disabled')+'>Start practice</button><button class="btn btn-i" id="mockb" data-act="mock"'+(ok?'':' disabled')+'>Timed mock ('+p.n+' items)</button><button class="btn btn-o" data-act="missed"'+(nm?'':' disabled')+'>Review Missed ('+nm+')</button><button class="btn btn-o" data-act="resetseen">Reset Seen</button></div>';
+}
+function refreshN(src){
+ var p=S.pref;
+ if(src!=='nin'&&$('#nin'))$('#nin').value=p.n;
+ if(src!=='nrg'&&$('#nrg'))$('#nrg').value=p.n;
+ $$('[data-n]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===p.n))});
+ var s=$('#sumline');if(s)s.innerHTML=sumHTML();
+ var m=$('#mockb');if(m)m.textContent='Timed mock ('+p.n+' items)';
+ var aiBtn=$('[data-act="aigen"]');if(aiBtn&&!aiBtn.disabled)aiBtn.textContent='Generate with AI ('+p.n+' items)';
+}
+
+/* ---------- Full 3-Part Mock Board Exam Engine ---------- */
+function startFullBoardFlow(isMini){
+  if(!U){openAuth('signup');return}
+  if(!S.pref.major){
+    openSpecPicker(function(chosenMajor){
+      S.pref.major=chosenMajor;S.major=chosenMajor;saveS();
+      if(!$('#v-dash').hidden)renderDash();
+      launchFullBoardParts(chosenMajor,isMini);
+    });
+    return;
+  }
+  launchFullBoardParts(S.pref.major,isMini);
+}
+function launchFullBoardParts(major,isMini){
+  var specItems=isMini?15:officialCount('Spec',major);
+  var specMins=isMini?22:officialMinutes('Spec',major);
+  FBQ={
+    major:major,
+    isMini:!!isMini,
+    partIdx:0,
+    parts:[
+      {track:'GenEd',label:'Part 1: General Education',weight:0.20,n:isMini?15:150,mins:isMini?18:120,area:''},
+      {track:'ProfEd',label:'Part 2: Professional Education',weight:0.40,n:isMini?15:150,mins:isMini?22:180,area:''},
+      {track:'Spec',label:'Part 3: Specialization ('+major+')',weight:0.40,n:specItems,mins:specMins,area:major}
+    ],
+    results:[]
+  };
+  runCurrentBoardPart();
+}
+async function runCurrentBoardPart(){
+  var part=FBQ.parts[FBQ.partIdx];
+  toast('Loading '+part.label+' ('+part.n+' items)...');
+  try{
+    await startSmartBatchedAIQuiz({
+      mode:'mock',
+      track:part.track,
+      area:part.area,
+      sub:'',
+      n:part.n,
+      sel:{track:part.track,major:FBQ.major,areas:[],subs:[]},
+      customMins:part.mins,
+      boardMeta:{partLabel:part.label,partNum:FBQ.partIdx+1,totalParts:3,weight:part.weight,major:FBQ.major}
+    });
+  }catch(e){
+    // Fallback to built-in generator if offline
+    var fallbackItems=build({track:part.track,major:FBQ.major,areas:AREAS[part.track]||[],subs:[]},part.n,true);
+    if(!fallbackItems.length){toast('Could not load '+part.label+': '+e.message);FBQ=null;return;}
+    startQuiz({
+      mode:'mock',
+      raw:fallbackItems,
+      n:fallbackItems.length,
+      sel:{track:part.track},
+      customMins:part.mins,
+      boardMeta:{partLabel:part.label,partNum:FBQ.partIdx+1,totalParts:3,weight:part.weight,major:FBQ.major}
+    });
+  }
+}
+
 function startQuiz(o){
  if(!U){openAuth('signup');return}
  var items;
- if(o.raw)items=shuf(o.raw).slice(0,o.n||50).map(prep);
+ if(o.raw)items=o.raw.slice(0,o.n||150).map(prep);
  else if(o.mode==='missed')items=shuf(missedFor(o.sel)).slice(0,o.n).map(prep);
  else items=build(o.sel,o.n,o.bench);
- if(!items.length){toast(o.mode==='missed'?'No missed items for this selection yet.':'No fresh questions left for this selection. Reset seen questions, review missed items, change areas, or use From Notes.');return}
- Q={items:items,i:0,ans:[],flag:{},mode:o.mode,track:(o.sel&&o.sel.track)||'ProfEd',left:o.mode==='mock'?items.length*90:0,fin:false};
- clearInterval(TM);if(Q.mode==='mock')TM=setInterval(tick,1000);go('quiz');renderQ()}
+ if(!items.length){toast(o.mode==='missed'?'No missed items for this selection yet.':'No fresh questions left for this selection. Use Generate with AI, Reset Seen, or From Notes.');return}
+ var totalSecs=o.customMins?o.customMins*60:(o.mode==='mock'?items.length*72:0);
+ Q={
+   items:items,i:0,ans:[],flag:{},mode:o.mode,
+   track:(o.sel&&o.sel.track)||'ProfEd',
+   left:totalSecs,fin:false,
+   boardMeta:o.boardMeta||null,
+   batchState:o.batchState||null
+ };
+ clearInterval(TM);if(Q.mode==='mock')TM=setInterval(tick,1000);go('quiz');renderQ();
+}
 function startFromPref(mode){
- var p=S.pref;if(!selOK(p)){toast('Choose at least one area first.');go('dash');setTimeout(function(){var n=$('#setup');if(n)n.scrollIntoView()},40);return}
+ var p=S.pref;
+ if(p.track==='Spec'&&!p.major){
+   openSpecPicker(function(m){p.major=m;S.major=m;saveS();renderSetup();startFromPref(mode)});
+   return;
+ }
+ if(!selOK(p)){toast('Choose at least one area first.');go('dash');setTimeout(function(){var n=$('#setup');if(n)n.scrollIntoView()},40);return}
  S.track=p.track;S.major=p.major;saveS();
- startQuiz({mode:mode,sel:p,n:p.n,bench:p.bench})}
+ var offN=officialCount(p.track,p.major);
+ var mins=p.n===offN?officialMinutes(p.track,p.major):Math.ceil(p.n*1.2);
+ startQuiz({mode:mode,sel:p,n:p.n,bench:p.bench,customMins:mins});
+}
+
 function uiClick(t,e){
  var c,p=S&&S.pref;
- if(p&&(c=t.closest('[data-pt]'))){p.track=c.dataset.pt;p.areas=[];p.subs=[];S.track=p.track;saveS();renderSetup();var b0=$('[data-pt="'+p.track+'"]');if(b0)b0.focus();return true}
+ if(p&&(c=t.closest('[data-pt]'))){
+   p.track=c.dataset.pt;p.areas=[];p.subs=[];
+   if(p.track!=='Spec')p.n=10;
+   S.track=p.track;saveS();renderSetup();
+   var b0=$('[data-pt="'+p.track+'"]');if(b0)b0.focus();return true;
+ }
  if(p&&(c=t.closest('[data-chips]'))){p[p.track==='Spec'?'subs':'areas']=c.dataset.chips==='all'?pickList(p).slice():[];saveS();renderSetup();return true}
  if(p&&(c=t.closest('[data-chip]'))){var k=p.track==='Spec'?'subs':'areas',v=pickList(p)[+c.dataset.chip],i=p[k].indexOf(v);if(i>=0)p[k].splice(i,1);else p[k].push(v);saveS();renderSetup();var b=$('[data-chip="'+c.dataset.chip+'"]');if(b)b.focus();return true}
  if(p&&(c=t.closest('[data-n]'))){p.n=+c.dataset.n;saveS();refreshN('');return true}
@@ -354,23 +703,34 @@ function uiClick(t,e){
  if(t.closest('[data-npv]')){showPreview();return true}
  if(t.closest('[data-ngo]')){genNotes(true);return true}
  if(t.closest('[data-nsave]')){genNotes(false);return true}
- if((c=t.closest('[data-nopen]'))){var st=lsg('sets_'+U.uid,[]).filter(function(x){return x.id===c.dataset.nopen})[0];if(st)startQuiz({mode:'practice',raw:st.items,n:50,sel:{track:st.tg.split('|')[0]}});return true}
+ if((c=t.closest('[data-nopen]'))){var st=lsg('sets_'+U.uid,[]).filter(function(x){return x.id===c.dataset.nopen})[0];if(st)startQuiz({mode:'practice',raw:st.items,n:150,sel:{track:st.tg.split('|')[0]}});return true}
  if((c=t.closest('[data-ndel]'))){lss('sets_'+U.uid,lsg('sets_'+U.uid,[]).filter(function(x){return x.id!==c.dataset.ndel}));renderSets();return true}
- return false}
+ return false;
+}
 document.addEventListener('input',function(e){
  var t=e.target;if(!S)return;
- if(t.id==='nrg'||t.id==='nin'){var v=parseInt(t.value,10);if(!(v>=1))return;if(v>50){v=50;if(t.id==='nin')t.value=50}S.pref.n=v;saveS();refreshN(t.id)}
+ if(t.id==='nrg'||t.id==='nin'){var v=parseInt(t.value,10);if(!(v>=1))return;if(v>150){v=150;if(t.id==='nin')t.value=150}S.pref.n=v;saveS();refreshN(t.id)}
  if(t.id==='ntx')NT.text=t.value;
  if(t.id==='nname')NT.name=t.value;
- if(t.id==='nnin'){var w=parseInt(t.value,10);if(w>=1){NT.n=Math.min(50,w);$$('[data-nn]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.nn===NT.n))})}}});
+ if(t.id==='nnin'){var w=parseInt(t.value,10);if(w>=1){NT.n=Math.min(150,w);$$('[data-nn]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.nn===NT.n))})}}
+});
 document.addEventListener('change',function(e){
  var t=e.target;if(!S)return;
- if(t.id==='smj'){S.pref.major=t.value;S.pref.subs=[];S.major=t.value;saveS();renderSetup()}
+ if(t.id==='smj'){
+   S.pref.major=t.value;S.pref.subs=[];S.major=t.value;
+   if(t.value&&S.pref.n>100)S.pref.n=officialCount('Spec',t.value);
+   saveS();renderSetup();
+ }
+ if(t.id==='dashMajor'){
+   S.pref.major=t.value;S.major=t.value;saveS();renderDash();
+ }
+ if(t.id==='modalMajor')updateModalMajorInfo();
  if(t.id==='sbm'){S.pref.bench=t.checked;saveS();refreshN('')}
- if(t.id==='nin'){var v=parseInt(t.value,10);S.pref.n=v>=1?Math.min(50,v):10;saveS();refreshN('')}
- if(t.id==='nnin'){var w=parseInt(t.value,10);NT.n=w>=1?Math.min(50,w):10;t.value=NT.n}
+ if(t.id==='nin'){var v=parseInt(t.value,10);S.pref.n=v>=1?Math.min(150,v):10;saveS();refreshN('')}
+ if(t.id==='nnin'){var w=parseInt(t.value,10);NT.n=w>=1?Math.min(150,w):10;t.value=NT.n}
  if(t.id==='ntg')NT.tgt=t.value;
- if(t.id==='nf'){var fs=Array.prototype.slice.call(t.files);t.value='';addFiles(fs)}});
+ if(t.id==='nf'){var fs=Array.prototype.slice.call(t.files);t.value='';addFiles(fs)}
+});
 
 /* ---------- From Notes / Reviewer ---------- */
 var NT={text:'',names:[],tgt:'ProfEd|Assessment in Learning',n:10,focus:'concept',name:''};
@@ -378,7 +738,7 @@ var NN=['Ms. Reyes','Mr. Dizon','Ms. Alvarez','Mr. Tan','Ms. Villanueva','Mr. Cr
 var STOP={};'because through between during should however another following which their there these those where would could about after before being under while other within without called often usually example'.split(' ').forEach(function(w){STOP[w]=1});
 function hsh(s){var h=5381,i;for(i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function clip(s,n){s=String(s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'\u2026':s}
-function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('Could not load the reader library. Check your connection.'))};document.head.appendChild(s)})}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('Could not load the reader library.'))};document.head.appendChild(s)})}
 function csvRows(s){var rows=[],row=[],f='',q=false,i,c;for(i=0;i<s.length;i++){c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
 function csvToText(s){return csvRows(s).map(function(r,i){if(i===0&&/^(question|term|q|item)$/i.test((r[0]||'').trim()))return '';if(r.length>=6&&/^[A-Da-d]/.test((r[5]||'').trim()))return r[0]+'\nA. '+r[1]+'\nB. '+r[2]+'\nC. '+r[3]+'\nD. '+r[4]+'\nAnswer: '+r[5].trim()[0];if(r.length>=2&&r[0]&&r[1])return 'Q: '+r[0]+'\nAnswer: '+r[1];return r.join(' ')}).join('\n\n')}
 async function readFile(f){
@@ -394,7 +754,7 @@ async function readFile(f){
 async function addFiles(fl){
  var st=$('#fst'),ok=0,i;
  for(i=0;i<fl.length;i++){var f=fl[i];if(st)st.textContent='Reading '+f.name+'...';
-  try{var tx=await readFile(f);if(!tx.trim())throw new Error('no readable text (scanned PDFs need OCR)');NT.text+=(NT.text?'\n\n':'')+tx;NT.names.push(f.name);ok++}catch(err){toast('Could not read '+f.name+': '+(err&&err.message||'unsupported file'))}}
+  try{var tx=await readFile(f);if(!tx.trim())throw new Error('no readable text');NT.text+=(NT.text?'\n\n':'')+tx;NT.names.push(f.name);ok++}catch(err){toast('Could not read '+f.name+': '+(err&&err.message||'unsupported file'))}}
  if(!$('#ntx'))return;
  $('#ntx').value=NT.text;if(!NT.name&&NT.names.length)NT.name=NT.names[0].replace(/\.[^.]+$/,'');if($('#nname'))$('#nname').value=NT.name;
  $('#fst').textContent=ok?'Added '+ok+' file(s): '+NT.names.join(', '):'No files added.';if(ok)showPreview()}
@@ -455,9 +815,9 @@ async function genNotes(start){
  if(!NT.text.trim()){toast('Add some notes or a file first.');return}
  var R=showPreview(),tg=NT.tgt.split('|'),items=[];
  var b1=$('[data-ngo]'),b2=$('[data-nsave]');
- if(b1)b1.disabled=true;if(b2){b2.disabled=true;b2.textContent='Generating with Gemini...'}
+ if(b1)b1.disabled=true;if(b2){b2.disabled=true;b2.textContent='Generating with AI...'}
  try{
-  items=await generateAIItems({track:tg[0],area:tg[1],n:NT.n,notesText:NT.text,useSearch:false});
+  items=await fetchAIBatch({track:tg[0],area:tg[1],n:Math.min(NT.n,30),notesText:NT.text,useSearch:false});
  }catch(e){
   toast('Using offline parser ('+e.message+')');
   items=makeItems(R,NT.focus,NT.n,{track:tg[0],area:tg[1]});
@@ -468,11 +828,11 @@ async function genNotes(start){
  var sets=lsg('sets_'+U.uid,[]),nm=(NT.name||'Notes set').trim()||'Notes set';
  sets.unshift({id:'k'+Date.now().toString(36),name:nm,tg:NT.tgt,focus:NT.focus,items:items,t:today()});lss('sets_'+U.uid,sets.slice(0,20));renderSets();
  if(!start)toast('Set saved: '+items.length+' items.');
- if(start)startQuiz({mode:'practice',raw:items,n:NT.n,sel:{track:tg[0]}})}
-function renderSets(){var el=$('#nsv');if(!el)return;var sets=lsg('sets_'+U.uid,[]);el.innerHTML='<h3>Saved sets (this browser)</h3>'+(sets.length?sets.map(function(s){return '<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding-top:.6rem;margin-top:.6rem"><div><b style="color:var(--hd)">'+esc(s.name)+'</b><br><span class="muted">'+s.items.length+' items &middot; '+esc(s.tg.replace('|',': '))+' &middot; '+s.t+'</span></div><div class="row" style="margin:0"><button class="btn btn-n sm" data-nopen="'+s.id+'">Open</button><button class="btn btn-o sm" style="color:var(--hd)" data-ndel="'+s.id+'" aria-label="Delete set '+esc(s.name)+'">Delete</button></div></div>'}).join(''):'<p class="muted">No saved sets yet. Generated sets are saved here automatically.</p>')}
+ if(start)startQuiz({mode:'practice',raw:items,n:items.length,sel:{track:tg[0]}})}
+function renderSets(){var el=$('#nsv');if(!el)return;var sets=lsg('sets_'+U.uid,[]);el.innerHTML='<h3>Saved sets (this browser)</h3>'+(sets.length?sets.map(function(s){return '<div class="row" style="justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding-top:.6rem;margin-top:.6rem"><div><b style="color:var(--hd)">'+esc(s.name)+'</b><br><span class="muted">'+s.items.length+' items &middot; '+esc(s.tg.replace('|',': '))+' &middot; '+s.t+'</span></div><div class="row" style="margin:0"><button class="btn btn-n sm" data-nopen="'+s.id+'">Open</button><button class="btn btn-o sm" data-ndel="'+s.id+'" aria-label="Delete set '+esc(s.name)+'">Delete</button></div></div>'}).join(''):'<p class="muted">No saved sets yet. Generated sets are saved here automatically.</p>')}
 function renderNotes(){
- $('#v-notes').innerHTML='<div class="wrap pad" style="max-width:900px"><h1 style="font-size:clamp(1.6rem,4vw,2.3rem)">From Notes / Reviewer</h1><p class="muted">Drop notes or an existing reviewer. Files are read in your browser and sent to Gemini AI when generating.</p>'
- +'<section class="card"><div id="dz" class="dz" tabindex="0" role="button" aria-label="Drop files here, or press Enter to choose files"><b>Drag and drop files here</b><br><span class="muted">.txt, .md, .csv, .json, .pdf, .docx &middot; or click to choose</span></div><input type="file" id="nf" class="sr" multiple accept=".txt,.md,.csv,.json,.pdf,.docx" aria-label="Choose files" tabindex="-1"><p class="muted" id="fst" role="status"></p><label for="ntx">Or paste notes / reviewer Q&amp;A</label><textarea id="ntx" rows="8" placeholder="Paste notes, definitions, or reviewer items. Supported: A-D multiple-choice blocks with an Answer line, Q: / Answer: pairs, and Term: definition lines.">'+esc(NT.text)+'</textarea></section>'
+ $('#v-notes').innerHTML='<div class="wrap pad" style="max-width:900px"><h1 style="font-size:clamp(1.6rem,4vw,2.3rem)">From Notes / Reviewer</h1><p class="muted">Drop PDF, DOCX, TXT, CSV, or JSON notes to turn your study material into LEPT items.</p>'
+ +'<section class="card"><div id="dz" class="dz" tabindex="0" role="button" aria-label="Drop files here, or press Enter to choose files"><b>Drag and drop files here</b><br><span class="muted">.txt, .md, .csv, .json, .pdf, .docx &middot; or click to choose</span></div><input type="file" id="nf" class="sr" multiple accept=".txt,.md,.csv,.json,.pdf,.docx" aria-label="Choose files" tabindex="-1"><p class="muted" id="fst" role="status"></p><label for="ntx">Or paste notes / reviewer Q&amp;A</label><textarea id="ntx" rows="8" placeholder="Paste notes, definitions, or reviewer items...">'+esc(NT.text)+'</textarea></section>'
  +'<section class="card" style="margin-top:1rem"><div class="g2"><div><label for="ntg">Target subject / area</label><select id="ntg">'+tgtOpts()+'</select></div><div><label for="nname">Set name (optional)</label><input id="nname" maxlength="60" value="'+esc(NT.name)+'"></div></div>'
  +'<div class="lbl"><span>Question focus</span></div><div class="chips" role="group" aria-label="Question focus">'+[['concept','Concept Mastery'],['sit','Situational / LEPT Application'],['qa','Reviewer Q&A Drill']].map(function(f){return '<button type="button" class="chip" data-nf="'+f[0]+'" aria-pressed="'+(NT.focus===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'
  +'<div class="lbl"><span>Number of items</span></div><div class="chips" role="group" aria-label="Item count presets">'+[5,10,15,20,30,50].map(function(n){return '<button type="button" class="chip" data-nn="'+n+'" aria-pressed="'+(NT.n===n)+'">'+n+'</button>'}).join('')+'<input type="number" id="nnin" min="1" max="50" value="'+NT.n+'" aria-label="Custom item count, 1 to 50" style="width:5.5rem"></div>'
@@ -482,25 +842,25 @@ function renderNotes(){
  renderSets();if(NT.names.length)$('#fst').textContent='Added: '+NT.names.join(', ')}
 
 var GSVG="<svg width=\"20\" height=\"20\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z\"/><path fill=\"#FBBC05\" d=\"M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z\"/><path fill=\"#34A853\" d=\"M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z\"/></svg>";
-/* ---------- single signed-in / signed-out UI updater ---------- */
+
+/* ---------- auth & UI state ---------- */
 function updateAuthUI(){
  renderActs();
  var h=$('#heroCta'),n=$('#heroNote');
  if(h&&n){
-  if(U&&S){h.innerHTML='<button class="btn btn-p" data-go="dash">Go to Dashboard</button><button class="btn btn-o" style="color:#fff" data-act="practice">Start Practice</button>';n.innerHTML='<span class="pill" role="status">\u25CF Signed in as '+esc(dispName())+'</span> '+(U.fb?'Cloud-synced to your account.':'Demo Mode: saved on this device only.')}
-  else{h.innerHTML='<button class="btn gbtn" data-gmail>'+GSVG+'Continue with Gmail</button><a class="btn btn-o" style="color:#fff" href="#tracks" data-go="landing">Explore Review Tracks</a>';n.textContent='Free to start. Try the 3-question diagnostic with no account.'}}
+  if(U&&S){h.innerHTML='<button class="btn btn-p" data-go="dash">Open Review Studio</button><button class="btn btn-i" data-act="fullboard">Full 3-Part Mock Board</button>';n.innerHTML='<span class="pill" role="status">\u25CF Signed in as '+esc(dispName())+'</span> '+(U.fb?'Cloud-synced to your account.':'Demo Mode: saved on this device.')}
+  else{h.innerHTML='<button class="btn gbtn" data-gmail>'+GSVG+'Continue with Gmail</button><a class="btn btn-o" href="#tracks" data-go="landing">Explore Review Tracks</a>';n.textContent='Free to start. Try the 3-question diagnostic with no account.'}}
  if($('#diag'))renderDiag()}
 
-/* ---------- auth ---------- */
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function err(m,good){var e=$('#aerr');e.textContent=m;e.className='err'+(good?' good':'')}
 function openAuth(m){lastF=document.activeElement;$('#auth').hidden=false;document.body.classList.add('lock');setMode(m||'login');setTimeout(function(){$('#em').focus()},30)}
 function closeAuth(){$('#auth').hidden=true;document.body.classList.remove('lock');if(lastF&&lastF.focus)lastF.focus()}
-function setMode(m){mode=m;$('#t-login').setAttribute('aria-selected',String(m!=='signup'));$('#t-signup').setAttribute('aria-selected',String(m==='signup'));$('#nameRow').hidden=m!=='signup';$('#pwRow').hidden=m==='forgot';$('#magic').hidden=m==='forgot';$('#forgot').hidden=m!=='login';$('#asub').textContent=m==='signup'?'Create Account':m==='forgot'?'Send reset link':'Log In';$('#authT').textContent=m==='forgot'?'Reset your password':m==='signup'?'Create your free account':'Welcome back';$('#demoNote').textContent=fbOn()?'':'Demo Mode is on: passwords are not verified until Firebase keys are added at the bottom of this file.';err('')}
+function setMode(m){mode=m;$('#t-login').setAttribute('aria-selected',String(m!=='signup'));$('#t-signup').setAttribute('aria-selected',String(m==='signup'));$('#nameRow').hidden=m!=='signup';$('#pwRow').hidden=m==='forgot';$('#magic').hidden=m==='forgot';$('#forgot').hidden=m!=='login';$('#asub').textContent=m==='signup'?'Create Account':m==='forgot'?'Send reset link':'Log In';$('#authT').textContent=m==='forgot'?'Reset your password':m==='signup'?'Create your free account':'Welcome back';$('#demoNote').textContent=fbOn()?'':'Demo Mode is on: saved locally on this device.';err('')}
 function signIn(u){U=u;lss('session',u);loadS();var g=lsg('guest',null);if(g&&!S.diag)S.diag=g;dailyLogin();saveS();if(!$('#auth').hidden)closeAuth();go('dash')}
 function fbMsg(e){var c=e&&e.code||'';return {'auth/email-already-in-use':'This email already has an account. Switch to Log In.','auth/invalid-credential':'Email or password is incorrect.','auth/wrong-password':'Email or password is incorrect.','auth/user-not-found':'Email or password is incorrect.','auth/weak-password':'Choose a stronger password (at least 6 characters).','auth/invalid-email':'Enter a valid email address.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/operation-not-allowed':'This sign-in method is not enabled in Firebase.','auth/network-request-failed':'Network problem. Check your connection and try again.'}[c]||'Something went wrong ('+(c||'unknown')+'). Try again.'}
 async function googleSignIn(){
- if(window.LEPT_FB){try{await window.LEPT_FB.google();return}catch(e){var c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){toast('Sign-in cancelled.');return}console.warn('Google sign-in failed',e);toast('Google sign-in is unavailable here ('+(c||'error')+'). Using Demo Mode.')}}
+ if(window.LEPT_FB){try{await window.LEPT_FB.google();return}catch(e){var c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'){toast('Sign-in cancelled.');return}console.warn('Google sign-in failed',e);toast('Google sign-in unavailable ('+(c||'error')+'). Using Demo Mode.')}}
  signIn({uid:'demo-google',name:'Demo Reviewee',email:'demo.reviewee@gmail.com',demo:true})}
 async function fbAuthChanged(fu){
  if(!fu){if(U&&U.fb){U=null;S=null;lss('session',null);if(!$('#v-quiz').hidden||!$('#v-dash').hidden||!$('#v-notes').hidden)go('landing')}updateAuthUI();return}
@@ -512,10 +872,14 @@ async function fbAuthChanged(fu){
  if(!$('#auth').hidden)closeAuth();
  var cur=['landing','dash','quiz','board','notes'].filter(function(v){return !$('#v-'+v).hidden})[0];
  if(cur==='landing'||!cur)go('dash');else if(cur==='dash')renderDash();else if(cur==='board')renderBoard();else renderActs()}
-function logout(){if(window.LEPT_FB&&U&&U.fb)window.LEPT_FB.out().catch(function(){});lss('session',null);U=null;S=null;Q=null;clearInterval(TM);go('landing')}
+function logout(){if(window.LEPT_FB&&U&&U.fb)window.LEPT_FB.out().catch(function(){});lss('session',null);U=null;S=null;Q=null;FBQ=null;clearInterval(TM);go('landing')}
 
 /* ---------- views ---------- */
-function renderActs(){$('#acts').innerHTML=U?'<button class="btn btn-o sm" data-go="dash">Dashboard</button><button class="btn btn-p sm" data-act="logout">Log out</button>':'<button class="btn btn-o sm" data-auth="login">Log In</button><button class="btn btn-p sm" data-auth="signup">Start Reviewing Free</button>'}
+function renderActs(){
+ $('#acts').innerHTML=U
+  ?'<button class="btn btn-o sm" data-theme aria-pressed="'+P.dark+'" title="Toggle dark/light theme">'+(P.dark?'\u2600':'\u263E')+'</button><button class="btn btn-o sm" data-go="dash">Studio</button><button class="btn btn-p sm" data-act="logout">Log out</button>'
+  :'<button class="btn btn-o sm" data-theme aria-pressed="'+P.dark+'" title="Toggle dark/light theme">'+(P.dark?'\u2600':'\u263E')+'</button><button class="btn btn-o sm" data-auth="login">Log In</button><button class="btn btn-p sm" data-auth="signup">Start Free</button>';
+}
 function go(v){
  if((v==='dash'||v==='quiz'||v==='notes')&&!U){openAuth('signup');return}
  ['landing','dash','quiz','board','notes'].forEach(function(n){$('#v-'+n).hidden=n!==v});
@@ -523,61 +887,201 @@ function go(v){
  updateAuthUI();if(v==='dash')renderDash();if(v==='board')renderBoard();if(v==='notes')renderNotes();window.scrollTo(0,0)}
 function applyPrefs(){document.body.classList.toggle('dark',!!P.dark);document.documentElement.style.setProperty('--fs',['16px','18px','21px'][P.fs]||'16px')}
 function ini(n){var w=String(n).replace('#','').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()}
-function countdown(){var d=P.exam,el=$('#cdo');if(!d){el.textContent='Set a date';return}var n=Math.ceil((new Date(d+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days to go':n===0?'Exam day. You are ready.':'Date has passed. Set the next one.'}
+function countdown(){var d=P.exam,el=$('#cdo');if(!el)return;if(!d){el.textContent='Set a date';return}var n=Math.ceil((new Date(d+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days to go':n===0?'Exam day. You are ready.':'Date has passed.'}
 
 /* diagnostic */
 var D={items:[],i:0,c:0,a:null};
 function initDiag(){D={items:['s2','s6','s7'].map(function(id){return prep(B.filter(function(q){return q.id===id})[0])}),i:0,c:0,a:null};renderDiag()}
 function renderDiag(){
  var el=$('#diag');
- if(D.i>=D.items.length){var cta;if(U&&S){if(!S.diag){S.diag={c:D.c,n:3};saveS()}cta='<p><span class="pill">\u25CF Score saved to your account</span></p><button class="btn btn-p" data-go="dash">Go to Dashboard</button>'}else{lss('guest',{c:D.c,n:3});cta='<button class="btn btn-p" data-gmail>Save my score with Gmail</button>'}el.innerHTML='<h3>Your diagnostic score: '+D.c+' of 3</h3><p>'+(D.c===3?'Perfect start.':'Good start. The full drills will show exactly which traps caught you.')+'</p>'+cta+' <button class="btn btn-o" data-diag="again" style="color:var(--hd)">Try again</button>';return}
+ if(D.i>=D.items.length){var cta;if(U&&S){if(!S.diag){S.diag={c:D.c,n:3};saveS()}cta='<p><span class="pill">\u25CF Score saved to your account</span></p><button class="btn btn-p" data-go="dash">Open Review Studio</button>'}else{lss('guest',{c:D.c,n:3});cta='<button class="btn btn-p" data-gmail>Save my score with Gmail</button>'}el.innerHTML='<h3>Diagnostic Score: '+D.c+' of 3</h3><p>'+(D.c===3?'Strong baseline!':'Good warm-up. Every drill breaks down the traps behind wrong options.')+'</p>'+cta+' <button class="btn btn-o" data-diag="again">Try again</button>';return}
  var it=D.items[D.i],a=D.a;
- el.innerHTML='<h3>Try a 3-question diagnostic</h3><p class="muted">Question '+(D.i+1)+' of 3. '+(U?'<span class="pill">\u25CF '+(U.fb?'Signed in and cloud-synced':'Signed in (Demo Mode)')+'</span>':'No sign-up needed.')+'</p><p style="color:var(--hd);font-weight:600">'+esc(it.q)+'</p>'+it.o.map(function(o,i){var c=a==null?'':i===it.a?' ok':i===a?' bad':'';return '<button class="opt'+c+'" data-dopt="'+i+'"'+(a!=null?' disabled':'')+'><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+(a!=null&&i===it.a?'<b class="st">\u2713 Correct</b>':a===i?'<b class="st">\u2715 Incorrect</b>':'')+'</span></button>'}).join('')+(a!=null?'<div class="fb '+(a===it.a?'ok':'bad')+'" role="status"><b>'+(a===it.a?'\u2713 Correct.':'\u2715 Incorrect.')+'</b> '+esc(it.why)+'</div><button class="btn btn-n" style="margin-top:.7rem" data-diag="next">'+(D.i<2?'Next question':'See my score')+'</button>':'')}
+ el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Quick 3-Item Diagnostic</h3><span class="tag in">'+(D.i+1)+' / 3</span></div><p class="muted" style="margin:.35rem 0 .7rem">'+(U?'Signed in &amp; synced':'No sign-up needed')+'</p><p style="color:var(--hd);font-weight:600">'+esc(it.q)+'</p>'+it.o.map(function(o,i){var c=a==null?'':i===it.a?' ok':i===a?' bad':'';return '<button class="opt'+c+'" data-dopt="'+i+'"'+(a!=null?' disabled':'')+'><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+(a!=null&&i===it.a?'<b class="st">\u2713 Correct</b>':a===i?'<b class="st">\u2715 Incorrect</b>':'')+'</span></button>'}).join('')+(a!=null?'<div class="fb '+(a===it.a?'ok':'bad')+'" role="status"><b>'+(a===it.a?'\u2713 Correct.':'\u2715 Incorrect.')+'</b> '+esc(it.why)+'</div><button class="btn btn-n" style="margin-top:.75rem" data-diag="next">'+(D.i<2?'Next question':'See my score')+'</button>':'')}
 
 /* dashboard */
 function rankInfo(cfg){var L=rows(cfg),i=L.findIndex(function(r){return r.me});return {rank:i+1,L:L}}
 function weakest(){var w=null;Object.keys(S.topics).forEach(function(k){var t=S.topics[k];if(t.t>=3){var p=t.r/t.t;if(!w||p<w.p)w={k:k,p:p,t:t}}});return w}
 function renderDash(){
- loadLB('all');var acc=S.total?Math.round(S.right/S.total*100):null,w=weakest(),ri2=rankInfo({scope:'national',per:'all'}),nm=Object.keys(S.missed).length,C=2*Math.PI*54;
- var st=acc==null?'Not enough data yet':acc>=75?'\u2713 On track':acc>=70?'\u25B2 Near pass':'\u2715 Needs work',col=acc==null?'#94A3B8':acc>=75?'#10B981':acc>=70?'#F59E0B':'#E11D48';
- var ls0=S.lastS;
- $('#v-dash').innerHTML='<div class="wrap pad"><h1 style="font-size:clamp(1.6rem,4vw,2.3rem)">Hello, '+esc(U.name.split(' ')[0])+'</h1><p class="muted" id="cdd"></p>'
- +'<div class="g2"><section class="card"><h3>Continue where you left off</h3>'+(ls0?'<p>Last session: '+TRN[ls0.track]+' '+ls0.mode+', '+ls0.pct+'% on '+ls0.d+'.</p>':'<p>No sessions yet. Start with a short, fresh drill.</p>')+'<button class="btn btn-p" data-act="quick">'+(ls0?'Start a new fresh drill':'Start my first drill')+'</button></section>'
- +'<section class="card" style="display:flex;gap:1rem;align-items:center"><svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Readiness '+(acc==null?'not available':acc+' percent')+'"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-(acc||0)/100))+'" transform="rotate(-90 65 65)" style="transition:stroke-dashoffset .8s"/><text x="65" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--hd)">'+(acc==null?'--':acc+'%')+'</text></svg><div><h3>Exam readiness</h3><p>'+st+'<br>Passing mark: 75%</p>'+(S.diag?'<p class="muted">Diagnostic: '+S.diag.c+'/3</p>':'')+'</div></section></div>'
- +'<div class="g3" style="margin:1rem 0"><div class="card"><div class="muted">Total XP</div><div class="stat">'+S.xp+'</div></div><div class="card"><div class="muted">Study streak</div><div class="stat">'+S.streak+'d \uD83D\uDD25</div></div><div class="card"><div class="muted">National rank (sample field)</div><div class="stat">#'+ri2.rank+'</div></div><div class="card"><div class="muted">Mock exams passed</div><div class="stat">'+S.passed+'/'+S.exams+'</div></div></div>'
- +'<section class="card" style="margin-bottom:1rem"><h3>'+(w?'Focus next: '+esc(w.k):'Focus next')+'</h3>'+(w?'<p>'+Math.round(w.p*100)+'% accuracy over '+w.t.t+' items. Drill the traps behind this topic.</p>':'<p>Answer at least 3 items in a topic and your weakest area shows up here.</p>')+'</section>'
- +'<section class="card" style="margin-bottom:1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3>From Notes / Reviewer</h3><p style="margin:0">Turn your own notes or reviewer Q&amp;As into practice questions.</p></div><button class="btn btn-n" data-act="notes">Open generator</button></section>'
- +'<section class="card" id="setup" style="margin-bottom:1rem"></section>'
- +'<section class="card" id="prof"><h3>Profile and privacy</h3><label style="display:flex;gap:.5rem;align-items:center;font-weight:500"><input type="checkbox" id="anon" style="width:auto"'+(S.anon?' checked':'')+'> Appear as Anonymous Teacher #'+S.aid+' on public leaderboards (unchecked shows your display name)</label><label for="dcd">Exam date</label><input type="date" id="dcd" value="'+esc(P.exam)+'"><div class="tb" style="margin-top:.8rem"><button data-theme aria-pressed="'+P.dark+'">Dark mode</button></div></section></div>';
- renderSetup();countdown2()}
-function countdown2(){var el=$('#cdd');if(!el)return;if(!P.exam){el.textContent='Set your exam date in Profile to see the countdown.';return}var n=Math.ceil((new Date(P.exam+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days until your exam.':'Exam date reached or passed.'}
+ loadLB('all');
+ var acc=S.total?Math.round(S.right/S.total*100):null,w=weakest(),ri2=rankInfo({scope:'national',per:'all'}),C=2*Math.PI*54;
+ var st=acc==null?'Not enough data yet':acc>=75?'\u2713 Passing Pace (\u226575%)':acc>=50?'\u25B2 Above 50% Floor':'\u2715 Below 50% Floor';
+ var col=acc==null?'#94A3B8':acc>=75?'#10B981':acc>=50?'#F59E0B':'#E11D48';
+ var maj=S.pref.major,specCnt=maj?officialCount('Spec',maj):'120–150',totalBoard=maj?(300+specCnt):'420–450';
+ var poolLen=getAIPool().length;
 
-/* quiz */
-function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
-function tick(){if(!Q||Q.fin)return;Q.left--;var e=$('#qt');if(e)e.textContent=fmt(Math.max(Q.left,0));if(Q.left<=0){toast('Time is up. Submitting your exam.');finish()}}
-function toolbar(){return '<div class="tb" role="group" aria-label="Reading comfort">Text: '+['Normal','Large','XL'].map(function(n,i){return '<button data-fs="'+i+'" aria-pressed="'+(P.fs===i)+'">'+n+'</button>'}).join('')+' <button data-theme aria-pressed="'+P.dark+'">'+(P.dark?'Light mode':'Dark mode')+'</button></div>'}
+ $('#v-dash').innerHTML='<div class="wrap pad">'
+ +'<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.1rem">'
+ +'<div><h1 style="font-size:clamp(1.65rem,4vw,2.35rem)">Welcome, '+esc(U.name.split(' ')[0])+'</h1><p class="muted" id="cdd" style="margin:0"></p></div>'
+ +'<div style="min-width:260px"><label for="dashMajor" style="margin-top:0">Your Majorship / Specialization</label>'
+ +'<select id="dashMajor"><option value="">-- Not selected yet (Ask first) --</option>'+MAJ.map(function(m){return '<option value="'+esc(m)+'"'+(maj===m?' selected':'')+'>'+esc(m)+' ('+officialCount('Spec',m)+' items)</option>'}).join('')+'</select></div></div>'
+
+ /* Full 3-Part Mock Board Exam Card */
+ +'<section class="card board-banner card-elev" style="margin-bottom:1.1rem">'
+ +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;flex-wrap:wrap">'
+ +'<div style="max-width:640px">'
+ +'<span class="tag g">Full 3-Part Mock Board Exam • All Areas</span>'
+ +'<h2 style="margin-top:.35rem">Complete Secondary LEPT Simulation ('+totalBoard+' Items)</h2>'
+ +'<p style="margin:.4rem 0 .8rem">Simulates all three PRC board tests in sequence: <b>Part 1: Gen Ed</b> (150 items • 20%), <b>Part 2: Prof Ed</b> (150 items • 40%), and <b>Part 3: '+(maj?esc(maj):'Your Specialization')+'</b> ('+specCnt+' items • 40%). Computes your exact GWA and verifies the <b>75% average + 50% subject floor</b> rule.</p>'
+ +'<div class="row" style="margin-top:.5rem">'
+ +'<button class="btn btn-p" data-act="fullboard">Start Official Full Board ('+totalBoard+' items)</button>'
+ +'<button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.3)" data-act="miniboard">Quick 3-Part Rehearsal (45 items)</button>'
+ +'</div></div>'
+ +'<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.9rem 1rem;min-width:220px">'
+ +'<div style="font-size:.8rem;color:#94A3B8;font-weight:700;text-transform:uppercase">Smart AI Bank</div>'
+ +'<div class="stat mono" style="color:#fff;font-size:1.6rem">'+poolLen+'</div>'
+ +'<div style="font-size:.82rem;color:#CBD5E1">Cached AI items (~18% reused in new sets for speed)</div>'
+ +'</div></div></section>'
+
+ /* Readiness + KPI Row */
+ +'<div class="g2" style="margin-bottom:1rem">'
+ +'<section class="card" style="display:flex;gap:1.1rem;align-items:center">'
+ +'<svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Readiness '+(acc==null?'not available':acc+' percent')+'"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-(acc||0)/100))+'" transform="rotate(-90 65 65)"/><text x="65" y="72" text-anchor="middle" font-size="25" font-weight="800" fill="var(--hd)">'+(acc==null?'--':acc+'%')+'</text></svg>'
+ +'<div><h3>Overall Readiness</h3><p style="margin:.25rem 0"><b>'+st+'</b><br><span class="muted">PRC Target: \u226575% GWA, \u226550% per subject</span></p>'+(w?'<span class="tag ro">Focus: '+esc(w.k)+' ('+Math.round(w.p*100)+'%)</span>':'')+'</div>'
+ +'</section>'
+ +'<div class="g2">'
+ +'<div class="card"><div class="muted">Total XP</div><div class="stat mono">'+S.xp+'</div><span class="muted">Rank #'+ri2.rank+'</span></div>'
+ +'<div class="card"><div class="muted">Study Streak</div><div class="stat mono">'+S.streak+'d \uD83D\uDD25</div><span class="muted">'+S.passed+'/'+S.exams+' mocks passed</span></div>'
+ +'</div></div>'
+
+ +'<section class="card" id="setup" style="margin-bottom:1rem"></section>'
+
+ +'<div class="g2">'
+ +'<section class="card"><h3>From Notes / Reviewer</h3><p class="muted">Upload PDF, DOCX, TXT, or CSV reviewer files to generate AI questions from your own notes.</p><button class="btn btn-n" data-act="notes">Open Notes Generator</button></section>'
+ +'<section class="card" id="prof"><h3>Profile &amp; Exam Date</h3><label class="chk"><input type="checkbox" id="anon"'+(S.anon?' checked':'')+'> Appear as Anonymous Teacher #'+S.aid+' on leaderboard</label><label for="dcd">PRC Exam Date</label><input type="date" id="dcd" value="'+esc(P.exam)+'"></section>'
+ +'</div></div>';
+ renderSetup();countdown2();
+}
+function countdown2(){var el=$('#cdd');if(!el)return;if(!P.exam){el.textContent='Set your PRC exam date below to activate your countdown.';return}var n=Math.ceil((new Date(P.exam+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days remaining until your PRC LEPT exam.':'Exam date reached.'}
+
+/* ---------- Exam-Day HUD & Quiz Renderer ---------- */
+function fmt(s){
+  var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  if(h>0)return h+':'+('0'+m).slice(-2)+':'+('0'+sec).slice(-2);
+  return m+':'+('0'+sec).slice(-2);
+}
+function tick(){
+  if(!Q||Q.fin)return;
+  Q.left--;
+  var e=$('#qt'),box=$('#tbox');
+  if(e)e.textContent=fmt(Math.max(Q.left,0));
+  if(box){
+    box.classList.toggle('warn',Q.left<=600&&Q.left>180);
+    box.classList.toggle('crit',Q.left<=180);
+  }
+  if(Q.left<=0){toast('Time is up! Submitting section.');finish()}
+}
+function toolbar(){return '<div class="tb" role="group" aria-label="Reading comfort">Text: '+['Normal','Large','XL'].map(function(n,i){return '<button data-fs="'+i+'" aria-pressed="'+(P.fs===i)+'">'+n+'</button>'}).join('')+' <button data-theme aria-pressed="'+P.dark+'">'+(P.dark?'Light':'Dark')+'</button></div>'}
 function renderQ(){
  var it=Q.items[Q.i],a=Q.ans[Q.i],rev=a!=null&&Q.mode!=='mock';
  if(it.rep===undefined)it.rep=!!S.seen[it.id];S.seen[it.id]=1;
  var un=Q.items.filter(function(x,i){return Q.ans[i]==null}).length;
- var pal=Q.items.map(function(x,i){return '<button class="pb'+(i===Q.i?' cur':'')+(Q.ans[i]!=null?' done':'')+(Q.flag[i]?' flg':'')+'" data-jump="'+i+'" aria-label="Question '+(i+1)+(Q.ans[i]!=null?', answered':', unanswered')+(Q.flag[i]?', flagged':'')+'">'+(i+1)+(Q.flag[i]?'\u2691':'')+'</button>'}).join('');
- $('#v-quiz').innerHTML='<div class="wrap" style="padding:1rem 1.1rem 3rem;max-width:820px"><div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap"><button class="btn btn-o sm" data-act="exit" style="color:var(--hd)">Exit</button><b style="color:var(--hd)">Question '+(Q.i+1)+' of '+Q.items.length+'</b>'+(Q.mode==='mock'?'<b style="color:var(--hd)" aria-label="Time left">\u23F1 <span id="qt">'+fmt(Math.max(Q.left,0))+'</span></b>':'')+'</div>'
- +'<div class="prog" style="margin:.7rem 0" role="progressbar" aria-valuemin="0" aria-valuemax="'+Q.items.length+'" aria-valuenow="'+(Q.i+1)+'"><i style="width:'+((Q.i+1)/Q.items.length*100)+'%"></i></div>'+toolbar()
- +'<article class="card" style="margin-top:.8rem"><div><span class="tag g">'+(it.rep?'Seen before':'Fresh')+'</span><span class="tag">'+esc(it.comp)+'</span><span class="tag">'+it.diff+'</span><span class="tag">'+it.lvl+'</span><span class="tag">'+esc(it.mode)+'</span></div>'
- +'<p style="color:var(--hd);font-weight:600;font-size:1.08rem">'+esc(it.q)+'</p><div role="group" aria-label="Answer choices">'
- +it.o.map(function(o,i){var c='',s='';if(rev){if(i===it.a){c=' ok';s='<b class="st">\u2713 Correct</b>'}else if(i===a){c=' bad';s='<b class="st">\u2715 Incorrect</b>'}}else if(a===i)c=' sel';return '<button class="opt'+c+'" data-opt="'+i+'" aria-pressed="'+(a===i)+'"'+(rev?' disabled':'')+(a===i&&!rev?' style="border-color:var(--navy);border-width:3px"':'')+'><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+s+'</span></button>'}).join('')+'</div>'
- +(rev?'<div class="fb '+(a===it.a?'ok':'bad')+'"><b>'+(a===it.a?'\u2713 Correct.':'\u2715 Incorrect. The answer is '+'ABCD'[it.a]+'.')+'</b><p style="margin:.4rem 0">'+esc(it.why)+'</p><b>Why the other choices are traps:</b><ul>'+it.o.map(function(o,i){return i===it.a?'':'<li><b>'+'ABCD'[i]+'.</b> '+esc(it.x[i])+'</li>'}).join('')+'</ul></div>':'')+'</article>'
- +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0"><button class="btn btn-o" data-nav="-1" style="color:var(--hd)"'+(Q.i===0?' disabled':'')+'>Previous</button><button class="btn btn-o" data-flag style="color:var(--hd)" aria-pressed="'+!!Q.flag[Q.i]+'">'+(Q.flag[Q.i]?'\u2691 Flagged for review':'\u2690 Flag for review')+'</button><button class="btn btn-o" data-nav="1" style="color:var(--hd)"'+(Q.i===Q.items.length-1?' disabled':'')+'>Next</button><button class="btn btn-p" data-submit style="margin-left:auto">Submit'+(un?' ('+un+' unanswered)':'')+'</button></div>'
- +'<div class="card"><b style="color:var(--hd)">Question palette</b><div class="pal" style="margin-top:.5rem">'+pal+'</div></div></div>';
- saveS()}
+ var pal=Q.items.map(function(x,i){return '<button class="pb'+(i===Q.i?' cur':'')+(Q.ans[i]!=null?' done':'')+(Q.flag[i]?' flg':'')+'" data-jump="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+(Q.flag[i]?'\u2691':'')+'</button>'}).join('');
+ var bMeta=Q.boardMeta;
+ var bState=Q.batchState;
+ var secTag=bMeta
+  ?'<span class="tag g">'+esc(bMeta.partLabel)+' ('+Math.round(bMeta.weight*100)+'%)</span>'
+  :'<span class="tag in">'+esc(TRN[Q.track]||Q.track)+' ('+(TRW[Q.track]||'')+')</span>';
+ var batchBadge=(bState&&bState.active)
+  ?'<span class="batch-pill"><span class="spin"></span> Loading batch '+(bState.done+1)+'/'+bState.total+' ('+Q.items.length+'/'+bState.target+' ready)</span>'
+  :'';
+
+ $('#v-quiz').innerHTML=
+  /* Sticky Exam-Day HUD */
+  '<div class="hud"><div class="wrap hud-row">'
+  +'<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">'
+  +'<button class="btn btn-o sm" data-act="exit">Exit</button>'
+  +secTag
+  +'<b class="mono" style="color:var(--hd)">Item '+(Q.i+1)+' / '+Q.items.length+'</b>'
+  +batchBadge
+  +'</div>'
+  +'<div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">'
+  +toolbar()
+  +(Q.mode==='mock'?'<div id="tbox" class="timer-box mono'+(Q.left<=180?' crit':Q.left<=600?' warn':'')+'">\u23F1 <span id="qt">'+fmt(Math.max(Q.left,0))+'</span></div>':'')
+  +'</div></div>'
+  +'<div class="wrap" style="margin-top:.55rem"><div class="prog"><i style="width:'+((Q.i+1)/Q.items.length*100)+'%"></i></div></div></div>'
+
+  /* Question & Palette Layout */
+  +'<div class="wrap" style="padding:1.2rem 1.2rem 4rem;max-width:960px">'
+  +'<article class="card card-elev">'
+  +'<div style="margin-bottom:.6rem"><span class="tag g">'+(it.rep?'Seen before':'Fresh')+'</span><span class="tag">'+esc(it.comp)+'</span><span class="tag">'+esc(it.diff)+'</span><span class="tag">'+esc(it.lvl)+'</span><span class="tag em">'+esc(it.mode)+'</span></div>'
+  +'<p style="color:var(--hd);font-weight:600;font-size:1.08rem;line-height:1.65">'+esc(it.q)+'</p>'
+  +'<div role="group" aria-label="Answer choices">'
+  +it.o.map(function(o,i){
+    var c='',s='';
+    if(rev){if(i===it.a){c=' ok';s='<b class="st">\u2713 Correct</b>'}else if(i===a){c=' bad';s='<b class="st">\u2715 Incorrect</b>'}}
+    else if(a===i)c=' sel';
+    return '<button class="opt'+c+'" data-opt="'+i+'" aria-pressed="'+(a===i)+'"'+(rev?' disabled':'')+'><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+s+'</span></button>';
+  }).join('')+'</div>'
+  +(rev?'<div class="fb '+(a===it.a?'ok':'bad')+'"><b>'+(a===it.a?'\u2713 Correct.':'\u2715 Incorrect. The answer is '+'ABCD'[it.a]+'.')+'</b><p style="margin:.4rem 0">'+esc(it.why)+'</p><b>Why the other choices are traps:</b><ul>'+it.o.map(function(o,i){return i===it.a?'':'<li><b>'+'ABCD'[i]+'.</b> '+esc(it.x[i])+'</li>'}).join('')+'</ul></div>':'')
+  +'</article>'
+
+  +'<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0">'
+  +'<button class="btn btn-o" data-nav="-1"'+(Q.i===0?' disabled':'')+'>\u2190 Previous</button>'
+  +'<button class="btn btn-o" data-flag aria-pressed="'+!!Q.flag[Q.i]+'">'+(Q.flag[Q.i]?'\u2691 Flagged':'\u2690 Flag for review')+'</button>'
+  +'<button class="btn btn-o" data-nav="1"'+(Q.i===Q.items.length-1?' disabled':'')+'>Next \u2192</button>'
+  +'<button class="btn btn-p" data-submit style="margin-left:auto">'+(bMeta&&bMeta.partNum<3?'Submit Part '+bMeta.partNum+' &amp; Continue':'Submit Exam')+(un?' ('+un+' unanswered)':'')+'</button>'
+  +'</div>'
+
+  +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem"><b style="color:var(--hd)">Question Navigator ('+(Q.items.length-un)+'/'+Q.items.length+' answered)</b><span class="muted">Amber border = Flagged</span></div><div class="pal">'+pal+'</div></div>'
+  +'</div>';
+ saveS();
+}
 function pick(n){if(!Q||Q.fin)return;if(Q.mode!=='mock'&&Q.ans[Q.i]!=null)return;Q.ans[Q.i]=n;var it=Q.items[Q.i];renderQ();if(Q.mode!=='mock')$('#live').textContent=n===it.a?'Correct.':'Incorrect. The correct answer is '+'ABCD'[it.a]+'.';var b=$('[data-opt="'+n+'"]');if(b&&!b.disabled)b.focus()}
 function nav(d){var n=Q.i+d;if(n>=0&&n<Q.items.length){Q.i=n;renderQ();window.scrollTo(0,0)}}
+
 function finish(){
  if(!Q||Q.fin)return;clearInterval(TM);Q.fin=true;var c=0,gain=0,by={};
- Q.items.forEach(function(it,i){var ok=Q.ans[i]===it.a,t=S.topics[it.comp]||(S.topics[it.comp]={r:0,t:0}),b=by[it.comp]||(by[it.comp]={r:0,t:0});t.t++;b.t++;S.total++;if(ok){c++;t.r++;b.r++;S.right++;delete S.missed[it.id];if(!S.cred[it.id]){S.cred[it.id]=1;gain+=addXP(10)}}else S.missed[it.id]=it.raw});
- var n=Q.items.length,pct=Math.round(c/n*100);if(pct>=80&&n>=3)gain+=addXP(25);
- S.exams++;if(pct>=75)S.passed++;S.lastS={track:Q.track,mode:Q.mode,pct:pct,d:today()};S.sess.unshift({d:today(),track:Q.track,mode:Q.mode,pct:pct,n:n});S.sess=S.sess.slice(0,30);saveS();
- $('#v-quiz').innerHTML='<div class="wrap" style="padding:1.2rem 1.1rem 3rem;max-width:820px"><div class="card" style="text-align:center"><h2>'+(pct>=75?'\u2713 Passed the 75% mark':'\u2715 Below the 75% mark')+'</h2><div class="stat">'+pct+'% ('+c+'/'+n+')</div><p>Earned <b>+'+gain+' XP</b>'+(pct>=80?' including the 80% accuracy bonus.':'. Score 80% or higher for a bonus. XP is awarded once per question.')+'</p><div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" data-act="home">Back to dashboard</button><button class="btn btn-n" data-act="missed">Review Missed Items</button><button class="btn btn-o" data-act="board" style="color:var(--hd)">Leaderboard</button></div></div>'
+ Q.items.forEach(function(it,i){
+   var ok=Q.ans[i]===it.a,t=S.topics[it.comp]||(S.topics[it.comp]={r:0,t:0}),b=by[it.comp]||(by[it.comp]={r:0,t:0});
+   t.t++;b.t++;S.total++;
+   if(ok){c++;t.r++;b.r++;S.right++;delete S.missed[it.id];if(!S.cred[it.id]){S.cred[it.id]=1;gain+=addXP(10)}}
+   else S.missed[it.id]=it.raw;
+ });
+ var n=Q.items.length,pct=+(c/n*100).toFixed(2);
+ if(pct>=80&&n>=3)gain+=addXP(25);
+ S.exams++;if(pct>=75)S.passed++;
+ S.lastS={track:Q.track,mode:Q.mode,pct:Math.round(pct),d:today()};
+ S.sess.unshift({d:today(),track:Q.track,mode:Q.mode,pct:Math.round(pct),n:n});S.sess=S.sess.slice(0,30);saveS();
+
+ /* Check if inside a 3-Part Full Mock Board Exam */
+ if(FBQ&&Q.boardMeta){
+   var curPart=FBQ.parts[FBQ.partIdx];
+   FBQ.results.push({label:curPart.label,track:curPart.track,weight:curPart.weight,c:c,n:n,pct:pct,floorOk:pct>=50});
+   if(FBQ.partIdx<2){
+     var nextPart=FBQ.parts[FBQ.partIdx+1];
+     $('#v-quiz').innerHTML='<div class="wrap" style="padding:2rem 1.2rem;max-width:760px"><div class="card card-elev" style="text-align:center">'
+       +'<span class="tag '+(pct>=50?'em':'ro')+'">'+(pct>=50?'\u2713 Above 50% Subject Floor':'\u2715 Below 50% Subject Floor')+'</span>'
+       +'<h2 style="margin-top:.5rem">'+esc(curPart.label)+' Completed</h2>'
+       +'<div class="stat mono">'+pct.toFixed(2)+'% ('+c+'/'+n+')</div>'
+       +'<p>Earned <b>+'+gain+' XP</b>. Take a breather before starting the next board section.</p>'
+       +'<div class="card" style="background:var(--card2);margin:1rem 0;text-align:left"><b>Up Next: '+esc(nextPart.label)+'</b><br><span class="muted">'+nextPart.n+' items &middot; '+nextPart.mins+' minutes &middot; Weight: '+Math.round(nextPart.weight*100)+'%</span></div>'
+       +'<button class="btn btn-p" data-act="nextboardpart">Start '+esc(nextPart.label)+' \u2192</button>'
+       +'</div></div>';
+     return;
+   }else{
+     /* Render Official 3-Part PRC Board Rating Report */
+     var resList=FBQ.results;
+     var gwa=resList.reduce(function(acc,r){return acc+r.pct*r.weight},0);
+     var allFloors=resList.every(function(r){return r.floorOk});
+     var passedBoard=gwa>=75&&allFloors;
+     var failReason=!allFloors?'Failed the PRC 50.00% subject-floor rule on at least one test.':(gwa<75?'General Weighted Average is below the 75.00% passing mark.':'');
+     FBQ=null;
+     $('#v-quiz').innerHTML='<div class="wrap" style="padding:1.5rem 1.2rem 4rem;max-width:840px">'
+       +'<div class="card card-elev" style="text-align:center;border-top:6px solid '+(passedBoard?'var(--em)':'var(--ro)')+'">'
+       +'<span class="tag '+(passedBoard?'em':'ro')+'">Official PRC Board Rating Simulation</span>'
+       +'<h1 style="margin-top:.4rem">'+(passedBoard?'\u2713 PASSED THE LEPT':'\u2715 DID NOT PASS')+'</h1>'
+       +'<div class="stat mono" style="font-size:2.6rem;margin:.3rem 0">'+gwa.toFixed(2)+'% GWA</div>'
+       +'<p>'+(passedBoard?'Congratulations! You cleared both the 75.00% General Weighted Average and the 50.00% floor in all three tests.':failReason)+'</p>'
+       +'<div class="tw" style="margin:1.2rem 0;text-align:left"><table><thead><tr><th>Board Test</th><th>Weight</th><th>Raw Score</th><th>Rating</th><th>50% Floor</th></tr></thead><tbody>'
+       +resList.map(function(r){return '<tr><td><b>'+esc(r.label)+'</b></td><td>'+Math.round(r.weight*100)+'%</td><td class="mono">'+r.c+'/'+r.n+'</td><td class="mono"><b>'+r.pct.toFixed(2)+'%</b></td><td><span class="tag '+(r.floorOk?'em':'ro')+'">'+(r.floorOk?'\u2713 Passed':'\u2715 Below 50%')+'</span></td></tr>'}).join('')
+       +'</tbody></table></div>'
+       +'<div class="row" style="justify-content:center"><button class="btn btn-p" data-act="home">Back to Review Studio</button><button class="btn btn-n" data-act="missed">Review Missed Items</button></div>'
+       +'</div></div>';
+     return;
+   }
+ }
+
+ $('#v-quiz').innerHTML='<div class="wrap" style="padding:1.2rem 1.2rem 4rem;max-width:860px"><div class="card card-elev" style="text-align:center"><h2>'+(pct>=75?'\u2713 Passed the 75% mark':pct>=50?'\u25B2 Above 50% Floor (Below 75% Target)':'\u2715 Below the 50% Subject Floor')+'</h2><div class="stat mono">'+pct.toFixed(2)+'% ('+c+'/'+n+')</div><p>Earned <b>+'+gain+' XP</b>'+(pct>=80?' including the 80% accuracy bonus.':'. Score 80% or higher for a bonus.')+'</p><div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" data-act="home">Back to Studio</button><button class="btn btn-n" data-act="missed">Review Missed Items</button><button class="btn btn-o" data-act="board">Leaderboard</button></div></div>'
  +'<div class="card" style="margin-top:1rem"><h3>Breakdown by competency</h3>'+Object.keys(by).map(function(k){var b=by[k],p=Math.round(b.r/b.t*100);return '<p style="margin:.6rem 0 .2rem;color:var(--hd)"><b>'+esc(k)+'</b>: '+(p>=75?'\u2713':'\u2715')+' '+b.r+'/'+b.t+' ('+p+'%)</p><div class="prog"><i style="width:'+p+'%;background:'+(p>=75?'var(--em)':'var(--ro)')+'"></i></div>'}).join('')+'</div>'
  +'<h3 style="margin-top:1.2rem">Answer review</h3>'+Q.items.map(function(it,i){var a=Q.ans[i],ok=a===it.a;return '<details class="card" style="margin-bottom:.6rem"'+(ok?'':' open')+'><summary>'+(ok?'\u2713 Correct':'\u2715 Incorrect')+(Q.flag[i]?' \u2691':'')+' - Q'+(i+1)+': '+esc(it.q.slice(0,90))+'</summary><p>Your answer: <b>'+(a==null?'Skipped':'ABCD'[a]+'. '+esc(it.o[a]))+'</b><br>Correct: <b>'+'ABCD'[it.a]+'. '+esc(it.o[it.a])+'</b></p><p>'+esc(it.why)+'</p><b>Why each wrong option is tempting:</b><ul>'+it.o.map(function(o,j){return j===it.a?'':'<li><b>'+'ABCD'[j]+'.</b> '+esc(it.x[j])+'</li>'}).join('')+'</ul></details>'}).join('')+'</div>'}
 
@@ -592,28 +1096,28 @@ function rows(c){
  if(lv&&lv.ok)base=lv.rows.filter(function(d){return !(U&&d.id===U.uid)&&(c.per!=='weekly'||d.weekKey===wkKey())}).map(function(d){return {name:d.name||'Teacher',track:d.track||'GenEd',major:d.major||'',xp:(c.per==='weekly'?d.weekXp:d.xp)||0,acc:d.acc||0,ex:d.exams||0,passed:d.passed||0,streak:d.streak||0,mv:0,ver:!!d.ver,me:false}});
  else base=peers().map(function(p){return Object.assign({},p,{xp:c.per==='weekly'?p.wk:p.all,me:false,passed:Math.floor(p.ex*.6)})});
  var L=base.filter(function(p){return inS(p.track,p.major)});
- if(U&&S&&inS(S.track,S.major))L.push({name:dispName(),track:S.track,major:S.major,xp:c.per==='weekly'?S.wk.xp:S.xp,acc:S.total?Math.round(S.right/S.total*100):0,ex:S.exams,passed:S.passed,streak:S.streak,mv:0,ver:!S.anon,me:true});
+ if(U&&S&&inS(S.track,S.major))L.push({name:dispName(),track:S.track,major:S.major||'General',xp:c.per==='weekly'?S.wk.xp:S.xp,acc:S.total?Math.round(S.right/S.total*100):0,ex:S.exams,passed:S.passed,streak:S.streak,mv:0,ver:!S.anon,me:true});
  L.sort(function(a,b){return b.xp-a.xp||(a.me?1:0)-(b.me?1:0)});return L}
-function tl(r){return r.track==='Spec'?'Majorship: '+r.major:TRN[r.track]}
+function tl(r){return r.track==='Spec'?'Majorship: '+(r.major||'General'):TRN[r.track]}
 function renderBoard(){
  loadLB(BD.per);var L=rows(BD),top=L.slice(0,3),med=['m1','m2','m3'];
- var pod=[1,0,2].map(function(i){var r=top[i];if(!r)return '<div class="card">Open spot</div>';return '<div class="card p'+(i+1)+'"><span class="medal '+med[i]+'">#'+(i+1)+(i===0?' Gold':i===1?' Silver':' Bronze')+'</span><div style="margin:.5rem 0"><span class="av">'+esc(ini(r.name))+'</span></div><b style="color:var(--hd)">'+esc(r.name)+'</b>'+(r.ver?' <span title="Gmail verified" aria-label="Gmail verified">\u2713</span>':'')+'<div class="muted">'+esc(tl(r))+'</div><div class="muted">'+r.acc+'% accuracy</div><div class="stat">'+r.xp+' XP</div></div>'}).join('');
- var tb=L.slice(3,20).map(function(r,i){var mv=r.me?'<span aria-label="No change">-</span>':r.mv>0?'<span class="up" aria-label="Up '+r.mv+'">\u25B2'+r.mv+'</span>':r.mv<0?'<span class="dn" aria-label="Down '+(-r.mv)+'">\u25BC'+(-r.mv)+'</span>':'<span aria-label="No change">-</span>';return '<tr'+(r.me?' class="me"':'')+'><td>#'+(i+4)+' '+mv+'</td><td><span class="av" style="width:1.8rem;height:1.8rem">'+esc(ini(r.name))+'</span> '+esc(r.name)+(r.ver?' \u2713':'')+(r.me?' (you)':'')+'</td><td>'+esc(tl(r))+'</td><td>'+r.passed+'</td><td>'+r.acc+'%</td><td>'+r.streak+'d \uD83D\uDD25</td><td><b>'+r.xp+'</b></td></tr>'}).join('');
+ var pod=[1,0,2].map(function(i){var r=top[i];if(!r)return '<div class="card">Open spot</div>';return '<div class="card p'+(i+1)+'"><span class="medal '+med[i]+'">#'+(i+1)+(i===0?' Gold':i===1?' Silver':' Bronze')+'</span><div style="margin:.5rem 0"><span class="av">'+esc(ini(r.name))+'</span></div><b style="color:var(--hd)">'+esc(r.name)+'</b>'+(r.ver?' \u2713':'')+'<div class="muted">'+esc(tl(r))+'</div><div class="muted">'+r.acc+'% accuracy</div><div class="stat mono">'+r.xp+' XP</div></div>'}).join('');
+ var tb=L.slice(3,20).map(function(r,i){var mv=r.me?'-':r.mv>0?'<span class="up">\u25B2'+r.mv+'</span>':r.mv<0?'<span class="dn">\u25BC'+(-r.mv)+'</span>':'-';return '<tr'+(r.me?' class="me"':'')+'><td>#'+(i+4)+' '+mv+'</td><td><span class="av" style="width:1.8rem;height:1.8rem">'+esc(ini(r.name))+'</span> '+esc(r.name)+(r.ver?' \u2713':'')+(r.me?' (you)':'')+'</td><td>'+esc(tl(r))+'</td><td>'+r.passed+'</td><td>'+r.acc+'%</td><td>'+r.streak+'d \uD83D\uDD25</td><td><b>'+r.xp+'</b></td></tr>'}).join('');
  var me='';
  if(!U)me='<div class="mine">Log in to see your rank. <button class="btn btn-p sm" data-auth="signup">Start Reviewing Free</button></div>';
- else{var idx=L.findIndex(function(r){return r.me});if(idx<0)me='<div class="mine">You are not ranked in this filter. Your track is '+esc(TRN[S.track])+'.</div>';else{var rk=idx+1,xp=L[idx].xp;me='<div class="mine"><b>You are #'+rk+'</b> with '+xp+' XP. '+(rk<=25?'You are inside the Top 25.':(L[24]?(L[24].xp-xp+1)+' XP away from Top 25.':''))+'</div>'}}
- var tabs=function(k,arr){return arr.map(function(a){return '<button class="btn sm '+(BD[k]===a[0]?'btn-p':'btn-o')+'" style="'+(BD[k]===a[0]?'':'color:var(--hd)')+'" data-bd="'+k+':'+a[0]+'" aria-pressed="'+(BD[k]===a[0])+'">'+a[1]+'</button>'}).join(' ')};
+ else{var idx=L.findIndex(function(r){return r.me});if(idx<0)me='<div class="mine">You are not ranked in this filter.</div>';else{var rk=idx+1,xp=L[idx].xp;me='<div class="mine"><b>You are #'+rk+'</b> with '+xp+' XP.</div>'}}
+ var tabs=function(k,arr){return arr.map(function(a){return '<button class="btn sm '+(BD[k]===a[0]?'btn-p':'btn-o')+'" data-bd="'+k+':'+a[0]+'" aria-pressed="'+(BD[k]===a[0])+'">'+a[1]+'</button>'}).join(' ')};
  $('#v-board').innerHTML='<div class="wrap pad"><h1 style="font-size:clamp(1.6rem,4vw,2.3rem)">Leaderboard</h1><p class="muted">'+lbNote()+'</p>'
  +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">'+tabs('scope',[['national','National Topnotchers'],['track','By Review Track']])+' | '+tabs('per',[['weekly','Weekly Sprint'],['all','All-Time']])+'</div>'
- +(BD.scope==='track'?'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">'+tabs('track',[['GenEd','GenEd'],['ProfEd','ProfEd'],['Spec','Specialization']])+(BD.track==='Spec'?'<label class="sr" for="bmj">Majorship</label><select id="bmj" style="width:auto"><option>All</option>'+MAJ.map(function(m){return '<option'+(BD.major===m?' selected':'')+'>'+m+'</option>'}).join('')+'</select>':'')+'</div>':'')
- +'<div class="pod">'+pod+'</div><div class="card tw"><table><caption class="sr">Ranks 4 to 20</caption><thead><tr><th>Rank</th><th>Reviewee</th><th>Track / Majorship</th><th>Mock exams passed</th><th>Accuracy</th><th>Streak</th><th>XP</th></tr></thead><tbody>'+(tb||'<tr><td colspan="7">No more reviewees in this filter yet.</td></tr>')+'</tbody></table></div>'+me+'</div>';
+ +(BD.scope==='track'?'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem">'+tabs('track',[['GenEd','GenEd'],['ProfEd','ProfEd'],['Spec','Specialization']])+(BD.track==='Spec'?'<select id="bmj" style="width:auto"><option>All</option>'+MAJ.map(function(m){return '<option'+(BD.major===m?' selected':'')+'>'+m+'</option>'}).join('')+'</select>':'')+'</div>':'')
+ +'<div class="pod">'+pod+'</div><div class="card tw"><table><thead><tr><th>Rank</th><th>Reviewee</th><th>Track / Majorship</th><th>Mocks passed</th><th>Accuracy</th><th>Streak</th><th>XP</th></tr></thead><tbody>'+(tb||'<tr><td colspan="7">No more reviewees in this filter yet.</td></tr>')+'</tbody></table></div>'+me+'</div>';
  var sel=$('#bmj');if(sel)sel.addEventListener('change',function(){BD.major=sel.value;renderBoard()})}
 var syncT=null,LB={};
-function lbDoc(){return {name:dispName(),anon:!!S.anon,track:S.track,major:S.major,xp:S.xp,weekXp:S.wk.xp,weekKey:S.wk.k,acc:S.total?Math.round(S.right/S.total*100):0,exams:S.exams,passed:S.passed,streak:S.streak,ver:!!U.google&&!S.anon}}
+function lbDoc(){return {name:dispName(),anon:!!S.anon,track:S.track,major:S.major||'General',xp:S.xp,weekXp:S.wk.xp,weekKey:S.wk.k,acc:S.total?Math.round(S.right/S.total*100):0,exams:S.exams,passed:S.passed,streak:S.streak,ver:!!U.google&&!S.anon}}
 function syncScore(){if(!U||!U.fb||!window.LEPT_FB)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
 async function syncNow(){if(!U||!U.fb||!S||!window.LEPT_FB)return;try{await window.LEPT_FB.putLB(U.uid,lbDoc());await window.LEPT_FB.putUser(U.uid,JSON.parse(JSON.stringify(S)))}catch(e){console.warn('Cloud sync skipped',e)}}
-function loadLB(per){var c=LB[per];if(!window.LEPT_FB||(c&&(c.loading||Date.now()-c.t<30000)))return;LB[per]={loading:true,t:Date.now(),ok:c&&c.ok,rows:c&&c.rows};window.LEPT_FB.topLB(per).then(function(r){LB[per]={ok:true,rows:r,t:Date.now()}}).catch(function(e){console.warn('Live leaderboard unavailable',e);LB[per]={ok:false,t:Date.now()}}).then(function(){if(!$('#v-board').hidden)renderBoard()})}
-function lbNote(){var c=LB[BD.per],n=c&&c.ok?'Live leaderboard of signed-in reviewees.':c&&c.loading?'Loading the live leaderboard...':'Sample reviewees are shown because the live leaderboard is not reachable.';return n+(U&&!U.fb?' Demo accounts are not saved to the live board. Sign in with Gmail or email to appear.':'')+' Your XP is real.'}
+function loadLB(per){var c=LB[per];if(!window.LEPT_FB||(c&&(c.loading||Date.now()-c.t<30000)))return;LB[per]={loading:true,t:Date.now(),ok:c&&c.ok,rows:c&&c.rows};window.LEPT_FB.topLB(per).then(function(r){LB[per]={ok:true,rows:r,t:Date.now()}}).catch(function(){LB[per]={ok:false,t:Date.now()}}).then(function(){if(!$('#v-board').hidden)renderBoard()})}
+function lbNote(){var c=LB[BD.per];return (c&&c.ok?'Live leaderboard of signed-in reviewees.':'Sample reviewees shown alongside your real XP.')}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -622,16 +1126,32 @@ document.addEventListener('click',function(e){
  if((c=t.closest('[data-auth]'))){openAuth(c.dataset.auth);return}
  if(t.closest('[data-gmail]')){googleSignIn();return}
  if(t.closest('[data-close]')){closeAuth();return}
+ if(t.closest('[data-close-spec]')){closeSpecPicker();return}
+ if(t.closest('#confirmSpecBtn')){
+   var chosen=$('#modalMajor').value;
+   if(!chosen){toast('Please select a Specialization first.');return}
+   closeSpecPicker();
+   if(pendingSpecAction){var fn=pendingSpecAction;pendingSpecAction=null;fn(chosen);}
+   return;
+ }
  if((c=t.closest('[data-tab]'))){setMode(c.dataset.tab);return}
  if(t.closest('#forgot')){setMode('forgot');return}
- if(t.closest('#pwt')){var p=$('#pw'),sh=p.type==='password';p.type=sh?'text':'password';$('#pwt').textContent=sh?'Hide':'Show';$('#pwt').setAttribute('aria-label',sh?'Hide password':'Show password');return}
- if(t.closest('#magic')){var em=$('#em').value.trim();if(!EMAIL_RE.test(em))return err('Enter a valid email address, such as name@gmail.com.');if(fbOn()){window.LEPT_FB.link(em).then(function(){err('Verification link sent to '+em+'. Open it on this device to sign in.',true)}).catch(function(x){err(x&&x.code==='auth/operation-not-allowed'?'Email-link sign-in is not enabled in Firebase. Use your password instead.':fbMsg(x))});return}err('Demo Mode: a magic link would be emailed to '+em+'. Signing you in for preview...',true);setTimeout(function(){signIn({uid:'m'+em.toLowerCase().replace(/[^a-z0-9]/g,''),name:em.split('@')[0],email:em,demo:true})},900);return}
- if((c=t.closest('[data-drill]'))){if(!U){openAuth('signup');return}S.pref.track=c.dataset.drill;S.pref.areas=[];S.pref.subs=[];S.track=S.pref.track;saveS();go('dash');setTimeout(function(){var n=$('#setup');if(n)n.scrollIntoView()},40);return}
+ if(t.closest('#pwt')){var p=$('#pw'),sh=p.type==='password';p.type=sh?'text':'password';$('#pwt').textContent=sh?'Hide':'Show';return}
+ if(t.closest('#magic')){var em=$('#em').value.trim();if(!EMAIL_RE.test(em))return err('Enter a valid email address.');if(fbOn()){window.LEPT_FB.link(em).then(function(){err('Verification link sent to '+em+'.',true)}).catch(function(x){err(fbMsg(x))});return}err('Demo Mode: signing in...',true);setTimeout(function(){signIn({uid:'m'+em.toLowerCase().replace(/[^a-z0-9]/g,''),name:em.split('@')[0],email:em,demo:true})},700);return}
+ if((c=t.closest('[data-drill]'))){
+   if(!U){openAuth('signup');return}
+   var tr=c.dataset.drill;
+   if(tr==='Spec'&&!S.pref.major){
+     openSpecPicker(function(m){S.pref.track='Spec';S.pref.major=m;S.pref.subs=[];S.track='Spec';S.major=m;saveS();go('dash');setTimeout(function(){var n=$('#setup');if(n)n.scrollIntoView()},40)});
+     return;
+   }
+   S.pref.track=tr;S.pref.areas=[];S.pref.subs=[];S.track=tr;saveS();go('dash');setTimeout(function(){var n=$('#setup');if(n)n.scrollIntoView()},40);return;
+ }
  if((c=t.closest('[data-dopt]'))){if(D.a==null){D.a=+c.dataset.dopt;if(D.a===D.items[D.i].a)D.c++;renderDiag()}return}
  if((c=t.closest('[data-diag]'))){if(c.dataset.diag==='again')initDiag();else{D.i++;D.a=null;renderDiag()}return}
  if((c=t.closest('[data-bd]'))){var kv=c.dataset.bd.split(':');BD[kv[0]]=kv[1];renderBoard();return}
  if((c=t.closest('[data-fs]'))){P.fs=+c.dataset.fs;lss('prefs',P);applyPrefs();if(Q&&!Q.fin)renderQ();return}
- if(t.closest('[data-theme]')){P.dark=!P.dark;lss('prefs',P);applyPrefs();if(Q&&!Q.fin&&!$('#v-quiz').hidden)renderQ();else if(U&&!$('#v-dash').hidden)renderDash();return}
+ if(t.closest('[data-theme]')){P.dark=!P.dark;lss('prefs',P);applyPrefs();renderActs();if(Q&&!Q.fin&&!$('#v-quiz').hidden)renderQ();else if(U&&!$('#v-dash').hidden)renderDash();return}
  if((c=t.closest('[data-opt]'))){pick(+c.dataset.opt);return}
  if((c=t.closest('[data-nav]'))){nav(+c.dataset.nav);return}
  if((c=t.closest('[data-jump]'))){Q.i=+c.dataset.jump;renderQ();return}
@@ -643,55 +1163,63 @@ function act(a){
  if(a==='logout')return logout();
  if(!U&&a!=='board')return openAuth('signup');
  if(a==='board')return go('board');
- if(a==='home')return go('dash');
- if(a==='exit'){clearInterval(TM);Q=null;return go('dash')}
+ if(a==='home'){FBQ=null;return go('dash')}
+ if(a==='exit'){clearInterval(TM);Q=null;FBQ=null;return go('dash')}
  if(a==='profile'||a==='practice'){go('dash');setTimeout(function(){var n=$(a==='profile'?'#prof':'#setup');if(n)n.scrollIntoView()},40);return}
  if(a==='notes')return go('notes');
  if(a==='start'||a==='quick')return startFromPref('practice');
  if(a==='mock')return startFromPref('mock');
+ if(a==='fullboard')return startFullBoardFlow(false);
+ if(a==='miniboard')return startFullBoardFlow(true);
+ if(a==='nextboardpart'){if(FBQ&&FBQ.partIdx<2){FBQ.partIdx++;runCurrentBoardPart();}return}
  if(a==='aigen'){
-  var p=S.pref;if(!selOK(p)){toast('Choose at least one area first.');return}
+  var p=S.pref;
+  if(p.track==='Spec'&&!p.major){
+    openSpecPicker(function(m){p.major=m;S.major=m;saveS();renderSetup();act('aigen')});
+    return;
+  }
+  if(!selOK(p)){toast('Choose at least one area first.');return}
   var area=p.track==='Spec'?p.major:rnd(p.areas);
   var sub=p.track==='Spec'&&p.subs.length?rnd(p.subs):'';
   var useS=!!($('#aisearch')&&$('#aisearch').checked);
-  var btn=$('#aigenb');if(btn){btn.disabled=true;btn.textContent='Generating with Gemini...'}
-  generateAIItems({track:p.track,area:area,sub:sub,n:p.n,useSearch:useS})
-   .then(function(items){if(!items.length)throw new Error('No items returned');startQuiz({mode:'practice',raw:items,n:items.length,sel:p})})
+  var btn=$('[data-act="aigen"]');if(btn){btn.disabled=true;btn.textContent='Loading Batch 1...'}
+  startSmartBatchedAIQuiz({mode:'practice',track:p.track,area:area,sub:sub,n:p.n,useSearch:useS,sel:p})
    .catch(function(e){toast('AI error: '+e.message)})
    .then(function(){if(btn){btn.disabled=false;btn.textContent='Generate with AI ('+p.n+' items)'}});
   return;
  }
  if(a==='missed'){var p=S.pref;if(!missedFor(p).length){toast('No missed items for this selection yet.');return}return startQuiz({mode:'missed',sel:p,n:p.n})}
- if(a==='resetseen'){S.seen={};saveS();toast('Seen-question history cleared.');if(!$('#v-dash').hidden)renderSetup()}}
+ if(a==='resetseen'){S.seen={};saveS();toast('Seen-question history cleared.');if(!$('#v-dash').hidden)renderSetup()}
+}
 document.addEventListener('change',function(e){
  var t=e.target;
  if(t.id==='anon'){S.anon=t.checked;saveS();toast(S.anon?'You now appear as Anonymous Teacher #'+S.aid+'.':'Your display name is shown on leaderboards.');renderDash();updateAuthUI()}
  if(t.id==='dcd'){P.exam=t.value;lss('prefs',P);countdown();countdown2()}
- if(t.id==='cd'){P.exam=t.value;lss('prefs',P);countdown()}});
+ if(t.id==='cd'){P.exam=t.value;lss('prefs',P);countdown()}
+});
 $('#af').addEventListener('submit',function(e){
  e.preventDefault();var em=$('#em').value.trim(),pw=$('#pw').value,nm=$('#nm').value.trim();
- if(!EMAIL_RE.test(em))return err('Enter a valid email address, such as name@gmail.com.');
- if(mode==='forgot'){if(fbOn()){window.LEPT_FB.reset(em).then(function(){err('If an account exists for '+em+', a reset link is on its way. Check your inbox and spam.',true)}).catch(function(x){err(fbMsg(x))});return}return err('Demo Mode: a reset link would be sent to '+em+'.',true)}
+ if(!EMAIL_RE.test(em))return err('Enter a valid email address.');
+ if(mode==='forgot'){if(fbOn()){window.LEPT_FB.reset(em).then(function(){err('Reset link sent if account exists.',true)}).catch(function(x){err(fbMsg(x))});return}return err('Demo Mode: reset link sent.',true)}
  if(pw.length<6)return err('Password must be at least 6 characters.');
- if(mode==='signup'&&nm.length<2)return err('Enter the display name to show on your profile.');
+ if(mode==='signup'&&nm.length<2)return err('Enter your display name.');
  if(fbOn()){var bt=$('#asub');bt.disabled=true;(mode==='signup'?window.LEPT_FB.signUp(em,pw,nm):window.LEPT_FB.signIn(em,pw)).then(function(){err('')}).catch(function(x){err(fbMsg(x))}).then(function(){bt.disabled=false});return}
  var users=lsg('users',{}),k=em.toLowerCase(),u=users[k];
- if(mode==='signup'){if(u)return err('This email already has an account. Switch to Log In.');u={uid:'e'+Date.now().toString(36),name:nm,email:em};users[k]=u;lss('users',users)}
- else if(!u)return err('No account found for this email. Switch to Create Account.');
- signIn(u)});
+ if(mode==='signup'){if(u)return err('Email already registered.');u={uid:'e'+Date.now().toString(36),name:nm,email:em};users[k]=u;lss('users',users)}
+ else if(!u)return err('No account found.');
+ signIn(u);
+});
 document.addEventListener('keydown',function(e){
- var modalOpen=!$('#auth').hidden;
- if(modalOpen){if(e.key==='Escape'){closeAuth();return}
-  if(e.key==='Tab'){var f=$$('button:not([hidden]):not([disabled]),input:not([hidden]),a[href]',$('#auth')).filter(function(n){return n.offsetParent!==null});if(f.length){var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}return}
+ if(!$('#specModal').hidden&&e.key==='Escape'){closeSpecPicker();return}
+ if(!$('#auth').hidden&&e.key==='Escape'){closeAuth();return}
  if(!Q||Q.fin||$('#v-quiz').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  var k=e.key.toLowerCase(),n='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
  if(k.length===1&&n>=0){pick(n);return}
- if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);else if(k==='f'){Q.flag[Q.i]=!Q.flag[Q.i];renderQ()}});
+ if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);else if(k==='f'){Q.flag[Q.i]=!Q.flag[Q.i];renderQ()}
+});
 
-/* Firebase is initialised by the module script at the end of the page and reports back through this hook. */
 window.LEPT_HOOK={auth:fbAuthChanged};
 
-/* ---------- boot ---------- */
 try{
  $('#yr').textContent=new Date().getFullYear();applyPrefs();$('#cd').value=P.exam||'';countdown();initDiag();
  if(U){loadS();dailyLogin();saveS();go('dash')}else go('landing')
@@ -710,7 +1238,7 @@ try{
   google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
   signUp:async(e,p,n)=>{const c=await createUserWithEmailAndPassword(auth,e,p);if(n)await updateProfile(c.user,{displayName:n});return c},
   signIn:(e,p)=>signInWithEmailAndPassword(auth,e,p),
-   reset:e=>sendPasswordResetEmail(auth,e),
+  reset:e=>sendPasswordResetEmail(auth,e),
   link:async e=>{await sendSignInLinkToEmail(auth,e,{url:location.origin+location.pathname,handleCodeInApp:true});localStorage.setItem(LINK_KEY,e)},
   out:()=>signOut(auth),
   getUser:async uid=>{const s=await getDoc(doc(db,'users',uid));return s.exists()?s.data():null},
