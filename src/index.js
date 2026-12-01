@@ -80,11 +80,10 @@ export default {
 
         // 2. High-Speed Free Fallback: Groq Production Models
         if (env.GROQ_API_KEY) {
-          const groqModels = [
-            "llama-3.1-8b-instant",
-            "openai/gpt-oss-20b",
-            "qwen/qwen3-32b"
-          ];
+         const groqModels = [
+  "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b"
+];
           for (const gModel of groqModels) {
             const groqRes = await fetch(
               "https://api.groq.com/openai/v1/chat/completions",
