@@ -547,38 +547,30 @@ async function startSmartBatchedAIQuiz(opts){
       );
     }
 
-    // 2. Generate any remaining shortage with Gemini AI in fast parallel waves
-    var BATCH_SIZE=12,attempts=0,maxAttempts=16;
+    // 2. Generate any remaining shortage sequentially so free-tier RPM isn't tripped
+    var BATCH_SIZE=15,attempts=0,maxAttempts=5;
     while(collected.length<totalTarget&&attempts<maxAttempts){
       attempts++;
       var rem=totalTarget-collected.length;
-      var waveSizes=[];
-      var tempRem=rem<=8?Math.min(12,rem+2):rem;
-      while(tempRem>0&&waveSizes.length<3){
-        var take=Math.min(BATCH_SIZE,tempRem);
-        waveSizes.push(take);
-        tempRem-=take;
-      }
+      var take=Math.min(BATCH_SIZE,rem);
       var existingStems=collected.map(function(x){return x.q});
-      var results=await Promise.allSettled(waveSizes.map(function(sz){
-        return fetchAIBatch(Object.assign({},opts,{n:sz,avoidStems:existingStems}));
-      }));
-      var gotAny=false;
-      results.forEach(function(r){
-        if(r.status==='fulfilled'&&Array.isArray(r.value)&&r.value.length){
-          gotAny=true;
-          addUnique(r.value);
+      try{
+        var batch=await fetchAIBatch(Object.assign({},opts,{n:take,avoidStems:existingStems}));
+        if(Array.isArray(batch)&&batch.length){
+          addUnique(batch);
         }
-      });
-      if(!gotAny&&collected.length===0){
-        var firstErr=results.find(function(r){return r.status==='rejected'});
-        throw new Error(firstErr?firstErr.reason.message:'AI returned no items');
+      }catch(e){
+        if(collected.length===0)throw e;
+        break;
       }
       setGenModal(true,
-        'Generating remaining items with AI (Wave '+attempts+')...',
+        'Generating remaining items with AI (Batch '+attempts+')...',
         Math.round(collected.length/totalTarget*100),
         collected.length+' / '+totalTarget+' items ready'
       );
+      if(collected.length<totalTarget){
+        await new Promise(function(r){setTimeout(r,1200)});
+      }
     }
 
     // 3. Safety net if 1-2 items short
