@@ -146,7 +146,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<!-- Neo-Pop Studio Theme (Complete: True Light/Dark Mode + Simplified Text + Motivational Visual) -->
+<!-- Neo-Pop Studio Theme (True Light/Dark Mode + Daily Cited Quotes + Auto-Summarized Text) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -318,13 +318,13 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     border-radius: 14px !important;
   }
 
-  /* ================= 7. MOTIVATIONAL STUDIO VISUAL CARD ================= */
+  /* ================= 7. DAILY MOTIVATION STUDIO VISUAL CARD ================= */
   .studio-visual-strip {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.1rem 1.4rem !important;
+    padding: 1.15rem 1.45rem !important;
     margin: 0.75rem 0 1.25rem 0 !important;
     border-radius: 22px !important;
     background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.12)) !important;
@@ -335,10 +335,19 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     background: linear-gradient(135deg, #ede9fe, #e0f2fe) !important;
   }
 
-  .studio-visual-strip h3 {
-    font-family: 'Permanent Marker', cursive !important;
-    font-size: 1.3rem !important;
-    margin: 0 0 0.25rem 0 !important;
+  .studio-quote-text {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 0.3rem 0 !important;
+  }
+
+  .studio-quote-author {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: var(--muted) !important;
+    margin: 0 !important;
   }
 </style>
 
@@ -357,50 +366,62 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
       localStorage.setItem("lept_is_light", isLight ? "1" : "0");
     };
 
-    // 2. Simplify crowded text & keep motivational visual mounted across re-renders
+    // 2. Simplify crowded text (handles <p> with inner <strong> tags) & keep daily quote mounted
     const applyStudioEnhancements = () => {
       detectAndApplyTheme();
 
-      // Simplify verbose descriptions & readiness labels
-      document.querySelectorAll("p, div, span, strong, b").forEach((el) => {
+      // Shorten long paragraphs even when they contain <strong> tags
+      document.querySelectorAll("p").forEach((p) => {
+        const txt = (p.textContent || "").trim();
+        if (txt.includes("Simulates all three PRC board tests in sequence")) {
+          p.textContent = "3-Part Board Sim: Gen Ed (20%) • Prof Ed (40%) • Major (40%)";
+        } else if (txt.includes("Set your PRC exam date below to activate your countdown")) {
+          p.textContent = "Set your exam date & major below.";
+        }
+      });
+
+      // Simplify leaf readiness labels
+      document.querySelectorAll("div, span, strong, b").forEach((el) => {
         if (el.children.length > 0) return;
         const txt = (el.textContent || "").trim();
-
-        if (txt.includes("Simulates all three PRC board tests in sequence")) {
-          el.textContent = "3-Part Board Sim: Gen Ed (20%) • Prof Ed (40%) • Math (40%)";
-        } else if (txt.includes("Set your PRC exam date below to activate your countdown")) {
-          el.textContent = "Set your exam date & major below.";
-        } else if (txt.includes("Below 50% Floor")) {
+        if (txt.includes("Below 50% Floor")) {
           el.textContent = "Needs 50%+";
         } else if (txt.includes("PRC Target: ≥75% GWA")) {
           el.textContent = "Goal: 75% GWA • 50% Min";
         }
       });
 
-      // Keep Motivational LEPT Visual Banner mounted under WELCOME heading
+      // Keep Daily Cited Quote Visual Banner mounted under WELCOME heading
       if (!document.getElementById("leptStudioBanner")) {
         const welcomeH = Array.from(document.querySelectorAll("h1, h2")).find((el) =>
           (el.textContent || "").toUpperCase().includes("WELCOME") && el.offsetParent !== null
         );
         if (welcomeH && welcomeH.parentElement) {
-          const quotes = [
-            { line: "FUTURE LPT IN PROGRESS", sub: "Consistency today becomes your license tomorrow." },
-            { line: "CLAIM THAT LPT TITLE", sub: "Every practice item brings you closer to 75%+ GWA." },
-            { line: "DISCIPLINE BEATS DOUBT", sub: "Master Gen Ed, Prof Ed & Math one set at a time." },
-            { line: "TRUST YOUR PREPARATION", sub: "Small daily reps build board-exam confidence." }
+          const dailyQuotes = [
+            { quote: "“To begin, begin.”", author: "— William Wordsworth" },
+            { quote: "“The secret of getting ahead is getting started.”", author: "— Mark Twain" },
+            { quote: "“It always seems impossible until it’s done.”", author: "— Nelson Mandela" },
+            { quote: "“Education is the most powerful weapon which you can use to change the world.”", author: "— Nelson Mandela" },
+            { quote: "“Success is the sum of small efforts, repeated day in and day out.”", author: "— Robert Collier" },
+            { quote: "“A teacher affects eternity; he can never tell where his influence stops.”", author: "— Henry Adams" },
+            { quote: "“Believe you can and you're halfway there.”", author: "— Theodore Roosevelt" },
+            { quote: "“The future belongs to those who prepare for it today.”", author: "— Malcolm X" },
+            { quote: "“Small daily improvements over time lead to stunning results.”", author: "— Robin Sharma" },
+            { quote: "“Start where you are. Use what you have. Do what you can.”", author: "— Arthur Ashe" }
           ];
-          const pick = quotes[new Date().getDate() % quotes.length];
+          const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+          const pick = dailyQuotes[dayOfYear % dailyQuotes.length];
 
           const banner = document.createElement("div");
           banner.id = "leptStudioBanner";
           banner.className = "studio-visual-strip";
           banner.innerHTML = `
-            <div style="background:transparent!important;border:none!important;max-width:64%;">
-              <div style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.08em;padding:0.2rem 0.65rem;border-radius:999px;background:rgba(163,230,53,0.18);border:1px solid rgba(163,230,53,0.4);margin-bottom:0.45rem;">DAILY MOTIVATION</div>
-              <h3 style="margin:0 0 0.3rem 0!important;">${pick.line}</h3>
-              <p style="margin:0!important;font-size:0.86rem!important;opacity:0.85;">${pick.sub}</p>
+            <div style="background:transparent!important;border:none!important;max-width:65%;">
+              <div style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.08em;padding:0.2rem 0.65rem;border-radius:999px;background:rgba(163,230,53,0.18);border:1px solid rgba(163,230,53,0.4);margin-bottom:0.45rem;">DAILY QUOTE</div>
+              <div class="studio-quote-text" style="background:transparent!important;border:none!important;">${pick.quote}</div>
+              <div class="studio-quote-author" style="background:transparent!important;border:none!important;">${pick.author}</div>
             </div>
-            <svg width="160" height="115" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <svg width="155" height="110" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
               <defs>
                 <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
