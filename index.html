@@ -202,13 +202,15 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     color: var(--text) !important;
   }
 
+  /* Strip dark navy gradients & backgrounds from every container in Light Mode */
   html.is-light main,
   html.is-light section,
   html.is-light .wrap,
   html.is-light .hero,
   html.is-light #app,
   html.is-light #view {
-    background-color: transparent !important;
+    background: transparent !important;
+    background-image: none !important;
     color: #0f172a !important;
   }
 
@@ -220,16 +222,26 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   html.is-light [class*="panel"],
   html.is-light [class*="box"],
   html.is-light [class*="shell"],
-  html.is-light [style*="background:#0"],
-  html.is-light [style*="background:#1"],
-  html.is-light [style*="background: #0"],
-  html.is-light [style*="background: #1"],
-  html.is-light [style*="rgb(15, 23, 42)"],
-  html.is-light [style*="rgb(11, 11, 16)"],
-  html.is-light [style*="rgb(21, 21, 32)"] {
-    background-color: #ffffff !important;
+  html.is-light [class*="hero"],
+  html.is-light [class*="sim"],
+  html.is-light [class*="feature"],
+  html.is-light [style*="background"],
+  html.is-light [style*="linear-gradient"],
+  html.is-light [style*="radial-gradient"] {
+    background: #ffffff !important;
+    background-image: none !important;
     border-color: rgba(15, 23, 42, 0.12) !important;
     color: #0f172a !important;
+  }
+
+  /* Keep transparent inner wrappers inside Light Mode cards clean */
+  html.is-light .hero > div,
+  html.is-light .hero .grid,
+  html.is-light .wrap > div:not(.card):not(.studio-visual-strip) {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
   }
 
   html.is-light .card > div,
@@ -239,7 +251,8 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   html.is-light input,
   html.is-light select,
   html.is-light textarea {
-    background-color: #f1f5f9 !important;
+    background: #f1f5f9 !important;
+    background-image: none !important;
     border-color: rgba(15, 23, 42, 0.14) !important;
     color: #0f172a !important;
   }
@@ -296,6 +309,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   }
 
   button.primary, .btn-primary, button[type="submit"], button[style*="F59E0B"], button[style*="f59e0b"] {
+    background: var(--accent-lime) !important;
     background-color: var(--accent-lime) !important;
     color: #0f172a !important;
     border-color: var(--accent-lime) !important;
@@ -306,6 +320,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   }
 
   .brand-badge {
+    background: var(--accent-purple) !important;
     background-color: var(--accent-purple) !important;
     color: #ffffff !important;
     border-radius: 999px !important;
@@ -353,7 +368,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 
 <script>
   (() => {
-    // 1. Sync Light Mode vs Dark Mode with header sun/moon toggle
+    // 1. Sync Light Mode vs Dark Mode with header sun/moon toggle & strip dark inline gradients
     const detectAndApplyTheme = () => {
       const btn = Array.from(document.querySelectorAll("header button")).find((b) => {
         const t = (b.textContent || "").trim();
@@ -364,13 +379,33 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
       const isLight = btn ? iconIsMoon : saved === "1";
       document.documentElement.classList.toggle("is-light", isLight);
       localStorage.setItem("lept_is_light", isLight ? "1" : "0");
+
+      // Scrub any leftover dark navy computed backgrounds on containers in Light Mode
+      if (isLight) {
+        document.querySelectorAll("section, div, article").forEach((el) => {
+          if (el.id === "leptStudioBanner" || el.closest("#leptStudioBanner")) return;
+          const cs = window.getComputedStyle(el);
+          const bg = cs.backgroundColor;
+          const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (m) {
+            const brightness = (Number(m[1]) * 299 + Number(m[2]) * 587 + Number(m[3]) * 114) / 1000;
+            if (brightness < 60 && bg !== "rgba(0, 0, 0, 0)") {
+              el.style.setProperty("background", "#ffffff", "important");
+              el.style.setProperty("background-image", "none", "important");
+            }
+          }
+          if (cs.backgroundImage && cs.backgroundImage.includes("gradient") && el.tagName !== "HTML" && el.tagName !== "BODY") {
+            el.style.setProperty("background", "#ffffff", "important");
+            el.style.setProperty("background-image", "none", "important");
+          }
+        });
+      }
     };
 
-    // 2. Simplify crowded text (handles <p> with inner <strong> tags) & keep daily quote mounted
+    // 2. Simplify crowded text & keep daily quote mounted
     const applyStudioEnhancements = () => {
       detectAndApplyTheme();
 
-      // Shorten long paragraphs even when they contain <strong> tags
       document.querySelectorAll("p").forEach((p) => {
         const txt = (p.textContent || "").trim();
         if (txt.includes("Simulates all three PRC board tests in sequence")) {
@@ -380,7 +415,6 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
         }
       });
 
-      // Simplify leaf readiness labels
       document.querySelectorAll("div, span, strong, b").forEach((el) => {
         if (el.children.length > 0) return;
         const txt = (el.textContent || "").trim();
@@ -391,7 +425,6 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
         }
       });
 
-      // Keep Daily Cited Quote Visual Banner mounted under WELCOME heading
       if (!document.getElementById("leptStudioBanner")) {
         const welcomeH = Array.from(document.querySelectorAll("h1, h2")).find((el) =>
           (el.textContent || "").toUpperCase().includes("WELCOME") && el.offsetParent !== null
