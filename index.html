@@ -146,195 +146,258 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-  <!-- Neo-Pop Dark Studio Fonts & Theme -->
+<!-- Neo-Pop Creative Studio Theme (Dark + Light Mode + Illustrated Character) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style id="custom-theme">
+  /* ================= DARK MODE VARIABLES (DEFAULT) ================= */
   :root {
-    --pop-bg: #0d0d12;
-    --pop-card: #171721;
-    --pop-card-hover: #1e1e2b;
-    --pop-lime: #c8ff00;
-    --pop-lime-hover: #d8ff4d;
-    --pop-purple: #6c2bd9;
-    --pop-sky: #38bdf8;
-    --pop-text: #f8fafc;
-    --pop-muted: #9ca3af;
-    --pop-border: rgba(255, 255, 255, 0.09);
+    --bg-main: #0c0c11;
+    --bg-card: #161620;
+    --bg-card-hover: #1e1e2c;
+    --bg-input: #101018;
+    --text-main: #ffffff;
+    --text-soft: #e2e8f0;
+    --text-muted: #cbd5e1;
+    --border-card: rgba(255, 255, 255, 0.14);
+    --accent-lime: #a3e635;
+    --accent-lime-bright: #bef264;
+    --accent-purple: #8b5cf6;
+    --accent-sky: #38bdf8;
+    --btn-bg: #222230;
+    --btn-text: #ffffff;
+    --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.45);
   }
 
-  /* 1. Clean Charcoal Canvas with Studio Glows & Subtle Doodles */
+  /* ================= LIGHT MODE VARIABLES ================= */
+  html.light-mode {
+    --bg-main: #f5f5f7;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8fafc;
+    --bg-input: #f1f5f9;
+    --text-main: #0f172a;
+    --text-soft: #1e293b;
+    --text-muted: #475569;
+    --border-card: rgba(15, 23, 42, 0.12);
+    --accent-lime: #84cc16;
+    --accent-lime-bright: #a3e635;
+    --accent-purple: #7c3aed;
+    --accent-sky: #0284c7;
+    --btn-bg: #e2e8f0;
+    --btn-text: #0f172a;
+    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+  }
+
+  /* 1. Canvas & Studio Doodles Backdrop */
   html, body {
-    background-color: var(--pop-bg) !important;
+    background-color: var(--bg-main) !important;
     background-image:
-      radial-gradient(circle at 10% 0%, rgba(108, 43, 217, 0.34) 0%, transparent 40%),
-      radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 35%),
-      url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 25 L23 18 L26 25 L33 28 L26 31 L23 38 L20 31 L13 28 Z' fill='%23c8ff00' fill-opacity='0.14'/%3E%3Ccircle cx='92' cy='78' r='2.5' fill='%236c2bd9' fill-opacity='0.28'/%3E%3Cpath d='M75 20 Q82 14 88 20 T100 20' stroke='%2338bdf8' stroke-width='2' fill='none' stroke-opacity='0.16'/%3E%3C/svg%3E") !important;
-    color: var(--pop-text) !important;
+      radial-gradient(circle at 8% 0%, rgba(139, 92, 246, 0.25) 0%, transparent 42%),
+      radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
+      url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 30 L28 20 L31 30 L41 33 L31 36 L28 46 L25 36 L15 33 Z' fill='%23a3e635' fill-opacity='0.22'/%3E%3Cpath d='M120 35 L130 22 L126 36 L138 36 L124 52 L128 38 Z' fill='%23facc15' fill-opacity='0.24'/%3E%3Cpath d='M65 120 Q75 110 85 120 T105 120' stroke='%238b5cf6' stroke-width='2.5' fill='none' stroke-opacity='0.25'/%3E%3C/svg%3E") !important;
+    color: var(--text-main) !important;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* 2. Declutter: Hide Long Secondary Descriptions & Extra Helper Copy */
-  .hero p,
-  section > p,
-  .card p:not(.q-text):not([id*="q"]):not([class*="question"]),
-  small,
-  .muted:not([id]),
-  details > p {
-    display: none !important;
+  /* 2. Force High-Contrast Readable Text Everywhere (Fixes Dark/Invisible Font) */
+  body, p, span, div, li, label, td, th, strong, em, summary, a {
+    color: var(--text-soft) !important;
   }
 
-  /* Keep Quiz Questions & Rationalizations Crisp and Readable */
-  [id*="question"], [class*="question"], [id*="why"], [class*="rationale"], .choice, [class*="option"] {
-    display: block !important;
-    line-height: 1.55 !important;
+  h1, h2, h3, h4, .brand, b {
+    color: var(--text-main) !important;
   }
 
-  /* 3. Spacious Layout Breathing Room */
-  .wrap, main, section {
-    max-width: 1040px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  section {
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-  }
-
-  /* 4. Bold Expressive Display Headings with Studio Sparkle Visuals */
+  /* 3. Bold Brush / Studio Typography */
   h1, .hero h1 {
     font-family: 'Permanent Marker', 'Fredoka', cursive !important;
-    font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem) !important;
     letter-spacing: 0.02em;
-    color: #ffffff !important;
-    margin-bottom: 0.75rem !important;
-    position: relative;
-  }
-
-  h1::after, .hero h1::after {
-    content: "";
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    margin-left: 10px;
-    vertical-align: middle;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 26L8 11L15 18L21 9L25 19L32 13L29 27H5Z' stroke='%23c8ff00' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+    line-height: 1.15 !important;
   }
 
   h2, h3, .brand {
     font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
-    color: #ffffff !important;
   }
 
-  h2::before {
+  /* Lime Marker Underline on Main Hero Title */
+  .hero h1::after, h1::after {
     content: "";
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    margin-right: 8px;
-    vertical-align: -3px;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z' fill='%23c8ff00'/%3E%3C/svg%3E");
+    display: block;
+    width: 140px;
+    height: 7px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-lime), var(--accent-sky));
   }
 
-  /* 5. Smooth Rounded Cards with Illustrated Color Top-Strips */
-  .card, [class*="card"], [class*="panel"], [class*="box"], section > div {
-    background-color: var(--pop-card) !important;
-    border: 1px solid var(--pop-border) !important;
+  /* 4. Smooth Rounded Cards with Illustrated Color Top Accent */
+  .card, [class*="card"], [class*="panel"], [class*="box"], section > div, header.top, footer {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-card) !important;
     border-radius: 22px !important;
-    padding: 1.35rem 1.5rem !important;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38) !important;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: var(--shadow-card) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   }
 
-  .card::before, [class*="card"]::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--pop-lime), var(--pop-purple), var(--pop-sky));
+  header.top, footer {
+    border-radius: 0px !important;
   }
 
   .card:hover, [class*="card"]:hover {
-    background-color: var(--pop-card-hover) !important;
-    border-color: rgba(200, 255, 0, 0.4) !important;
-    transform: translateY(-2px);
+    background-color: var(--bg-card-hover) !important;
+    border-color: var(--accent-lime) !important;
   }
 
-  /* 6. Pill-Shaped Buttons (Outlined Dark + Acid-Lime Primary) */
+  /* 5. Pill Buttons (High Contrast in Both Dark & Light Mode) */
   button {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
     border-radius: 999px !important;
-    padding: 0.65rem 1.25rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    background-color: #1c1c28 !important;
-    color: #ffffff !important;
-    box-shadow: none !important;
+    border: 1px solid var(--border-card) !important;
+    background-color: var(--btn-bg) !important;
+    color: var(--btn-text) !important;
     cursor: pointer;
     transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
   button:hover:not(:disabled) {
-    border-color: var(--pop-lime) !important;
-    background-color: #252536 !important;
+    border-color: var(--accent-lime) !important;
     transform: translateY(-1px);
   }
 
+  /* Primary Acid-Lime Action Buttons (Always Dark Ink on Bright Lime) */
   button.primary, .btn-primary, button[type="submit"] {
-    background-color: var(--pop-lime) !important;
-    color: #0d0d12 !important;
-    border-color: var(--pop-lime) !important;
+    background-color: var(--accent-lime) !important;
+    color: #090d16 !important;
+    border-color: var(--accent-lime) !important;
+  }
+
+  button.primary *, .btn-primary *, button[type="submit"] * {
+    color: #090d16 !important;
   }
 
   button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled), button[type="submit"]:hover:not(:disabled) {
-    background-color: var(--pop-lime-hover) !important;
-    color: #0d0d12 !important;
+    background-color: var(--accent-lime-bright) !important;
+    color: #090d16 !important;
   }
 
-  /* 7. Pill Badges & Clean Inputs */
+  /* 6. Badges, Inputs & Progress Bars */
   .brand-badge, .badge, [class*="badge"] {
-    background-color: var(--pop-purple) !important;
+    background-color: var(--accent-purple) !important;
     color: #ffffff !important;
     border-radius: 999px !important;
-    padding: 0.25rem 0.75rem !important;
     border: none !important;
-    font-weight: 700 !important;
   }
 
   input, select, textarea {
-    background-color: #12121a !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-card) !important;
     border-radius: 14px !important;
-    padding: 0.65rem 0.95rem !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 
   input:focus, select:focus, textarea:focus {
     outline: none !important;
-    border-color: var(--pop-lime) !important;
-    box-shadow: 0 0 0 3px rgba(200, 255, 0, 0.2) !important;
+    border-color: var(--accent-lime) !important;
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.25) !important;
   }
 
-  /* 8. Acid-Lime Progress Bars */
   progress, [class*="progress-bar"], [class*="progress"] > div {
     border-radius: 999px !important;
-    background-color: var(--pop-lime) !important;
+    background-color: var(--accent-lime) !important;
+  }
+
+  /* 7. Illustrated Studio Hero Character Card */
+  .studio-visual-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem !important;
+    background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.28), var(--bg-card) 75%) !important;
+    border: 1px solid var(--border-card) !important;
+    border-radius: 24px !important;
+    margin: 1rem auto;
+    max-width: 380px;
+  }
+
+  /* 8. Floating Theme Switcher Pill (Bottom Right) */
+  #themeToggleBtn {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 9999;
+    padding: 0.55rem 1.05rem !important;
+    background-color: var(--accent-purple) !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    font-size: 0.85rem !important;
   }
 </style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Add Light/Dark Mode Floating Toggle Button
+    const btn = document.createElement("button");
+    btn.id = "themeToggleBtn";
+    btn.type = "button";
+    const savedTheme = localStorage.getItem("lept_theme");
+    if (savedTheme === "light") document.documentElement.classList.add("light-mode");
+    btn.textContent = document.documentElement.classList.contains("light-mode") ? "🌙 Dark Mode" : "☀️ Light Mode";
+
+    btn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("light-mode");
+      const isLight = document.documentElement.classList.contains("light-mode");
+      localStorage.setItem("lept_theme", isLight ? "light" : "dark");
+      btn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+    });
+    document.body.appendChild(btn);
+
+    // 2. Inject Illustrated Studio Character Visual into Hero Section
+    const heroTarget = document.querySelector(".hero .grid") || document.querySelector(".hero") || document.querySelector("main section");
+    if (heroTarget && !document.getElementById("studioMascot")) {
+      const visualBox = document.createElement("div");
+      visualBox.id = "studioMascot";
+      visualBox.className = "studio-visual-card";
+      visualBox.innerHTML = `
+        <svg viewBox="0 0 320 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <!-- Floating Speech Bubble -->
+          <g transform="translate(18, 16)">
+            <ellipse cx="62" cy="36" rx="58" ry="30" fill="#38bdf8"/>
+            <polygon points="95,58 115,72 82,63" fill="#38bdf8"/>
+            <text x="62" y="32" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="11" fill="#090d16">LET'S ACE</text>
+            <text x="62" y="46" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="11" fill="#090d16">THE LEPT!</text>
+          </g>
+          <!-- Yellow Lightning Bolt & Crown Doodles -->
+          <polygon points="265,24 252,48 264,48 256,72 278,44 265,44" fill="#facc15"/>
+          <path d="M135 28 L140 16 L148 24 L156 14 L162 28 Z" stroke="#a3e635" stroke-width="2.5" fill="none"/>
+          <!-- Stylized Student Character with Laptop -->
+          <circle cx="195" cy="96" r="42" fill="#fed7aa"/>
+          <!-- Hair -->
+          <path d="M152 92 C150 52, 238 48, 238 92 C230 74, 212 68, 195 72 C178 68, 162 76, 152 92 Z" fill="#1e1b4b"/>
+          <!-- Eyes & Smile -->
+          <circle cx="182" cy="96" r="4" fill="#0f172a"/>
+          <path d="M203 96 Q209 91 215 96" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M188 110 Q196 118 205 110" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Hoodie Torso -->
+          <path d="M135 215 C138 152, 252 152, 255 215 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- Laptop -->
+          <rect x="132" y="168" width="110" height="68" rx="10" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="187" y="196" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="11" fill="#f8fafc">Study • Review</text>
+          <text x="187" y="212" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="11" fill="#a3e635">Pass LEPT ✓</text>
+          <!-- Sparkle Stars -->
+          <path d="M98 135 L102 125 L106 135 L116 139 L106 143 L102 153 L98 143 L88 139 Z" fill="#a3e635"/>
+        </svg>
+      `;
+      heroTarget.appendChild(visualBox);
+    }
+  });
+</script>
 </head>
 <body>
 <noscript>LEPT Hub needs JavaScript enabled.</noscript>
