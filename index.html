@@ -146,6 +146,146 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+  <!-- Retro 8-Bit RPG Pixel Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+<style id="custom-theme">
+  :root {
+    --rpg-bg: #08070f;
+    --rpg-panel: #100e1c;
+    --rpg-panel-alt: #161329;
+    --rpg-border: #ffffff;
+    --rpg-purple: #9b7ede;
+    --rpg-purple-bright: #b69cff;
+    --rpg-yellow: #ffe600;
+    --rpg-orange: #ff7b00;
+    --rpg-green: #38e54d;
+    --rpg-red: #ff2e4c;
+    --rpg-text: #f4f3ff;
+    --rpg-muted: #9e98b8;
+  }
+
+  /* 1. Void-Black RPG Canvas & Pixel Grid Backdrop */
+  html, body {
+    background-color: var(--rpg-bg) !important;
+    background-image:
+      radial-gradient(rgba(155, 126, 222, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, #08070f 0%, #0d0a1a 100%) !important;
+    background-size: 24px 24px, 100% 100% !important;
+    color: var(--rpg-text) !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    line-height: 1.6;
+  }
+
+  /* 2. Pixel Display Headings & Titles */
+  h1, h2, .brand, .logo, [class*="title"] {
+    font-family: 'Silkscreen', 'Press Start 2P', monospace !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 2px 2px 0px #2b1d52;
+  }
+
+  h3, h4, .badge, [class*="badge"], [class*="tag"] {
+    font-family: 'Silkscreen', monospace !important;
+    letter-spacing: 0.03em;
+  }
+
+  /* 3. Undertale-Style Crisp 2px Dialogue Boxes (Cards & Panels) */
+  .card, [class*="card"], [class*="panel"], [class*="box"], section > div {
+    background-color: var(--rpg-panel) !important;
+    border: 2px solid var(--rpg-border) !important;
+    border-radius: 0px !important;
+    box-shadow: 4px 4px 0px #2b1d52 !important;
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s ease;
+  }
+
+  .card:hover, [class*="card"]:hover {
+    border-color: var(--rpg-purple-bright) !important;
+    box-shadow: 6px 6px 0px var(--rpg-purple) !important;
+  }
+
+  /* 4. Retro RPG Command Buttons ([ FIGHT / START ], [ ACT ], [ MERCY ]) */
+  button {
+    font-family: 'Silkscreen', monospace !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 0px !important;
+    border: 2px solid var(--rpg-border) !important;
+    background-color: var(--rpg-panel-alt) !important;
+    color: #ffffff !important;
+    box-shadow: 3px 3px 0px #000000 !important;
+    cursor: pointer;
+    transition: transform 0.08s steps(2), background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+  }
+
+  button:hover:not(:disabled) {
+    background-color: var(--rpg-purple) !important;
+    color: #08070f !important;
+    border-color: var(--rpg-yellow) !important;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--rpg-yellow) !important;
+  }
+
+  button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #000000 !important;
+  }
+
+  /* Primary / Highlighted Action Buttons (Like "WATCH TRAILER" Lavender Fill) */
+  button.primary, .btn-primary, button[type="submit"] {
+    background-color: var(--rpg-purple) !important;
+    color: #08070f !important;
+    border-color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
+    background-color: var(--rpg-yellow) !important;
+    color: #08070f !important;
+    border-color: #ffffff !important;
+  }
+
+  /* 5. Inputs, Select Dropdowns & Textareas */
+  input, select, textarea {
+    background-color: #06050b !important;
+    color: #ffffff !important;
+    border: 2px solid var(--rpg-purple) !important;
+    border-radius: 0px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none !important;
+    border-color: var(--rpg-yellow) !important;
+    box-shadow: 3px 3px 0px var(--rpg-yellow) !important;
+  }
+
+  /* 6. HP / XP Progress Bars */
+  progress, [class*="progress-bar"], [class*="progress"] > div {
+    border-radius: 0px !important;
+    background-color: var(--rpg-yellow) !important;
+  }
+
+  /* 7. Custom Pixel Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08070f;
+    border-left: 2px solid #2b1d52;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--rpg-purple);
+    border: 2px solid #08070f;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--rpg-yellow);
+  }
+</style>
 </head>
 <body>
 <noscript>LEPT Hub needs JavaScript enabled.</noscript>
