@@ -146,255 +146,280 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<!-- Neo-Pop Creative Studio Theme (Dark + Light Mode + Illustrated Character) -->
+<!-- Neo-Pop Studio Theme (True Light Mode + High Contrast + Visual Cards) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style id="custom-theme">
-  /* ================= DARK MODE VARIABLES (DEFAULT) ================= */
+  /* ================= 1. DARK MODE PALETTE ================= */
   :root {
-    --bg-main: #0c0c11;
-    --bg-card: #161620;
-    --bg-card-hover: #1e1e2c;
-    --bg-input: #101018;
+    --bg-main: #0c0c12;
+    --bg-card: #161622;
+    --bg-subcard: #1f1f2e;
+    --bg-pill-soft: #28283d;
     --text-main: #ffffff;
-    --text-soft: #e2e8f0;
-    --text-muted: #cbd5e1;
-    --border-card: rgba(255, 255, 255, 0.14);
+    --text-body: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border-line: rgba(255, 255, 255, 0.14);
     --accent-lime: #a3e635;
-    --accent-lime-bright: #bef264;
     --accent-purple: #8b5cf6;
     --accent-sky: #38bdf8;
-    --btn-bg: #222230;
-    --btn-text: #ffffff;
-    --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
 
-  /* ================= LIGHT MODE VARIABLES ================= */
+  /* ================= 2. TRUE 100% LIGHT MODE PALETTE ================= */
   html.light-mode {
-    --bg-main: #f5f5f7;
+    --bg-main: #f4f6fb;
     --bg-card: #ffffff;
-    --bg-card-hover: #f8fafc;
-    --bg-input: #f1f5f9;
+    --bg-subcard: #f8fafc;
+    --bg-pill-soft: #eef2ff;
     --text-main: #0f172a;
-    --text-soft: #1e293b;
+    --text-body: #1e293b;
     --text-muted: #475569;
-    --border-card: rgba(15, 23, 42, 0.12);
+    --border-line: rgba(15, 23, 42, 0.12);
     --accent-lime: #84cc16;
-    --accent-lime-bright: #a3e635;
     --accent-purple: #7c3aed;
     --accent-sky: #0284c7;
-    --btn-bg: #e2e8f0;
-    --btn-text: #0f172a;
-    --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --shadow-soft: 0 10px 26px rgba(15, 23, 42, 0.07);
   }
 
-  /* 1. Canvas & Studio Doodles Backdrop */
+  /* ================= 3. BASE CANVAS & VISUAL BACKDROP ================= */
   html, body {
     background-color: var(--bg-main) !important;
     background-image:
-      radial-gradient(circle at 8% 0%, rgba(139, 92, 246, 0.25) 0%, transparent 42%),
-      radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
-      url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 30 L28 20 L31 30 L41 33 L31 36 L28 46 L25 36 L15 33 Z' fill='%23a3e635' fill-opacity='0.22'/%3E%3Cpath d='M120 35 L130 22 L126 36 L138 36 L124 52 L128 38 Z' fill='%23facc15' fill-opacity='0.24'/%3E%3Cpath d='M65 120 Q75 110 85 120 T105 120' stroke='%238b5cf6' stroke-width='2.5' fill='none' stroke-opacity='0.25'/%3E%3C/svg%3E") !important;
-    color: var(--text-main) !important;
+      radial-gradient(circle at 8% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 38%),
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 32 L31 23 L34 32 L43 35 L34 38 L31 47 L28 38 L19 35 Z' fill='%238b5cf6' fill-opacity='0.14'/%3E%3Ccircle cx='140' cy='45' r='3' fill='%2338bdf8' fill-opacity='0.18'/%3E%3Cpath d='M80 140 Q90 130 100 140 T120 140' stroke='%2384cc16' stroke-width='2.5' fill='none' stroke-opacity='0.18'/%3E%3C/svg%3E") !important;
+    color: var(--text-body) !important;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    line-height: 1.6 !important;
   }
 
-  /* 2. Force High-Contrast Readable Text Everywhere (Fixes Dark/Invisible Font) */
-  body, p, span, div, li, label, td, th, strong, em, summary, a {
-    color: var(--text-soft) !important;
+  /* Force ALL containers in Light Mode to shed dark inline/theme backgrounds */
+  html.light-mode body,
+  html.light-mode main,
+  html.light-mode section,
+  html.light-mode header,
+  html.light-mode footer,
+  html.light-mode div,
+  html.light-mode article,
+  html.light-mode aside {
+    color: var(--text-body) !important;
   }
 
-  h1, h2, h3, h4, .brand, b {
-    color: var(--text-main) !important;
-  }
-
-  /* 3. Bold Brush / Studio Typography */
+  /* ================= 4. TYPOGRAPHY & HIGH-CONTRAST FIXES ================= */
   h1, .hero h1 {
     font-family: 'Permanent Marker', 'Fredoka', cursive !important;
-    font-size: clamp(2.1rem, 4.5vw, 3.3rem) !important;
-    letter-spacing: 0.02em;
+    font-size: clamp(2rem, 4.2vw, 3.1rem) !important;
+    color: var(--text-main) !important;
     line-height: 1.15 !important;
   }
 
-  h2, h3, .brand {
+  h2, h3, h4, .brand {
     font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
+    color: var(--text-main) !important;
   }
 
-  /* Lime Marker Underline on Main Hero Title */
-  .hero h1::after, h1::after {
-    content: "";
-    display: block;
-    width: 140px;
-    height: 7px;
-    margin-top: 6px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent-lime), var(--accent-sky));
+  /* Fix Light Pastel Pills & Status Bars (Always Dark Ink on Light Pastel Backgrounds) */
+  [style*="background:#FEF"], [style*="background:#fef"],
+  [style*="background:#FEE"], [style*="background:#fee"],
+  [style*="background:#FFF"], [style*="background:#fff"],
+  [style*="background: rgb(254"], [style*="background: rgb(255"],
+  .pill, .tag, .chip, .notice, .hint, .sub-bar {
+    background-color: var(--bg-pill-soft) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-line) !important;
   }
 
-  /* 4. Smooth Rounded Cards with Illustrated Color Top Accent */
-  .card, [class*="card"], [class*="panel"], [class*="box"], section > div, header.top, footer {
+  [style*="background:#FEF"] *, [style*="background:#fef"] *,
+  [style*="background:#FEE"] *, [style*="background:#fee"] *,
+  [style*="background:#FFF"] *, [style*="background:#fff"] *,
+  [style*="background: rgb(254"] *, [style*="background: rgb(255"] * {
+    color: #0f172a !important;
+  }
+
+  /* Fix Donut Chart Center Percentage Visibility */
+  svg text, [class*="ring"] span, [class*="donut"] span, [class*="pct"] {
+    fill: var(--text-main) !important;
+    color: var(--text-main) !important;
+    font-weight: 800 !important;
+  }
+
+  /* ================= 5. CARDS & BREATHING ROOM (UN-CROWDED) ================= */
+  .card, [class*="card"], [class*="panel"], header.top, footer {
     background-color: var(--bg-card) !important;
-    border: 1px solid var(--border-card) !important;
+    border: 1px solid var(--border-line) !important;
     border-radius: 22px !important;
-    box-shadow: var(--shadow-card) !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--shadow-soft) !important;
   }
 
   header.top, footer {
-    border-radius: 0px !important;
+    border-radius: 0 !important;
   }
 
-  .card:hover, [class*="card"]:hover {
-    background-color: var(--bg-card-hover) !important;
-    border-color: var(--accent-lime) !important;
+  .card {
+    padding: 1.5rem 1.75rem !important;
+    margin-bottom: 1.25rem !important;
   }
 
-  /* 5. Pill Buttons (High Contrast in Both Dark & Light Mode) */
+  /* Inner boxes inside cards get subtle contrast instead of heavy double borders */
+  .card > div, [class*="stat"], [class*="metric"] {
+    background-color: var(--bg-subcard) !important;
+    border: 1px solid var(--border-line) !important;
+    border-radius: 16px !important;
+    padding: 1rem 1.2rem !important;
+  }
+
+  /* Trim Crowded Secondary Descriptions & Extra Helper Lines */
+  .hero p,
+  .card > p:not([id*="q"]):not([class*="question"]),
+  .muted:not([id]) {
+    font-size: 0.9rem !important;
+    color: var(--text-muted) !important;
+    max-width: 62ch;
+  }
+
+  /* ================= 6. PILL BUTTONS & INPUTS ================= */
   button {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
     border-radius: 999px !important;
-    border: 1px solid var(--border-card) !important;
-    background-color: var(--btn-bg) !important;
-    color: var(--btn-text) !important;
+    padding: 0.7rem 1.35rem !important;
+    background-color: var(--bg-subcard) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-line) !important;
     cursor: pointer;
-    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease;
   }
 
   button:hover:not(:disabled) {
-    border-color: var(--accent-lime) !important;
+    border-color: var(--accent-purple) !important;
     transform: translateY(-1px);
   }
 
-  /* Primary Acid-Lime Action Buttons (Always Dark Ink on Bright Lime) */
-  button.primary, .btn-primary, button[type="submit"] {
+  /* Primary CTA Buttons */
+  button.primary, .btn-primary, button[type="submit"], button[style*="F59E0B"], button[style*="f59e0b"] {
     background-color: var(--accent-lime) !important;
-    color: #090d16 !important;
+    color: #0f172a !important;
     border-color: var(--accent-lime) !important;
   }
 
-  button.primary *, .btn-primary *, button[type="submit"] * {
-    color: #090d16 !important;
-  }
-
-  button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled), button[type="submit"]:hover:not(:disabled) {
-    background-color: var(--accent-lime-bright) !important;
-    color: #090d16 !important;
-  }
-
-  /* 6. Badges, Inputs & Progress Bars */
-  .brand-badge, .badge, [class*="badge"] {
-    background-color: var(--accent-purple) !important;
-    color: #ffffff !important;
-    border-radius: 999px !important;
-    border: none !important;
+  button.primary *, .btn-primary *, button[type="submit"] *, button[style*="F59E0B"] * {
+    color: #0f172a !important;
   }
 
   input, select, textarea {
-    background-color: var(--bg-input) !important;
+    background-color: var(--bg-subcard) !important;
     color: var(--text-main) !important;
-    border: 1px solid var(--border-card) !important;
+    border: 1px solid var(--border-line) !important;
     border-radius: 14px !important;
+    padding: 0.65rem 0.95rem !important;
   }
 
-  input:focus, select:focus, textarea:focus {
-    outline: none !important;
-    border-color: var(--accent-lime) !important;
-    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.25) !important;
-  }
-
-  progress, [class*="progress-bar"], [class*="progress"] > div {
-    border-radius: 999px !important;
-    background-color: var(--accent-lime) !important;
-  }
-
-  /* 7. Illustrated Studio Hero Character Card */
-  .studio-visual-card {
+  /* ================= 7. REVIEW HUB VISUAL ILLUSTRATION CARD ================= */
+  .lept-visual-banner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 1rem !important;
-    background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.28), var(--bg-card) 75%) !important;
-    border: 1px solid var(--border-card) !important;
-    border-radius: 24px !important;
-    margin: 1rem auto;
-    max-width: 380px;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem !important;
+    margin: 1rem 0 1.5rem 0 !important;
+    border-radius: 22px !important;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(56, 189, 248, 0.14)) !important;
+    border: 1px solid var(--border-line) !important;
   }
 
-  /* 8. Floating Theme Switcher Pill (Bottom Right) */
+  .lept-visual-banner h3 {
+    margin: 0 0 0.25rem 0 !important;
+    font-size: 1.15rem !important;
+  }
+
+  .lept-visual-banner p {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    color: var(--text-muted) !important;
+  }
+
+  /* Floating Light/Dark Toggle Pill */
   #themeToggleBtn {
     position: fixed;
     bottom: 18px;
     right: 18px;
     z-index: 9999;
-    padding: 0.55rem 1.05rem !important;
+    padding: 0.6rem 1.15rem !important;
     background-color: var(--accent-purple) !important;
     color: #ffffff !important;
     border: 2px solid #ffffff !important;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
     font-size: 0.85rem !important;
   }
 </style>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    // 1. Add Light/Dark Mode Floating Toggle Button
+    // 1. Light / Dark Mode Switcher (Persists across reloads)
     const btn = document.createElement("button");
     btn.id = "themeToggleBtn";
     btn.type = "button";
-    const savedTheme = localStorage.getItem("lept_theme");
-    if (savedTheme === "light") document.documentElement.classList.add("light-mode");
-    btn.textContent = document.documentElement.classList.contains("light-mode") ? "🌙 Dark Mode" : "☀️ Light Mode";
+    const saved = localStorage.getItem("lept_theme");
+    if (saved === "light") document.documentElement.classList.add("light-mode");
+
+    const syncLabel = () => {
+      const isLight = document.documentElement.classList.contains("light-mode");
+      btn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+    };
+    syncLabel();
 
     btn.addEventListener("click", () => {
       document.documentElement.classList.toggle("light-mode");
       const isLight = document.documentElement.classList.contains("light-mode");
       localStorage.setItem("lept_theme", isLight ? "light" : "dark");
-      btn.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+      syncLabel();
     });
     document.body.appendChild(btn);
 
-    // 2. Inject Illustrated Studio Character Visual into Hero Section
-    const heroTarget = document.querySelector(".hero .grid") || document.querySelector(".hero") || document.querySelector("main section");
-    if (heroTarget && !document.getElementById("studioMascot")) {
-      const visualBox = document.createElement("div");
-      visualBox.id = "studioMascot";
-      visualBox.className = "studio-visual-card";
-      visualBox.innerHTML = `
-        <svg viewBox="0 0 320 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-          <!-- Floating Speech Bubble -->
-          <g transform="translate(18, 16)">
-            <ellipse cx="62" cy="36" rx="58" ry="30" fill="#38bdf8"/>
-            <polygon points="95,58 115,72 82,63" fill="#38bdf8"/>
-            <text x="62" y="32" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="11" fill="#090d16">LET'S ACE</text>
-            <text x="62" y="46" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="11" fill="#090d16">THE LEPT!</text>
-          </g>
-          <!-- Yellow Lightning Bolt & Crown Doodles -->
-          <polygon points="265,24 252,48 264,48 256,72 278,44 265,44" fill="#facc15"/>
-          <path d="M135 28 L140 16 L148 24 L156 14 L162 28 Z" stroke="#a3e635" stroke-width="2.5" fill="none"/>
-          <!-- Stylized Student Character with Laptop -->
-          <circle cx="195" cy="96" r="42" fill="#fed7aa"/>
-          <!-- Hair -->
-          <path d="M152 92 C150 52, 238 48, 238 92 C230 74, 212 68, 195 72 C178 68, 162 76, 152 92 Z" fill="#1e1b4b"/>
-          <!-- Eyes & Smile -->
-          <circle cx="182" cy="96" r="4" fill="#0f172a"/>
-          <path d="M203 96 Q209 91 215 96" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M188 110 Q196 118 205 110" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- Hoodie Torso -->
-          <path d="M135 215 C138 152, 252 152, 255 215 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-          <!-- Laptop -->
-          <rect x="132" y="168" width="110" height="68" rx="10" fill="#64748b" stroke="#0f172a" stroke-width="2.5"/>
-          <text x="187" y="196" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="11" fill="#f8fafc">Study • Review</text>
-          <text x="187" y="212" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="11" fill="#a3e635">Pass LEPT ✓</text>
-          <!-- Sparkle Stars -->
-          <path d="M98 135 L102 125 L106 135 L116 139 L106 143 L102 153 L98 143 L88 139 Z" fill="#a3e635"/>
+    // 2. Fix Any Remaining Light-Background Pills with White Text
+    document.querySelectorAll("div, span, p, button").forEach((el) => {
+      const bg = window.getComputedStyle(el).backgroundColor;
+      const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (match) {
+        const r = Number(match[1]), g = Number(match[2]), b = Number(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        if (brightness > 195 && bg !== "rgba(0, 0, 0, 0)") {
+          el.style.setProperty("color", "#0f172a", "important");
+        }
+      }
+    });
+
+    // 3. Add Academic Study Illustration Visual to Top of Main Workspace
+    const mainWrap = document.querySelector("main") || document.querySelector(".wrap");
+    if (mainWrap && !document.getElementById("leptStudyVisual")) {
+      const banner = document.createElement("div");
+      banner.id = "leptStudyVisual";
+      banner.className = "lept-visual-banner";
+      banner.innerHTML = `
+        <div>
+          <h3>LEPT Studio • Smart Review Hub</h3>
+          <p>Gen Ed • Prof Ed • Mathematics Specialization</p>
+        </div>
+        <svg width="130" height="86" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Open Study Book -->
+          <path d="M22 86 C48 78, 72 82, 90 92 C108 82, 132 78, 158 86 L158 34 C132 26, 108 30, 90 40 C72 30, 48 26, 22 34 Z" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="90" y1="40" x2="90" y2="92" stroke="#38bdf8" stroke-width="3"/>
+          <!-- Graduation Cap -->
+          <polygon points="90,8 134,24 90,40 46,24" fill="#8b5cf6"/>
+          <path d="M64 31 V46 C64 53, 116 53, 116 46 V31" fill="#7c3aed"/>
+          <line x1="134" y1="24" x2="134" y2="48" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="134" cy="50" r="4" fill="#a3e635"/>
+          <!-- Sparkles & Math Pi Badge -->
+          <circle cx="34" cy="20" r="11" fill="#a3e635"/>
+          <text x="34" y="24" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="13" fill="#0f172a">π</text>
+          <path d="M154 14 L156 8 L158 14 L164 16 L158 18 L156 24 L154 18 L148 16 Z" fill="#facc15"/>
         </svg>
       `;
-      heroTarget.appendChild(visualBox);
+      mainWrap.prepend(banner);
     }
   });
 </script>
