@@ -146,144 +146,193 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-  <!-- Retro 8-Bit RPG Pixel Fonts -->
+  <!-- Neo-Pop Dark Studio Fonts & Theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style id="custom-theme">
   :root {
-    --rpg-bg: #08070f;
-    --rpg-panel: #100e1c;
-    --rpg-panel-alt: #161329;
-    --rpg-border: #ffffff;
-    --rpg-purple: #9b7ede;
-    --rpg-purple-bright: #b69cff;
-    --rpg-yellow: #ffe600;
-    --rpg-orange: #ff7b00;
-    --rpg-green: #38e54d;
-    --rpg-red: #ff2e4c;
-    --rpg-text: #f4f3ff;
-    --rpg-muted: #9e98b8;
+    --pop-bg: #0d0d12;
+    --pop-card: #171721;
+    --pop-card-hover: #1e1e2b;
+    --pop-lime: #c8ff00;
+    --pop-lime-hover: #d8ff4d;
+    --pop-purple: #6c2bd9;
+    --pop-sky: #38bdf8;
+    --pop-text: #f8fafc;
+    --pop-muted: #9ca3af;
+    --pop-border: rgba(255, 255, 255, 0.09);
   }
 
-  /* 1. Void-Black RPG Canvas & Pixel Grid Backdrop */
+  /* 1. Clean Charcoal Canvas with Studio Glows & Subtle Doodles */
   html, body {
-    background-color: var(--rpg-bg) !important;
+    background-color: var(--pop-bg) !important;
     background-image:
-      radial-gradient(rgba(155, 126, 222, 0.14) 1px, transparent 1px),
-      linear-gradient(to bottom, #08070f 0%, #0d0a1a 100%) !important;
-    background-size: 24px 24px, 100% 100% !important;
-    color: var(--rpg-text) !important;
-    font-family: 'JetBrains Mono', monospace !important;
-    line-height: 1.6;
+      radial-gradient(circle at 10% 0%, rgba(108, 43, 217, 0.34) 0%, transparent 40%),
+      radial-gradient(circle at 90% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 35%),
+      url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 25 L23 18 L26 25 L33 28 L26 31 L23 38 L20 31 L13 28 Z' fill='%23c8ff00' fill-opacity='0.14'/%3E%3Ccircle cx='92' cy='78' r='2.5' fill='%236c2bd9' fill-opacity='0.28'/%3E%3Cpath d='M75 20 Q82 14 88 20 T100 20' stroke='%2338bdf8' stroke-width='2' fill='none' stroke-opacity='0.16'/%3E%3C/svg%3E") !important;
+    color: var(--pop-text) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* 2. Pixel Display Headings & Titles */
-  h1, h2, .brand, .logo, [class*="title"] {
-    font-family: 'Silkscreen', 'Press Start 2P', monospace !important;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #ffffff;
-    text-shadow: 2px 2px 0px #2b1d52;
+  /* 2. Declutter: Hide Long Secondary Descriptions & Extra Helper Copy */
+  .hero p,
+  section > p,
+  .card p:not(.q-text):not([id*="q"]):not([class*="question"]),
+  small,
+  .muted:not([id]),
+  details > p {
+    display: none !important;
   }
 
-  h3, h4, .badge, [class*="badge"], [class*="tag"] {
-    font-family: 'Silkscreen', monospace !important;
-    letter-spacing: 0.03em;
+  /* Keep Quiz Questions & Rationalizations Crisp and Readable */
+  [id*="question"], [class*="question"], [id*="why"], [class*="rationale"], .choice, [class*="option"] {
+    display: block !important;
+    line-height: 1.55 !important;
   }
 
-  /* 3. Undertale-Style Crisp 2px Dialogue Boxes (Cards & Panels) */
+  /* 3. Spacious Layout Breathing Room */
+  .wrap, main, section {
+    max-width: 1040px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* 4. Bold Expressive Display Headings with Studio Sparkle Visuals */
+  h1, .hero h1 {
+    font-family: 'Permanent Marker', 'Fredoka', cursive !important;
+    font-size: clamp(2rem, 4.5vw, 3.2rem) !important;
+    letter-spacing: 0.02em;
+    color: #ffffff !important;
+    margin-bottom: 0.75rem !important;
+    position: relative;
+  }
+
+  h1::after, .hero h1::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin-left: 10px;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 26L8 11L15 18L21 9L25 19L32 13L29 27H5Z' stroke='%23c8ff00' stroke-width='2.8' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  h2, h3, .brand {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+  }
+
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    vertical-align: -3px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z' fill='%23c8ff00'/%3E%3C/svg%3E");
+  }
+
+  /* 5. Smooth Rounded Cards with Illustrated Color Top-Strips */
   .card, [class*="card"], [class*="panel"], [class*="box"], section > div {
-    background-color: var(--rpg-panel) !important;
-    border: 2px solid var(--rpg-border) !important;
-    border-radius: 0px !important;
-    box-shadow: 4px 4px 0px #2b1d52 !important;
-    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s ease;
+    background-color: var(--pop-card) !important;
+    border: 1px solid var(--pop-border) !important;
+    border-radius: 22px !important;
+    padding: 1.35rem 1.5rem !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38) !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card::before, [class*="card"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pop-lime), var(--pop-purple), var(--pop-sky));
   }
 
   .card:hover, [class*="card"]:hover {
-    border-color: var(--rpg-purple-bright) !important;
-    box-shadow: 6px 6px 0px var(--rpg-purple) !important;
+    background-color: var(--pop-card-hover) !important;
+    border-color: rgba(200, 255, 0, 0.4) !important;
+    transform: translateY(-2px);
   }
 
-  /* 4. Retro RPG Command Buttons ([ FIGHT / START ], [ ACT ], [ MERCY ]) */
+  /* 6. Pill-Shaped Buttons (Outlined Dark + Acid-Lime Primary) */
   button {
-    font-family: 'Silkscreen', monospace !important;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 0px !important;
-    border: 2px solid var(--rpg-border) !important;
-    background-color: var(--rpg-panel-alt) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    padding: 0.65rem 1.25rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background-color: #1c1c28 !important;
     color: #ffffff !important;
-    box-shadow: 3px 3px 0px #000000 !important;
+    box-shadow: none !important;
     cursor: pointer;
-    transition: transform 0.08s steps(2), background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
 
   button:hover:not(:disabled) {
-    background-color: var(--rpg-purple) !important;
-    color: #08070f !important;
-    border-color: var(--rpg-yellow) !important;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px var(--rpg-yellow) !important;
+    border-color: var(--pop-lime) !important;
+    background-color: #252536 !important;
+    transform: translateY(-1px);
   }
 
-  button:active:not(:disabled) {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0px #000000 !important;
-  }
-
-  /* Primary / Highlighted Action Buttons (Like "WATCH TRAILER" Lavender Fill) */
   button.primary, .btn-primary, button[type="submit"] {
-    background-color: var(--rpg-purple) !important;
-    color: #08070f !important;
-    border-color: #ffffff !important;
+    background-color: var(--pop-lime) !important;
+    color: #0d0d12 !important;
+    border-color: var(--pop-lime) !important;
+  }
+
+  button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled), button[type="submit"]:hover:not(:disabled) {
+    background-color: var(--pop-lime-hover) !important;
+    color: #0d0d12 !important;
+  }
+
+  /* 7. Pill Badges & Clean Inputs */
+  .brand-badge, .badge, [class*="badge"] {
+    background-color: var(--pop-purple) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 0.25rem 0.75rem !important;
+    border: none !important;
     font-weight: 700 !important;
   }
 
-  button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) {
-    background-color: var(--rpg-yellow) !important;
-    color: #08070f !important;
-    border-color: #ffffff !important;
-  }
-
-  /* 5. Inputs, Select Dropdowns & Textareas */
   input, select, textarea {
-    background-color: #06050b !important;
+    background-color: #12121a !important;
     color: #ffffff !important;
-    border: 2px solid var(--rpg-purple) !important;
-    border-radius: 0px !important;
-    font-family: 'JetBrains Mono', monospace !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 14px !important;
+    padding: 0.65rem 0.95rem !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 
   input:focus, select:focus, textarea:focus {
     outline: none !important;
-    border-color: var(--rpg-yellow) !important;
-    box-shadow: 3px 3px 0px var(--rpg-yellow) !important;
+    border-color: var(--pop-lime) !important;
+    box-shadow: 0 0 0 3px rgba(200, 255, 0, 0.2) !important;
   }
 
-  /* 6. HP / XP Progress Bars */
+  /* 8. Acid-Lime Progress Bars */
   progress, [class*="progress-bar"], [class*="progress"] > div {
-    border-radius: 0px !important;
-    background-color: var(--rpg-yellow) !important;
-  }
-
-  /* 7. Custom Pixel Scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #08070f;
-    border-left: 2px solid #2b1d52;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--rpg-purple);
-    border: 2px solid #08070f;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--rpg-yellow);
+    border-radius: 999px !important;
+    background-color: var(--pop-lime) !important;
   }
 </style>
 </head>
