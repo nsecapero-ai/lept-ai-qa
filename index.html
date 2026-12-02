@@ -146,7 +146,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 @media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<!-- Neo-Pop Studio Theme (True Light Mode + Summarized Text + Visual Hero Card) -->
+<!-- Neo-Pop Studio Theme (Persistent Visuals + Auto-Shortened Text + True 100% Light Mode) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -168,11 +168,9 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   }
 
   /* ================= 2. TRUE 100% LIGHT MODE VARIABLES ================= */
-  html.light-mode,
-  html[data-theme="light"],
-  body.light-mode,
-  body.light {
-    --bg: #f4f6fb !important;
+  html.is-light,
+  html.is-light body {
+    --bg: #f3f5fa !important;
     --card: #ffffff !important;
     --surface: #f1f5f9 !important;
     --text: #0f172a !important;
@@ -182,28 +180,72 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     --accent-lime: #84cc16;
     --accent-purple: #6d28d9;
     --accent-sky: #0284c7;
-    --shadow-card: 0 10px 24px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07) !important;
   }
 
   /* ================= 3. FULL-PAGE CANVAS & SUBTLE DOODLES ================= */
   html, body {
     background-color: var(--bg) !important;
     background-image:
-      radial-gradient(circle at 8% 0%, rgba(124, 58, 237, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 8% 0%, rgba(124, 58, 237, 0.13) 0%, transparent 40%),
       radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.1) 0%, transparent 36%),
-      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 32 L31 23 L34 32 L43 35 L34 38 L31 47 L28 38 L19 35 Z' fill='%2384cc16' fill-opacity='0.16'/%3E%3Cpath d='M138 30 L147 18 L143 31 L154 31 L141 46 L145 33 Z' fill='%23facc15' fill-opacity='0.18'/%3E%3Cpath d='M72 142 Q82 132 92 142 T112 142' stroke='%237c3aed' stroke-width='2.2' fill='none' stroke-opacity='0.18'/%3E%3C/svg%3E") !important;
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 32 L31 23 L34 32 L43 35 L34 38 L31 47 L28 38 L19 35 Z' fill='%2384cc16' fill-opacity='0.15'/%3E%3Cpath d='M138 30 L147 18 L143 31 L154 31 L141 46 L145 33 Z' fill='%23facc15' fill-opacity='0.18'/%3E%3Cpath d='M72 142 Q82 132 92 142 T112 142' stroke='%237c3aed' stroke-width='2.2' fill='none' stroke-opacity='0.16'/%3E%3C/svg%3E") !important;
     color: var(--text) !important;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Force ALL outer & inner containers to obey --bg, --card, and --surface */
-  header.top, footer, nav, .card, [class*="card"], [class*="panel"], [class*="box"], [class*="shell"] {
+  /* ================= 4. LOCK ALL CONTAINERS IN LIGHT & DARK MODE ================= */
+  header.top, footer, nav, .card, [class*="card"], [class*="panel"], [class*="box"], [class*="shell"], [class*="modal"] {
     background-color: var(--card) !important;
     border-color: var(--bd) !important;
     color: var(--text) !important;
   }
 
+  /* Nuclear Light Mode Override: removes any leftover dark inline/theme backgrounds */
+  html.is-light main,
+  html.is-light section,
+  html.is-light .wrap,
+  html.is-light .hero,
+  html.is-light #app,
+  html.is-light #view {
+    background-color: transparent !important;
+    color: #0f172a !important;
+  }
+
+  html.is-light header.top,
+  html.is-light footer,
+  html.is-light nav,
+  html.is-light .card,
+  html.is-light [class*="card"],
+  html.is-light [class*="panel"],
+  html.is-light [class*="box"],
+  html.is-light [class*="shell"],
+  html.is-light [style*="background:#0"],
+  html.is-light [style*="background:#1"],
+  html.is-light [style*="background: #0"],
+  html.is-light [style*="background: #1"],
+  html.is-light [style*="rgb(15, 23, 42)"],
+  html.is-light [style*="rgb(11, 11, 16)"],
+  html.is-light [style*="rgb(21, 21, 32)"] {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+  }
+
+  html.is-light .card > div,
+  html.is-light [class*="stat"],
+  html.is-light [class*="metric"],
+  html.is-light button:not(.primary):not([style*="F59E0B"]):not([style*="f59e0b"]),
+  html.is-light input,
+  html.is-light select,
+  html.is-light textarea {
+    background-color: #f1f5f9 !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    color: #0f172a !important;
+  }
+
+  /* ================= 5. CARD SHAPE & TYPOGRAPHY ================= */
   .card, [class*="card"], [class*="panel"] {
     border: 1px solid var(--bd) !important;
     border-radius: 22px !important;
@@ -216,7 +258,6 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     border-radius: 16px !important;
   }
 
-  /* ================= 4. TYPOGRAPHY & READABILITY ================= */
   h1, .hero h1 {
     font-family: 'Permanent Marker', 'Fredoka', cursive !important;
     font-size: clamp(1.9rem, 4vw, 2.9rem) !important;
@@ -238,7 +279,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     color: var(--muted) !important;
   }
 
-  /* ================= 5. BUTTONS, BADGES & INPUTS ================= */
+  /* ================= 6. PILL BUTTONS, BADGES & INPUTS ================= */
   button {
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 700 !important;
@@ -278,7 +319,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     border-radius: 14px !important;
   }
 
-  /* ================= 6. BALANCED STUDIO VISUAL CARD ================= */
+  /* ================= 7. PERSISTENT STUDIO VISUAL CARD ================= */
   .studio-visual-strip {
     display: flex;
     align-items: center;
@@ -287,14 +328,18 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     padding: 1rem 1.4rem !important;
     margin: 0.75rem 0 1.25rem 0 !important;
     border-radius: 22px !important;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(56, 189, 248, 0.12)) !important;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.12)) !important;
     border: 1px solid var(--bd) !important;
+  }
+
+  html.is-light .studio-visual-strip {
+    background: linear-gradient(135deg, #ede9fe, #e0f2fe) !important;
   }
 
   .studio-visual-strip h3 {
     font-family: 'Permanent Marker', cursive !important;
     font-size: 1.3rem !important;
-    margin: 0 0 0.25rem 0 !important;
+    margin: 0 0 0.3rem 0 !important;
   }
 
   .studio-visual-strip .chips {
@@ -308,7 +353,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   .studio-visual-strip .chips span {
     font-size: 0.74rem !important;
     font-weight: 700 !important;
-    padding: 0.2rem 0.6rem !important;
+    padding: 0.22rem 0.65rem !important;
     border-radius: 999px !important;
     background-color: var(--card) !important;
     border: 1px solid var(--bd) !important;
@@ -316,95 +361,83 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // 1. TRUE LIGHT / DARK MODE SYNC (Hooks into your existing header sun/moon button)
-    const syncTheme = () => {
-      const saved = localStorage.getItem("lept_theme_mode");
-      const attrLight = document.documentElement.getAttribute("data-theme") === "light" || document.body.classList.contains("light");
-      const isLight = saved ? saved === "light" : attrLight;
-      document.documentElement.classList.toggle("light-mode", isLight);
-      document.body.classList.toggle("light-mode", isLight);
+  (() => {
+    // 1. Detect & lock Light Mode vs Dark Mode reliably
+    const detectAndApplyTheme = () => {
+      const btn = Array.from(document.querySelectorAll("header button")).find((b) => {
+        const t = (b.textContent || "").trim();
+        return t === "☀" || t === "☀️" || t === "☾" || t === "🌙";
+      });
+      // When header button shows moon (☾), app is in Light Mode; when sun (☀), app is in Dark Mode
+      const iconIsMoon = btn && ((btn.textContent || "").trim() === "☾" || (btn.textContent || "").trim() === "🌙");
+      const saved = localStorage.getItem("lept_is_light");
+      const isLight = btn ? iconIsMoon : saved === "1";
+      document.documentElement.classList.toggle("is-light", isLight);
+      localStorage.setItem("lept_is_light", isLight ? "1" : "0");
     };
-    syncTheme();
 
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest("header button");
-      if (!btn) return;
-      const t = (btn.textContent || "").trim();
-      const aria = (btn.getAttribute("aria-label") || "").toLowerCase();
-      if (t === "☀" || t === "☀️" || t === "☾" || t === "🌙" || aria.includes("theme") || aria.includes("mode") || aria.includes("dark")) {
-        const nextIsLight = !document.documentElement.classList.contains("light-mode");
-        localStorage.setItem("lept_theme_mode", nextIsLight ? "light" : "dark");
-        document.documentElement.classList.toggle("light-mode", nextIsLight);
-        document.body.classList.toggle("light-mode", nextIsLight);
-      }
-    });
+    // 2. Summarize crowded text & keep visual banner mounted across re-renders
+    const applyStudioEnhancements = () => {
+      detectAndApplyTheme();
 
-    // 2. SUMMARIZE LONG SIMULATION & HELPER PARAGRAPHS
-    const cleanText = () => {
+      // Shorten long paragraphs permanently
       document.querySelectorAll("p").forEach((p) => {
         const txt = p.textContent || "";
         if (txt.includes("Simulates all three PRC board tests in sequence")) {
-          p.textContent = "Gen Ed (20%) • Prof Ed (40%) • Math (40%) — 75% GWA target.";
+          p.textContent = "3-Part Board Sim: Gen Ed (20%) • Prof Ed (40%) • Math (40%)";
         } else if (txt.includes("Set your PRC exam date below to activate your countdown")) {
-          p.textContent = "Pick your exam date & major below.";
+          p.textContent = "Set your exam date & major below.";
         }
       });
-    };
-    cleanText();
-    setTimeout(cleanText, 600);
 
-    // 3. ADD CLEAN STUDIO ILLUSTRATION ABOVE FIRST VISIBLE CARD
-    const mountVisual = () => {
-      if (document.getElementById("leptStudioBanner")) return;
-      const firstHeading = Array.from(document.querySelectorAll("h1, h2")).find((el) => el.offsetParent !== null);
-      const targetParent = firstHeading ? firstHeading.parentElement : document.querySelector(".wrap");
-      if (!targetParent) return;
-
-      const banner = document.createElement("div");
-      banner.id = "leptStudioBanner";
-      banner.className = "studio-visual-strip";
-      banner.innerHTML = `
-        <div style="background:transparent!important;border:none!important;">
-          <h3>LEPT REVIEW STUDIO</h3>
-          <div class="chips">
-            <span>Gen Ed</span>
-            <span>Prof Ed</span>
-            <span>Mathematics</span>
-          </div>
-        </div>
-        <svg width="165" height="115" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-          <circle cx="155" cy="75" r="56" fill="#7c3aed" fill-opacity="0.22"/>
-          <!-- Speech Bubble -->
-          <ellipse cx="48" cy="36" rx="42" ry="22" fill="#38bdf8"/>
-          <polygon points="74,52 90,62 64,56" fill="#38bdf8"/>
-          <text x="48" y="34" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="9.5" fill="#0f172a">ACE THE</text>
-          <text x="48" y="45" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="9.5" fill="#0f172a">LEPT!</text>
-          <!-- Crown & Bolt -->
-          <path d="M104 20 L108 10 L115 17 L122 9 L127 20 Z" stroke="#a3e635" stroke-width="2.2" fill="none"/>
-          <polygon points="198,18 188,36 197,36 191,54 208,33 198,33" fill="#facc15"/>
-          <!-- Student Character -->
-          <circle cx="150" cy="58" r="26" fill="#fed7aa"/>
-          <path d="M123 55 C122 28, 178 26, 178 55 C172 43, 160 40, 150 42 C140 40, 129 45, 123 55 Z" fill="#111827"/>
-          <circle cx="142" cy="58" r="2.8" fill="#0f172a"/>
-          <path d="M155 58 Q159 54 163 58" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <path d="M145 67 Q151 73 157 67" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <!-- Hoodie & Laptop -->
-          <path d="M108 142 C112 98, 188 98, 192 142 Z" fill="#18181b" stroke="#38bdf8" stroke-width="2"/>
-          <rect x="110" y="104" width="78" height="42" rx="7" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
-          <text x="149" y="123" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="8.5" fill="#ffffff">Review Hub</text>
-          <text x="149" y="135" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="8.5" fill="#a3e635">LPT Goal ✓</text>
-        </svg>
-      `;
-      if (firstHeading && firstHeading.nextSibling) {
-        targetParent.insertBefore(banner, firstHeading.nextSibling);
-      } else {
-        targetParent.prepend(banner);
+      // Keep Studio Illustration Banner mounted under WELCOME heading
+      if (!document.getElementById("leptStudioBanner")) {
+        const welcomeH = Array.from(document.querySelectorAll("h1, h2")).find((el) =>
+          (el.textContent || "").toUpperCase().includes("WELCOME") && el.offsetParent !== null
+        );
+        if (welcomeH && welcomeH.parentElement) {
+          const banner = document.createElement("div");
+          banner.id = "leptStudioBanner";
+          banner.className = "studio-visual-strip";
+          banner.innerHTML = `
+            <div style="background:transparent!important;border:none!important;">
+              <h3>LEPT REVIEW STUDIO</h3>
+              <div class="chips">
+                <span>Gen Ed</span>
+                <span>Prof Ed</span>
+                <span>Mathematics</span>
+              </div>
+            </div>
+            <svg width="165" height="115" viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+              <circle cx="155" cy="75" r="56" fill="#7c3aed" fill-opacity="0.22"/>
+              <ellipse cx="48" cy="36" rx="42" ry="22" fill="#38bdf8"/>
+              <polygon points="74,52 90,62 64,56" fill="#38bdf8"/>
+              <text x="48" y="34" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="9.5" fill="#0f172a">ACE THE</text>
+              <text x="48" y="45" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="9.5" fill="#0f172a">LEPT!</text>
+              <path d="M104 20 L108 10 L115 17 L122 9 L127 20 Z" stroke="#84cc16" stroke-width="2.4" fill="none"/>
+              <polygon points="198,18 188,36 197,36 191,54 208,33 198,33" fill="#facc15"/>
+              <circle cx="150" cy="58" r="26" fill="#fed7aa"/>
+              <path d="M123 55 C122 28, 178 26, 178 55 C172 43, 160 40, 150 42 C140 40, 129 45, 123 55 Z" fill="#111827"/>
+              <circle cx="142" cy="58" r="2.8" fill="#0f172a"/>
+              <path d="M155 58 Q159 54 163 58" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M145 67 Q151 73 157 67" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M108 142 C112 98, 188 98, 192 142 Z" fill="#18181b" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="110" y="104" width="78" height="42" rx="7" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+              <text x="149" y="123" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="8.5" fill="#ffffff">Review Hub</text>
+              <text x="149" y="135" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="8.5" fill="#a3e635">LPT Goal ✓</text>
+            </svg>
+          `;
+          welcomeH.insertAdjacentElement("afterend", banner);
+        }
       }
     };
-    mountVisual();
-    setTimeout(mountVisual, 500);
-  });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyStudioEnhancements();
+      const observer = new MutationObserver(() => applyStudioEnhancements());
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
+    });
+  })();
 </script>
 </head>
 <body>
