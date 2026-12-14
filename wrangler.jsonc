@@ -1,15 +1,9 @@
 {
   "name": "lept-ai-qa",
   "main": "src/index.js",
-  "compatibility_date": "2026-04-01",
+  "compatibility_date": "2026-01-01",
   "assets": {
-    "directory": "./",
-    "not_found_handling": "single-page-application"
-  },
-  "placement": {
-    "region": "gcp:us-central1"
-  },
-  "ai": {
-    "binding": "AI"
+    "directory": "./public",
+    "binding": "ASSETS"
   }
 }
