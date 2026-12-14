@@ -96,7 +96,6 @@
     }
 
     .palette-dot.current {
-      ring: 2px;
       border-color: #0f172a;
       box-shadow: 0 0 0 2px #0f172a;
     }
@@ -111,24 +110,6 @@
       background: #fef3c7;
       border-color: #f59e0b;
       color: #b45309;
-    }
-
-    .flashcard-inner {
-      transition: transform 0.5s;
-      transform-style: preserve-3d;
-      cursor: pointer;
-    }
-
-    .flashcard-inner.flipped {
-      transform: rotateY(180deg);
-    }
-
-    .flashcard-face {
-      backface-visibility: hidden;
-    }
-
-    .flashcard-back {
-      transform: rotateY(180deg);
     }
   </style>
 </head>
@@ -590,7 +571,6 @@
         track: "BSEd",
         area: "ProfEd",
         competency: "The Teaching Profession",
-        competencyCode: "RA 7836",
         question: "Under Republic Act No. 7836 (Philippine Teachers Professionalization Act of 1994), which body is mandated to prescribe and adopt the Code of Ethical and Professional Standards for Professional Teachers?",
         options: [
           "Commission on Higher Education (CHED)",
@@ -605,7 +585,7 @@
 
     const state = {
       track: "BEEd",
-      mode: "drill", // 'drill' | 'mock' | 'flashcards'
+      mode: "drill",
       questions: [],
       currentIndex: 0,
       userAnswers: {},
@@ -667,7 +647,18 @@
       document.getElementById("loading-overlay").classList.add("hidden");
     }
 
+    // Fetches from /api/generate with sessionStorage caching for instant repeat drills
     async function fetchQuestionsFromAPI({ mode, track, area, topic, count, notesText = "" }) {
+      const cacheKey = `lept_cache_${mode}_${track}_${area}_${topic}_${count}`;
+      if (mode !== "notes" && !notesText) {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          try {
+            return JSON.parse(cached);
+          } catch (_) {}
+        }
+      }
+
       try {
         const res = await fetch("/api/generate", {
           method: "POST",
@@ -677,11 +668,13 @@
         if (!res.ok) throw new Error("API unavailable");
         const data = await res.json();
         if (Array.isArray(data.questions) && data.questions.length > 0) {
+          if (mode !== "notes" && !notesText) {
+            sessionStorage.setItem(cacheKey, JSON.stringify(data.questions));
+          }
           return data.questions;
         }
-      } catch (_) {
-        // Graceful fallback to built-in PRC TOS bank when offline or running locally without Functions
-      }
+      } catch (_) {}
+
       return FALLBACK_BANK.slice(0, Math.min(count, FALLBACK_BANK.length));
     }
 
@@ -735,7 +728,6 @@
       document.getElementById("q-total-num").textContent = items.length;
       document.getElementById("btn-check").style.display = mode === "mock" ? "none" : "inline-flex";
 
-      // Timer setup (90 seconds per item in Mock mode)
       clearInterval(state.timerInterval);
       const timerBox = document.getElementById("timer-box");
       if (mode === "mock") {
@@ -778,18 +770,15 @@
       const pct = Math.round(((idx + 1) / state.questions.length) * 100);
       document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
 
-      // Flag button state
       const flagBtn = document.getElementById("btn-flag");
       const isFlagged = state.flaggedItems.has(idx);
       flagBtn.innerHTML = isFlagged
         ? `<i class="fa-solid fa-flag text-amber-500"></i> <span>Flagged</span>`
         : `<i class="fa-regular fa-flag"></i> <span>Flag</span>`;
 
-      // Remove previous confidence bar so interactions.js re-renders fresh state for this item
       const oldConfBar = document.getElementById("lept-confidence-bar");
       if (oldConfBar) oldConfBar.remove();
 
-      // Render options
       const container = document.getElementById("options-container");
       container.innerHTML = "";
       const selectedIdx = state.userAnswers[idx];
@@ -818,7 +807,6 @@
         container.appendChild(btn);
       });
 
-      // Rationale visibility
       const ratBox = document.getElementById("rationale-box");
       if (isChecked) {
         const right = selectedIdx === item.answerIndex;
@@ -831,7 +819,6 @@
         ratBox.classList.add("hidden");
       }
 
-      // Prev / Next state
       document.getElementById("btn-prev").disabled = idx === 0;
       const nextBtn = document.getElementById("btn-next");
       nextBtn.innerHTML = idx === state.questions.length - 1
@@ -939,13 +926,11 @@
         ? "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800"
         : "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800";
 
-      // Confidence diagnostic cards
       const confContainer = document.getElementById("confidence-summary-container");
       confContainer.innerHTML = window.LeptUX
         ? window.LeptUX.renderConfidenceSummary(state.questions, state.userAnswers)
         : "";
 
-      // Detailed breakdown
       const breakdown = document.getElementById("results-breakdown");
       breakdown.innerHTML = "";
       const uxState = window.LeptUX ? window.LeptUX.getState() : { confidence: {} };
