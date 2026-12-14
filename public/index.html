@@ -5,501 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEPT Hub — Official PRC-Aligned Licensure Exam Review Studio</title>
 <meta name="description" content="PRC TOS-aligned LEPT reviewers, Full 3-Part Mock Board Exams, smart-batched AI question generation, and readiness analytics.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0B1120;--navy2:#131C31;--amber:#F59E0B;--amber-d:#D97706;--indigo:#4F46E5;--indigo-l:#EEF2FF;
-  --bg:#F1F5F9;--card:#FFFFFF;--card2:#F8FAFC;--bd:#E2E8F0;--bd2:#CBD5E1;
-  --tx:#475569;--hd:#0F172A;--em:#059669;--emb:#D1FAE5;--ro:#E11D48;--rob:#FFE4E6;
-  --fs:16px;--sh:0 4px 20px -2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
-  --sh-lg:0 20px 35px -10px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.05);
-}
-body.dark{
-  --bg:#070B14;--card:#0F172A;--card2:#162036;--bd:#1E293B;--bd2:#334155;
-  --tx:#94A3B8;--hd:#F8FAFC;--em:#34D399;--emb:#064E3B;--ro:#FB7185;--rob:#4C0519;
-  --indigo:#818CF8;--indigo-l:#1E1B4B;
-  --sh:0 4px 24px rgba(0,0,0,.35);--sh-lg:0 20px 40px rgba(0,0,0,.5);
-}
-*{box-sizing:border-box}html{font-size:var(--fs);scroll-behavior:smooth}
-body{margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased}
-body.lock{overflow:hidden}
-h1,h2,h3,h4{color:var(--hd);line-height:1.22;margin:0 0 .5rem;letter-spacing:-.015em}
-h1{font-size:clamp(2rem,4.8vw,3.15rem);font-weight:800;letter-spacing:-.025em}
-h2{font-size:clamp(1.45rem,3vw,2rem);font-weight:800}
-h3{font-size:1.12rem;font-weight:700}
-a{color:inherit}:focus-visible{outline:3px solid #3B82F6;outline-offset:2px}.sr{position:absolute;left:-9999px}
-.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1160px;margin:0 auto;padding:0 1.2rem}.pad{padding:1.6rem 1.2rem 6.5rem}
-
-/* Top Glass Header */
-.top{position:sticky;top:0;z-index:35;background:rgba(11,17,32,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
-body.focus .top,body.focus #bn{display:none}
-.bar{display:flex;align-items:center;gap:1rem;min-height:66px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.22rem;color:#fff;text-decoration:none;letter-spacing:-.02em}
-.brand-badge{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:rgba(245,158,11,.18);color:#FBBF24;border:1px solid rgba(245,158,11,.35);padding:.12rem .45rem;border-radius:6px}
-.links{display:flex;gap:1.2rem;margin-left:auto;overflow-x:auto}
-.links a{color:#CBD5E1;text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap;padding:.35rem 0;transition:color .15s}
-.links a:hover{color:#FBBF24}
-.acts{display:flex;gap:.5rem;align-items:center}
-
-/* Buttons */
-.btn{font:inherit;font-weight:700;border-radius:11px;padding:.68rem 1.15rem;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;display:inline-flex;align-items:center;gap:.5rem;justify-content:center;text-decoration:none}
-.btn:hover:not([disabled]){transform:translateY(-1px);box-shadow:0 8px 20px -4px rgba(15,23,42,.2)}.btn:active{transform:none}.btn[disabled]{opacity:.52;cursor:not-allowed}
-.sm{padding:.44rem .85rem;font-size:.86rem;border-radius:9px}
-.btn-p{background:linear-gradient(135deg,#F59E0B,#D97706);color:#0B1120;box-shadow:0 4px 14px rgba(245,158,11,.3)}
-.btn-p:hover:not([disabled]){background:linear-gradient(135deg,#FBBF24,#F59E0B)}
-.btn-i{background:linear-gradient(135deg,#4F46E5,#4338CA);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
-.btn-n{background:#0F172A;color:#fff;border-color:#334155}body.dark .btn-n{background:#1E293B;border-color:#475569}
-.btn-o{background:transparent;color:inherit;border-color:var(--bd2)}.top .btn-o{color:#fff;border-color:rgba(255,255,255,.25)}
-.link{background:none;border:0;color:var(--indigo);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;padding:.2rem 0}
-
-/* Cards & Surfaces */
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.35rem;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
-.card-elev{box-shadow:var(--sh-lg)}
-.hero{background:radial-gradient(1200px circle at 15% 10%,#1E293B 0%,#0B1120 55%,#060913 100%);color:#CBD5E1;padding:3.8rem 0 4.2rem;border-bottom:1px solid rgba(255,255,255,.07)}
-.hero h1{color:#fff}.hero .grid{display:grid;gap:2.2rem;grid-template-columns:1.12fr .88fr;align-items:center}
-.hero p.sub{font-size:1.08rem;max-width:35rem;color:#94A3B8}.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
-.gbtn{background:#fff;color:#0F172A;border:1px solid #CBD5E1;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.1)}
-.hero-stats div b{display:block;color:#fff;font-size:1.2rem}.hero-stats div span{font-size:.82rem;color:#94A3B8}
-
-section.s{padding:3.6rem 0}
-.g3{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g2{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
-.g4{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-
-/* Badges & Tags */
-.tag{display:inline-flex;align-items:center;gap:.3rem;font-size:.76rem;font-weight:700;padding:.18rem .65rem;border-radius:99px;border:1px solid var(--bd);margin:0 .35rem .35rem 0;background:var(--card2);color:var(--tx)}
-.tag.g{background:#FEF3C7;color:#92400E;border-color:#FCD34D}body.dark .tag.g{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(245,158,11,.35)}
-.tag.em{background:var(--emb);color:var(--em);border-color:transparent}
-.tag.in{background:var(--indigo-l);color:var(--indigo);border-color:transparent}
-.tag.ro{background:var(--rob);color:var(--ro);border-color:transparent}
-
-/* Options & Rationales */
-.opt{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--hd);background:var(--card);border:2px solid var(--bd);border-radius:13px;padding:.88rem 1.05rem;margin:.55rem 0;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
-.opt:hover:not([disabled]){border-color:var(--amber);background:var(--card2)}
-.opt .l{flex:none;width:1.9rem;height:1.9rem;border-radius:9px;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.opt.sel{border-color:var(--indigo);background:var(--indigo-l)}.opt.sel .l{background:var(--indigo)}
-.opt.ok{border-color:var(--em);background:var(--emb)}.opt.ok .l{background:var(--em);color:#fff}
-.opt.bad{border-color:var(--ro);background:var(--rob)}.opt.bad .l{background:var(--ro);color:#fff}
-.opt b.st{display:block;font-size:.82rem;margin-top:.2rem}.opt.ok b.st{color:var(--em)}.opt.bad b.st{color:var(--ro)}
-.fb{border-left:5px solid var(--navy);background:var(--card2);border-radius:12px;padding:1rem 1.15rem;margin-top:.9rem;animation:in .22s}.fb.ok{border-color:var(--em)}.fb.bad{border-color:var(--ro)}.fb ul{margin:.45rem 0 0;padding-left:1.2rem}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* Progress & HUD */
-.prog{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#10B981,#059669);transition:width .4s ease}
-.hud{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--bd);padding:.75rem 0;box-shadow:var(--sh)}
-.hud-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
-.timer-box{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:10px;background:var(--card2);border:1.5px solid var(--bd);font-weight:800;color:var(--hd)}
-.timer-box.warn{border-color:#F59E0B;background:#FEF3C7;color:#92400E}
-.timer-box.crit{border-color:#E11D48;background:#FFE4E6;color:#BE123C;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.72}}
-.batch-pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;padding:.25rem .7rem;border-radius:99px;background:var(--indigo-l);color:var(--indigo)}
-.spin{width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-/* Modals & Inputs */
-.modal{position:fixed;inset:0;background:rgba(7,11,20,.75);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:1rem}.modal[hidden]{display:none}
-.sheet{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;width:100%;max-width:450px;padding:1.6rem;position:relative;max-height:92vh;overflow:auto;animation:in .22s;box-shadow:var(--sh-lg)}
-.x{position:absolute;right:.85rem;top:.65rem;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--tx)}
-.tabs{display:flex;border-bottom:2px solid var(--bd);margin:.5rem 0 1rem}.tabs button{flex:1;background:none;border:0;font:inherit;font-weight:700;padding:.6rem;cursor:pointer;color:var(--tx);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs button[aria-selected=true]{color:var(--hd);border-color:var(--amber)}
-label{display:block;font-weight:600;font-size:.9rem;margin:.75rem 0 .25rem;color:var(--hd)}
-input,select,textarea{font:inherit;width:100%;padding:.65rem .85rem;border:1.5px solid var(--bd2);border-radius:11px;background:var(--card);color:var(--hd);transition:border-color .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--indigo);outline:none}
-.pw{display:flex;gap:.4rem}.pw button{font:inherit;border:1.5px solid var(--bd2);background:var(--card2);color:var(--hd);border-radius:11px;padding:0 .85rem;cursor:pointer}
-.err{min-height:1.3rem;font-size:.88rem;color:var(--ro);font-weight:600;margin:.4rem 0}.err.good{color:var(--em)}.or{text-align:center;font-size:.85rem;margin:.8rem 0}.sheet .btn{width:100%;margin-top:.5rem}
-
-/* Stats, Palette & Leaderboard */
-.stat{font-size:1.95rem;font-weight:800;color:var(--hd);font-variant-numeric:tabular-nums}.muted{font-size:.88rem}
-.ring{width:132px;height:132px;flex:none}
-.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.45rem,1fr));gap:.38rem}
-.pb{height:2.4rem;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--hd);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:transform .1s}
-.pb:hover{transform:translateY(-1px)}.pb.done{background:var(--navy2);color:#fff;border-color:var(--navy2)}.pb.flg{border-color:var(--amber);border-width:2px}.pb.cur{outline:3px solid #3B82F6;outline-offset:1px}
-.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:.8rem;align-items:end;margin:1rem 0}.pod .card{text-align:center;padding:1.1rem .7rem}.pod .p1{padding-bottom:2rem;border-color:var(--amber);border-width:2px}
-.av{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy2);color:#fff;font-weight:800;font-size:.8rem;flex:none}
-.medal{font-weight:800;border-radius:99px;padding:.15rem .75rem;display:inline-block;color:#0F172A;font-size:.82rem}.m1{background:#FBBF24}.m2{background:#CBD5E1}.m3{background:#F4A261}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}th,td{padding:.65rem .55rem;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--hd);background:var(--card2)}tr.me{background:var(--emb)}
-.mine{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:14px;padding:.85rem 1.1rem;margin-top:1rem;box-shadow:0 -6px 24px rgba(15,23,42,.25)}
-.up{color:var(--em);font-weight:700}.dn{color:var(--ro);font-weight:700}
-
-/* Controls */
-.seg{display:flex;border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden;margin:.4rem 0 1rem;background:var(--card2)}.seg button{flex:1;font:inherit;font-weight:700;padding:.68rem .5rem;border:0;background:transparent;color:var(--hd);cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy2);color:#fff}body.dark .seg button[aria-pressed=true]{background:#4F46E5}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.chip{font:inherit;font-size:.88rem;font-weight:600;border:1.5px solid var(--bd2);background:var(--card);color:var(--hd);border-radius:99px;padding:.38rem .88rem;cursor:pointer;transition:all .15s}.chip:hover{border-color:var(--amber)}.chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}.chip[aria-pressed=true]::before{content:"\2713  "}body.dark .chip[aria-pressed=true]{background:#4F46E5;border-color:#818CF8}
-.lbl{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--hd);margin:1.1rem 0 .45rem;font-size:.92rem;gap:.5rem;flex-wrap:wrap}
-.nrow{display:flex;gap:.8rem;align-items:center;margin:.7rem 0}.nrow input[type=range]{flex:1;padding:0}.nrow input[type=number]{width:5.8rem}
-.sum{background:var(--card2);border:1px solid var(--bd);border-radius:11px;padding:.7rem .9rem;margin:.7rem 0;color:var(--hd);font-size:.92rem}
-.chk{display:flex;gap:.55rem;align-items:center;font-weight:500;cursor:pointer}.chk input{width:auto}
-.row{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.95rem}
-.pill{display:inline-block;background:var(--emb);color:var(--em);border-radius:99px;padding:.18rem .75rem;font-size:.82rem;font-weight:700}.hero .pill{background:rgba(16,185,129,.18);color:#6EE7B7}
-.dz{border:2px dashed var(--bd2);border-radius:14px;padding:1.7rem 1rem;text-align:center;cursor:pointer;color:var(--hd);background:var(--card2);transition:all .15s}.dz:hover,.dz.on{border-color:var(--amber);background:var(--card)}
-.pv{max-height:220px;overflow:auto;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:.75rem;white-space:pre-wrap;font-size:.88rem}
-.board-banner{background:linear-gradient(135deg,#0F172A 0%,#1E1B4B 100%);color:#fff;border:1px solid rgba(129,140,248,.3)}
-.board-banner h2,.board-banner h3{color:#fff}.board-banner p{color:#CBD5E1}
-.spec-alert{border:1.5px solid #F59E0B;background:rgba(245,158,11,.1);border-radius:12px;padding:.75rem .95rem;margin:.6rem 0;color:var(--hd);font-weight:600}
-
-#bn{position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.1);display:none;z-index:25;padding:.35rem}#bn button{flex:1;background:none;border:0;color:#E2E8F0;font:inherit;font-size:.75rem;font-weight:600;padding:.5rem 0;cursor:pointer}
-details{border-bottom:1px solid var(--bd);padding:.85rem 0}summary{cursor:pointer;font-weight:700;color:var(--hd)}
-#toast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.75rem 1.15rem;border-radius:12px;z-index:60;max-width:92%;display:none;border:1px solid var(--amber);box-shadow:var(--sh-lg);font-weight:600}
-.tb{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.tb button{font:inherit;font-size:.84rem;border:1.5px solid var(--bd);background:var(--card);color:var(--hd);border-radius:9px;padding:.32rem .75rem;cursor:pointer}.tb button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0B1120;font-weight:700}
-footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9rem;border-top:1px solid rgba(255,255,255,.08)}footer a{color:#fff}
-@media(max-width:840px){.hero .grid{grid-template-columns:1fr}.links{order:3;width:100%;margin-left:0}.acts{margin-left:auto}.pod{grid-template-columns:1fr}.pod .p1{order:-1;padding-bottom:1.1rem}body.in #bn{display:flex}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-<!-- Neo-Pop Studio Theme (True Light/Dark Mode + Daily Cited Quotes + Auto-Summarized Text) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style id="custom-theme">
-  /* ================= 1. DARK MODE VARIABLES ================= */
-  :root {
-    --bg: #0b0b10;
-    --card: #151520;
-    --surface: #1e1e2d;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --bd: rgba(255, 255, 255, 0.12);
-    --navy: #0b0b10;
-    --accent-lime: #a3e635;
-    --accent-purple: #7c3aed;
-    --accent-sky: #38bdf8;
-    --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.42);
-  }
-
-  /* ================= 2. TRUE 100% LIGHT MODE VARIABLES ================= */
-  html.is-light,
-  html.is-light body {
-    --bg: #f3f5fa !important;
-    --card: #ffffff !important;
-    --surface: #f1f5f9 !important;
-    --text: #0f172a !important;
-    --muted: #475569 !important;
-    --bd: rgba(15, 23, 42, 0.12) !important;
-    --navy: #ffffff !important;
-    --accent-lime: #84cc16;
-    --accent-purple: #6d28d9;
-    --accent-sky: #0284c7;
-    --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.07) !important;
-  }
-
-  /* ================= 3. FULL-PAGE CANVAS & SUBTLE DOODLES ================= */
-  html, body {
-    background-color: var(--bg) !important;
-    background-image:
-      radial-gradient(circle at 8% 0%, rgba(124, 58, 237, 0.13) 0%, transparent 40%),
-      radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.1) 0%, transparent 36%),
-      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 32 L31 23 L34 32 L43 35 L34 38 L31 47 L28 38 L19 35 Z' fill='%2384cc16' fill-opacity='0.15'/%3E%3Cpath d='M138 30 L147 18 L143 31 L154 31 L141 46 L145 33 Z' fill='%23facc15' fill-opacity='0.18'/%3E%3Cpath d='M72 142 Q82 132 92 142 T112 142' stroke='%237c3aed' stroke-width='2.2' fill='none' stroke-opacity='0.16'/%3E%3C/svg%3E") !important;
-    color: var(--text) !important;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  /* ================= 4. LOCK ALL CONTAINERS IN LIGHT & DARK MODE ================= */
-  header.top, footer, nav, .card, [class*="card"], [class*="panel"], [class*="box"], [class*="shell"], [class*="modal"] {
-    background-color: var(--card) !important;
-    border-color: var(--bd) !important;
-    color: var(--text) !important;
-  }
-
-  /* Strip dark navy gradients & backgrounds from every container in Light Mode */
-  html.is-light main,
-  html.is-light section,
-  html.is-light .wrap,
-  html.is-light .hero,
-  html.is-light #app,
-  html.is-light #view {
-    background: transparent !important;
-    background-image: none !important;
-    color: #0f172a !important;
-  }
-
-  html.is-light header.top,
-  html.is-light footer,
-  html.is-light nav,
-  html.is-light .card,
-  html.is-light [class*="card"],
-  html.is-light [class*="panel"],
-  html.is-light [class*="box"],
-  html.is-light [class*="shell"],
-  html.is-light [class*="hero"],
-  html.is-light [class*="sim"],
-  html.is-light [class*="feature"],
-  html.is-light [style*="background"],
-  html.is-light [style*="linear-gradient"],
-  html.is-light [style*="radial-gradient"] {
-    background: #ffffff !important;
-    background-image: none !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
-    color: #0f172a !important;
-  }
-
-  /* Keep transparent inner wrappers inside Light Mode cards clean */
-  html.is-light .hero > div,
-  html.is-light .hero .grid,
-  html.is-light .wrap > div:not(.card):not(.studio-visual-strip) {
-    background: transparent !important;
-    background-image: none !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-
-  html.is-light .card > div,
-  html.is-light [class*="stat"],
-  html.is-light [class*="metric"],
-  html.is-light button:not(.primary):not([style*="F59E0B"]):not([style*="f59e0b"]),
-  html.is-light input,
-  html.is-light select,
-  html.is-light textarea {
-    background: #f1f5f9 !important;
-    background-image: none !important;
-    border-color: rgba(15, 23, 42, 0.14) !important;
-    color: #0f172a !important;
-  }
-
-  /* ================= 5. CARD SHAPE & TYPOGRAPHY ================= */
-  .card, [class*="card"], [class*="panel"] {
-    border: 1px solid var(--bd) !important;
-    border-radius: 22px !important;
-    box-shadow: var(--shadow-card) !important;
-  }
-
-  .card > div, [class*="stat"], [class*="metric"] {
-    background-color: var(--surface) !important;
-    border: 1px solid var(--bd) !important;
-    border-radius: 16px !important;
-  }
-
-  h1, .hero h1 {
-    font-family: 'Permanent Marker', 'Fredoka', cursive !important;
-    font-size: clamp(1.9rem, 4vw, 2.9rem) !important;
-    color: var(--text) !important;
-    line-height: 1.15 !important;
-  }
-
-  h2, h3, h4, .brand, b, strong {
-    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 700 !important;
-    color: var(--text) !important;
-  }
-
-  p, span, div, li, label, td, th, a, summary {
-    color: var(--text) !important;
-  }
-
-  .muted, small {
-    color: var(--muted) !important;
-  }
-
-  /* ================= 6. PILL BUTTONS, BADGES & INPUTS ================= */
-  button {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 700 !important;
-    border-radius: 999px !important;
-    background-color: var(--surface) !important;
-    color: var(--text) !important;
-    border: 1px solid var(--bd) !important;
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-
-  button:hover:not(:disabled) {
-    border-color: var(--accent-purple) !important;
-    transform: translateY(-1px);
-  }
-
-  button.primary, .btn-primary, button[type="submit"], button[style*="F59E0B"], button[style*="f59e0b"] {
-    background: var(--accent-lime) !important;
-    background-color: var(--accent-lime) !important;
-    color: #0f172a !important;
-    border-color: var(--accent-lime) !important;
-  }
-
-  button.primary *, .btn-primary *, button[type="submit"] *, button[style*="F59E0B"] * {
-    color: #0f172a !important;
-  }
-
-  .brand-badge {
-    background: var(--accent-purple) !important;
-    background-color: var(--accent-purple) !important;
-    color: #ffffff !important;
-    border-radius: 999px !important;
-  }
-
-  input, select, textarea {
-    background-color: var(--surface) !important;
-    color: var(--text) !important;
-    border: 1px solid var(--bd) !important;
-    border-radius: 14px !important;
-  }
-
-  /* ================= 7. DAILY MOTIVATION STUDIO VISUAL CARD ================= */
-  .studio-visual-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.15rem 1.45rem !important;
-    margin: 0.75rem 0 1.25rem 0 !important;
-    border-radius: 22px !important;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.12)) !important;
-    border: 1px solid var(--bd) !important;
-  }
-
-  html.is-light .studio-visual-strip {
-    background: linear-gradient(135deg, #ede9fe, #e0f2fe) !important;
-  }
-
-  .studio-quote-text {
-    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 1.25rem !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
-    margin: 0 0 0.3rem 0 !important;
-  }
-
-  .studio-quote-author {
-    font-size: 0.85rem !important;
-    font-weight: 600 !important;
-    color: var(--muted) !important;
-    margin: 0 !important;
-  }
-</style>
-
-<script>
-  (() => {
-    // 1. Sync Light Mode vs Dark Mode with header sun/moon toggle & strip dark inline gradients
-    const detectAndApplyTheme = () => {
-      const btn = Array.from(document.querySelectorAll("header button")).find((b) => {
-        const t = (b.textContent || "").trim();
-        return t === "☀" || t === "☀️" || t === "☾" || t === "🌙";
-      });
-      const iconIsMoon = btn && ((btn.textContent || "").trim() === "☾" || (btn.textContent || "").trim() === "🌙");
-      const saved = localStorage.getItem("lept_is_light");
-      const isLight = btn ? iconIsMoon : saved === "1";
-      document.documentElement.classList.toggle("is-light", isLight);
-      localStorage.setItem("lept_is_light", isLight ? "1" : "0");
-
-      // Scrub any leftover dark navy computed backgrounds on containers in Light Mode
-      if (isLight) {
-        document.querySelectorAll("section, div, article").forEach((el) => {
-          if (el.id === "leptStudioBanner" || el.closest("#leptStudioBanner")) return;
-          const cs = window.getComputedStyle(el);
-          const bg = cs.backgroundColor;
-          const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-          if (m) {
-            const brightness = (Number(m[1]) * 299 + Number(m[2]) * 587 + Number(m[3]) * 114) / 1000;
-            if (brightness < 60 && bg !== "rgba(0, 0, 0, 0)") {
-              el.style.setProperty("background", "#ffffff", "important");
-              el.style.setProperty("background-image", "none", "important");
-            }
-          }
-          if (cs.backgroundImage && cs.backgroundImage.includes("gradient") && el.tagName !== "HTML" && el.tagName !== "BODY") {
-            el.style.setProperty("background", "#ffffff", "important");
-            el.style.setProperty("background-image", "none", "important");
-          }
-        });
-      }
-    };
-
-    // 2. Simplify crowded text & keep daily quote mounted
-    const applyStudioEnhancements = () => {
-      detectAndApplyTheme();
-
-      document.querySelectorAll("p").forEach((p) => {
-        const txt = (p.textContent || "").trim();
-        if (txt.includes("Simulates all three PRC board tests in sequence")) {
-          p.textContent = "3-Part Board Sim: Gen Ed (20%) • Prof Ed (40%) • Major (40%)";
-        } else if (txt.includes("Set your PRC exam date below to activate your countdown")) {
-          p.textContent = "Set your exam date & major below.";
-        }
-      });
-
-      document.querySelectorAll("div, span, strong, b").forEach((el) => {
-        if (el.children.length > 0) return;
-        const txt = (el.textContent || "").trim();
-        if (txt.includes("Below 50% Floor")) {
-          el.textContent = "Needs 50%+";
-        } else if (txt.includes("PRC Target: ≥75% GWA")) {
-          el.textContent = "Goal: 75% GWA • 50% Min";
-        }
-      });
-
-      if (!document.getElementById("leptStudioBanner")) {
-        const welcomeH = Array.from(document.querySelectorAll("h1, h2")).find((el) =>
-          (el.textContent || "").toUpperCase().includes("WELCOME") && el.offsetParent !== null
-        );
-        if (welcomeH && welcomeH.parentElement) {
-          const dailyQuotes = [
-            { quote: "“To begin, begin.”", author: "— William Wordsworth" },
-            { quote: "“The secret of getting ahead is getting started.”", author: "— Mark Twain" },
-            { quote: "“It always seems impossible until it’s done.”", author: "— Nelson Mandela" },
-            { quote: "“Education is the most powerful weapon which you can use to change the world.”", author: "— Nelson Mandela" },
-            { quote: "“Success is the sum of small efforts, repeated day in and day out.”", author: "— Robert Collier" },
-            { quote: "“A teacher affects eternity; he can never tell where his influence stops.”", author: "— Henry Adams" },
-            { quote: "“Believe you can and you're halfway there.”", author: "— Theodore Roosevelt" },
-            { quote: "“The future belongs to those who prepare for it today.”", author: "— Malcolm X" },
-            { quote: "“Small daily improvements over time lead to stunning results.”", author: "— Robin Sharma" },
-            { quote: "“Start where you are. Use what you have. Do what you can.”", author: "— Arthur Ashe" }
-          ];
-          const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-          const pick = dailyQuotes[dayOfYear % dailyQuotes.length];
-
-          const banner = document.createElement("div");
-          banner.id = "leptStudioBanner";
-          banner.className = "studio-visual-strip";
-          banner.innerHTML = `
-            <div style="background:transparent!important;border:none!important;max-width:65%;">
-              <div style="display:inline-block;font-size:0.7rem;font-weight:800;letter-spacing:0.08em;padding:0.2rem 0.65rem;border-radius:999px;background:rgba(163,230,53,0.18);border:1px solid rgba(163,230,53,0.4);margin-bottom:0.45rem;">DAILY QUOTE</div>
-              <div class="studio-quote-text" style="background:transparent!important;border:none!important;">${pick.quote}</div>
-              <div class="studio-quote-author" style="background:transparent!important;border:none!important;">${pick.author}</div>
-            </div>
-            <svg width="155" height="110" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-              <defs>
-                <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.9"/>
-                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25"/>
-                </linearGradient>
-                <linearGradient id="sunGlow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#facc15"/>
-                  <stop offset="100%" stop-color="#a3e635"/>
-                </linearGradient>
-              </defs>
-              <circle cx="148" cy="48" r="26" fill="url(#sunGlow)" fill-opacity="0.25"/>
-              <circle cx="148" cy="48" r="16" fill="url(#sunGlow)"/>
-              <rect x="26" y="104" width="18" height="28" rx="5" fill="#38bdf8" fill-opacity="0.55"/>
-              <rect x="50" y="88" width="18" height="44" rx="5" fill="#8b5cf6" fill-opacity="0.75"/>
-              <rect x="74" y="70" width="18" height="62" rx="5" fill="#a3e635"/>
-              <polygon points="88,132 142,56 196,132" fill="url(#peakGrad)"/>
-              <polygon points="142,56 127,78 137,74 143,81 149,73 157,78" fill="#ffffff" fill-opacity="0.9"/>
-              <line x1="142" y1="24" x2="142" y2="56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M142 25 L176 32 L142 40 Z" fill="#a3e635"/>
-              <text x="155" y="35" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="8.5" fill="#0f172a">LPT</text>
-              <path d="M36 42 L38 35 L40 42 L47 44 L40 46 L38 53 L36 46 L29 44 Z" fill="#facc15"/>
-              <circle cx="105" cy="34" r="3" fill="#38bdf8"/>
-            </svg>
-          `;
-          welcomeH.insertAdjacentElement("afterend", banner);
-        }
-      }
-    };
-
-    document.addEventListener("DOMContentLoaded", () => {
-      applyStudioEnhancements();
-      const observer = new MutationObserver(() => applyStudioEnhancements());
-      observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
-    });
-  })();
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <noscript>LEPT Hub needs JavaScript enabled.</noscript>
-<div id="live" class="sr" aria-live="polite"></div><div id="toast" role="status"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="toast" role="status"></div>
 
 <header class="top"><div class="wrap bar">
  <a href="#" class="brand" data-go="landing">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
-  <span>LEPT Hub</span>
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+   <path d="M16 4L3 10.5L16 17L29 10.5L16 4Z" fill="#14B8A6"/>
+   <path d="M7 14.5V21.5C11.5 24.5 20.5 24.5 25 21.5V14.5" stroke="#F0F7F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="16" cy="18" r="2.2" fill="#FBBF24"/>
+  </svg>
+  <span>LEPT <span class="accent">Hub</span></span>
   <span class="brand-badge">PRC TOS</span>
  </a>
  <nav class="links" aria-label="Main">
@@ -526,7 +49,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
     <div><b>75% GWA + 50% Floor</b><span>PRC Passing Standard</span></div>
    </div>
   </div>
-  <div class="card card-elev" id="diag" style="color:var(--tx)" aria-label="3-question diagnostic"></div>
+  <div class="card card-elev" id="diag" aria-label="3-question diagnostic"></div>
  </div></section>
 
  <section class="s" id="tracks"><div class="wrap">
@@ -572,7 +95,7 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
  <section class="s" id="faq"><div class="wrap" style="max-width:780px">
   <h2>Frequently Asked Questions</h2>
   <details><summary>How many items are in the real PRC Secondary LEPT?</summary><p>General Education has 150 items (2 hours, 20%), Professional Education has 150 items (3 hours, 40%), and Specialization has 120 items for Mathematics, 100 items for TVTEd, or 150 items for other majors (3.5 hours, 40%). To pass, you need at least a 75.00% General Weighted Average and no individual test below 50.00%.</p></details>
-  <details><summary>How does Smart Batched AI generation work?</summary><p>For large 120- to 150-item mock exams, LEPT Hub blends up to 15–20% reviewed items from your cached AI question bank with fresh AI batches of 22 items. Batch 1 opens immediately so you start answering in seconds while remaining batches load seamlessly in the background.</p></details>
+  <details><summary>How does Smart Batched AI generation work?</summary><p>For large 120- to 150-item mock exams, LEPT Hub pulls unseen items from your shared question bank first and generates remaining items in clean AI batches with full PRC TOS coverage.</p></details>
   <details><summary>Where is my progress saved?</summary><p>In your browser and synced to your private Firebase account when signed in with Gmail or email.</p></details>
  </div></section>
 </main>
@@ -581,12 +104,25 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
 <main id="v-quiz" hidden></main>
 <main id="v-board" hidden></main>
 <main id="v-notes" hidden></main>
-<nav id="bn" aria-label="Student navigation"><button data-act="home">Home</button><button data-act="practice">Practice</button><button data-act="fullboard">Mock Board</button><button data-act="board">Leaderboard</button><button data-act="profile">Profile</button></nav>
+
+<nav id="bn" aria-label="Student navigation">
+ <button data-act="home">Home</button>
+ <button data-act="practice">Practice</button>
+ <button data-act="fullboard">Mock Board</button>
+ <button data-act="board">Leaderboard</button>
+ <button data-act="profile">Profile</button>
+</nav>
 
 <footer><div class="wrap g2">
- <div><b style="color:#fff;font-size:1.15rem">LEPT Hub</b><p>An independent PRC TOS-aligned review studio. Not affiliated with PRC or DepEd.</p><p>Copyright <span id="yr"></span> LEPT Hub. All rights reserved.</p></div>
- <div><p><a href="#tracks" data-go="landing">Review Tracks</a> | <a href="#mock" data-go="landing">Full Mock Board</a> | <a href="#" data-go="board">Leaderboard</a> | <a href="#faq" data-go="landing">FAQ</a></p>
- <p><b style="color:#fff">PRC Reminders:</b> Verify your room assignment and Notice of Admission (NOA) on the official PRC portal before exam day.</p></div>
+ <div>
+  <b style="color:#FFFFFF;font-size:1.15rem">LEPT <span style="color:#2DD4BF">Hub</span></b>
+  <p>An independent PRC TOS-aligned review studio. Not affiliated with PRC or DepEd.</p>
+  <p>Copyright <span id="yr"></span> LEPT Hub. Built by Nilo A. Secapero.</p>
+ </div>
+ <div>
+  <p><a href="#tracks" data-go="landing">Review Tracks</a> | <a href="#mock" data-go="landing">Full Mock Board</a> | <a href="#" data-go="board">Leaderboard</a> | <a href="#faq" data-go="landing">FAQ</a></p>
+  <p><b style="color:#FFFFFF">PRC Reminders:</b> Verify your room assignment and Notice of Admission (NOA) on the official PRC portal before exam day.</p>
+ </div>
 </div></footer>
 
 <!-- Auth Modal -->
@@ -601,20 +137,20 @@ footer{background:var(--navy);color:#94A3B8;padding:2.8rem 0 5.5rem;font-size:.9
   <label for="em">Email (Gmail or any email)</label><input id="em" type="email" autocomplete="email" placeholder="name@gmail.com">
   <div id="pwRow"><label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="pwt" aria-label="Show password">Show</button></div></div>
   <p class="err" id="aerr" role="alert"></p>
-  <button class="btn btn-n" id="asub" type="submit">Log In</button>
+  <button class="btn btn-p" id="asub" type="submit">Log In</button>
   <button class="btn btn-o" id="magic" type="button">Send Gmail verification / magic link</button>
   <button class="link" id="forgot" type="button">Forgot password?</button>
   <p class="muted" id="demoNote"></p>
  </form>
 </div></div>
 
-  <!-- AI Generation Loading Modal -->
+<!-- AI Generation Loading Modal -->
 <div class="modal" id="genModal" hidden role="dialog" aria-modal="true" aria-labelledby="genModalT">
   <div class="sheet" style="text-align:center;max-width:440px">
-    <div style="width:46px;height:46px;border:4px solid var(--bd);border-top-color:var(--amber);border-radius:50%;margin:0 auto 1rem;animation:sp .8s linear infinite"></div>
+    <div style="width:44px;height:44px;border:4px solid var(--bd);border-top-color:var(--brand);border-radius:50%;margin:0 auto 1rem;animation:sp .8s linear infinite"></div>
     <h2 id="genModalT">Preparing Your Exam</h2>
     <p id="genStep" class="muted" style="margin:.4rem 0 .9rem">Checking shared question bank for unseen items...</p>
-    <div class="prog" style="height:12px;margin:.6rem 0"><i id="genBar" style="width:12%"></i></div>
+    <div class="prog" style="height:10px;margin:.6rem 0"><i id="genBar" style="width:12%"></i></div>
     <p id="genCount" class="mono" style="font-weight:700;color:var(--hd);margin:.5rem 0 0">0 / 0 items ready</p>
   </div>
 </div>
@@ -645,7 +181,23 @@ var shuf=function(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.fl
 var ri=function(a,b){return a+Math.floor(Math.random()*(b-a+1))};
 var rnd=function(a){return a[Math.floor(Math.random()*a.length)]};
 
-/* Official PRC LEPT Coverage & Item Counts */
+var QUOTES=[
+  {q:'“To begin, begin.”',a:'William Wordsworth'},
+  {q:'“The secret of getting ahead is getting started.”',a:'Mark Twain'},
+  {q:'“It always seems impossible until it’s done.”',a:'Nelson Mandela'},
+  {q:'“Education is the most powerful weapon which you can use to change the world.”',a:'Nelson Mandela'},
+  {q:'“Success is the sum of small efforts, repeated day in and day out.”',a:'Robert Collier'},
+  {q:'“A teacher affects eternity; he can never tell where his influence stops.”',a:'Henry Adams'},
+  {q:'“Believe you can and you’re halfway there.”',a:'Theodore Roosevelt'},
+  {q:'“The future belongs to those who prepare for it today.”',a:'Malcolm X'},
+  {q:'“Small daily improvements over time lead to stunning results.”',a:'Robin Sharma'},
+  {q:'“Start where you are. Use what you have. Do what you can.”',a:'Arthur Ashe'}
+];
+function todayQuote(){
+  var doy=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+  return QUOTES[doy%QUOTES.length];
+}
+
 var AREAS={
   GenEd:['Purposive Communication (English)','Malayuning Komunikasyon (Filipino)','Mathematics in the Modern World','Science, Technology & Society','Readings in Philippine History','Life & Works of Rizal','The Contemporary World','Art Appreciation','Ethics','Understanding the Self'],
   ProfEd:['Child & Adolescent Learners','Facilitating Learner-Centered Teaching','Principles & Strategies of Teaching','Curriculum Development','Assessment in Learning','Educational Technology','Social Dimensions & Inclusive Education','The Teaching Profession & Action Research']
@@ -663,12 +215,11 @@ var SPEC={
 };
 var MAJ=Object.keys(SPEC);
 var SPEC_META={
-  'Mathematics':{items:120,mins:210,note:'120 items • 3 hrs 30 mins (Official PRC Math Majorship)'},
-  'TLE / TVTEd':{items:100,mins:210,note:'100 items • 3 hrs 30 mins (Official PRC TVTEd Majorship)'}
+  'Mathematics':{items:120,mins:210},
+  'TLE / TVTEd':{items:100,mins:210}
 };
 function officialCount(track,major){
-  if(track==='GenEd')return 150;
-  if(track==='ProfEd')return 150;
+  if(track==='GenEd'||track==='ProfEd')return 150;
   return (SPEC_META[major]&&SPEC_META[major].items)||150;
 }
 function officialMinutes(track,major){
@@ -681,7 +232,6 @@ var TRW={GenEd:'20%',ProfEd:'40%',Spec:'40%'};
 var P=Object.assign({dark:false,fs:0,exam:''},lsg('prefs',{}));
 var U=lsg('session',null),S=null,Q=null,FBQ=null,TM=null,lastF=null,mode='login',pendingSpecAction=null;
 
-/* ---------- user data (No default major — ask first!) ---------- */
 function blank(){
   return {
     xp:0,wk:{k:wkKey(),xp:0},streak:0,last:'',day:{d:'',xp:0},
@@ -702,7 +252,6 @@ function addXP(n){if(S.day.d!==today())S.day={d:today(),xp:0};var g=Math.max(0,M
 function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},4500);$('#live').textContent=m}
 function dailyLogin(){var t=today();if(S.last!==t){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=t;var g=addXP(50);toast('Daily streak: '+S.streak+' day(s). +'+g+' XP login bonus.')}}
 
-/* ---------- Specialization Picker ("Ask First") ---------- */
 function openSpecPicker(onChosen){
   pendingSpecAction=onChosen||null;
   var sel=$('#modalMajor');
@@ -724,7 +273,6 @@ function updateModalMajorInfo(){
   el.innerHTML='<b>'+esc(m)+'</b>: Official PRC exam has <b>'+cnt+' items</b> ('+Math.floor(mins/60)+'h '+(mins%60)+'m) &middot; Weight: <b>40%</b>.<br><span class="muted">Topics: '+SPEC[m].slice(0,4).join(', ')+'...</span>';
 }
 
-/* ---------- built-in question bank ---------- */
 function mk(id,track,comp,lvl,diff,md,q,o,a,why,x){return {id:id,track:track,comp:comp,lvl:lvl,diff:diff,mode:md,q:q,o:o,a:a,why:why,x:x}}
 var FM='LEPT-Pattern Formulated',BM='Benchmark Item';
 var B=[
@@ -767,7 +315,6 @@ g6:function(){var n=rnd([8,10,12,15]),U0=ri(Math.ceil(n*.6),n),L=ri(1,Math.max(1
 var GENS=[['g1','GenEd','Mathematics in the Modern World',''],['g2','GenEd','Mathematics in the Modern World',''],['g5','ProfEd','Assessment in Learning',''],['g6','ProfEd','Assessment in Learning',''],['g3','Spec','Mathematics','Plane & Solid Geometry'],['g4','Spec','Mathematics','Probability & Statistics']];
 function prep(r){var od=shuf([0,1,2,3]);return Object.assign({},r,{o:od.map(function(i){return r.o[i]}),x:od.map(function(i){return r.x[i]}),a:od.indexOf(r.a),raw:r})}
 
-/* ---------- Shared Question Bank & Loading Screen ---------- */
 function setGenModal(show,step,pct,countTxt){
   var m=$('#genModal');if(!m)return;
   m.hidden=!show;
@@ -862,7 +409,6 @@ async function fetchAIBatch(opts){
   return out;
 }
 
-/* Full-screen Loading + Shared Bank First + Fast Parallel AI Generation */
 async function startSmartBatchedAIQuiz(opts){
   if(!U){openAuth('signup');return}
   var totalTarget=opts.n||10;
@@ -881,7 +427,6 @@ async function startSmartBatchedAIQuiz(opts){
       });
     }
 
-    // 1. Pull unseen items from shared Firestore + local bank first (instant!)
     if(!opts.notesText){
       var bankItems=await pullSharedBank(opts.track,opts.area,opts.sub,totalTarget);
       addUnique(bankItems);
@@ -892,7 +437,6 @@ async function startSmartBatchedAIQuiz(opts){
       );
     }
 
-    // 2. Generate any remaining shortage sequentially so free-tier RPM isn't tripped
     var BATCH_SIZE=15,attempts=0,maxAttempts=5;
     while(collected.length<totalTarget&&attempts<maxAttempts){
       attempts++;
@@ -901,9 +445,7 @@ async function startSmartBatchedAIQuiz(opts){
       var existingStems=collected.map(function(x){return x.q});
       try{
         var batch=await fetchAIBatch(Object.assign({},opts,{n:take,avoidStems:existingStems}));
-        if(Array.isArray(batch)&&batch.length){
-          addUnique(batch);
-        }
+        if(Array.isArray(batch)&&batch.length)addUnique(batch);
       }catch(e){
         if(collected.length===0)throw e;
         break;
@@ -918,7 +460,6 @@ async function startSmartBatchedAIQuiz(opts){
       }
     }
 
-    // 3. Safety net if 1-2 items short
     if(collected.length<totalTarget){
       var pad=build(opts.sel||{track:opts.track,areas:AREAS[opts.track]||[],subs:[]},totalTarget-collected.length,true);
       addUnique(pad.map(function(p){return p.raw||p}));
@@ -942,7 +483,6 @@ async function startSmartBatchedAIQuiz(opts){
   }
 }
 
-/* ---------- selection & setup ---------- */
 function inSel(q,p){if(q.track!==p.track)return false;if(p.track==='Spec')return q.area===p.major&&(!p.subs.length||p.subs.indexOf(q.sub)>=0);return !p.areas.length||p.areas.indexOf(q.area)>=0}
 function selOK(p){if(p.track==='Spec')return !!p.major;return p.areas.length>0}
 function pickList(p){return p.track==='Spec'?(p.major?(SPEC[p.major]||[]):[]):AREAS[p.track]}
@@ -957,7 +497,7 @@ function sumHTML(){
   if(p.track==='Spec'&&!p.major)return '<b>Action needed:</b> Choose your Specialization / Majorship above before starting.';
   var av=avail(p),ok=selOK(p),offN=officialCount(p.track,p.major),offM=officialMinutes(p.track,p.major);
   var mins=p.n===offN?offM:Math.ceil(p.n*1.2);
-  return '<b>'+p.n+' item'+(p.n===1?'':'s')+'</b> &middot; '+mins+' min timer'+(p.n===offN?' <span class="tag em">Official PRC Length</span>':'')+' &middot; '+(ok?(av.inf?av.st+' built-in items + smart-batched AI':av.st+' built-in items + smart-batched AI'):'choose at least one area above');
+  return '<b>'+p.n+' item'+(p.n===1?'':'s')+'</b> &middot; '+mins+' min timer'+(p.n===offN?' <span class="tag em">Official PRC Length</span>':'')+' &middot; '+(ok?(av.st+' built-in items + smart-batched AI'):'choose at least one area above');
 }
 function renderSetup(){
  var el=$('#setup');if(!el||!S)return;
@@ -988,7 +528,6 @@ function refreshN(src){
  var aiBtn=$('[data-act="aigen"]');if(aiBtn&&!aiBtn.disabled)aiBtn.textContent='Generate with AI ('+p.n+' items)';
 }
 
-/* ---------- Full 3-Part Mock Board Exam Engine ---------- */
 function startFullBoardFlow(isMini){
   if(!U){openAuth('signup');return}
   if(!S.pref.major){
@@ -1032,7 +571,6 @@ async function runCurrentBoardPart(){
       boardMeta:{partLabel:part.label,partNum:FBQ.partIdx+1,totalParts:3,weight:part.weight,major:FBQ.major}
     });
   }catch(e){
-    // Fallback to built-in generator if offline
     var fallbackItems=build({track:part.track,major:FBQ.major,areas:AREAS[part.track]||[],subs:[]},part.n,true);
     if(!fallbackItems.length){toast('Could not load '+part.label+': '+e.message);FBQ=null;return;}
     startQuiz({
@@ -1122,7 +660,6 @@ document.addEventListener('change',function(e){
  if(t.id==='nf'){var fs=Array.prototype.slice.call(t.files);t.value='';addFiles(fs)}
 });
 
-/* ---------- From Notes / Reviewer ---------- */
 var NT={text:'',names:[],tgt:'ProfEd|Assessment in Learning',n:10,focus:'concept',name:''};
 var NN=['Ms. Reyes','Mr. Dizon','Ms. Alvarez','Mr. Tan','Ms. Villanueva','Mr. Cruz'],NP=['Bacolod','Iloilo','Cebu','Davao','Baguio'],NG=['Grade 4','Grade 6','Grade 8','Grade 10'];
 var STOP={};'because through between during should however another following which their there these those where would could about after before being under while other within without called often usually example'.split(' ').forEach(function(w){STOP[w]=1});
@@ -1233,7 +770,6 @@ function renderNotes(){
 
 var GSVG="<svg width=\"20\" height=\"20\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z\"/><path fill=\"#FBBC05\" d=\"M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z\"/><path fill=\"#34A853\" d=\"M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z\"/></svg>";
 
-/* ---------- auth & UI state ---------- */
 function updateAuthUI(){
  renderActs();
  var h=$('#heroCta'),n=$('#heroNote');
@@ -1264,7 +800,6 @@ async function fbAuthChanged(fu){
  if(cur==='landing'||!cur)go('dash');else if(cur==='dash')renderDash();else if(cur==='board')renderBoard();else renderActs()}
 function logout(){if(window.LEPT_FB&&U&&U.fb)window.LEPT_FB.out().catch(function(){});lss('session',null);U=null;S=null;Q=null;FBQ=null;clearInterval(TM);go('landing')}
 
-/* ---------- views ---------- */
 function renderActs(){
  $('#acts').innerHTML=U
   ?'<button class="btn btn-o sm" data-theme aria-pressed="'+P.dark+'" title="Toggle dark/light theme">'+(P.dark?'\u2600':'\u263E')+'</button><button class="btn btn-o sm" data-go="dash">Studio</button><button class="btn btn-p sm" data-act="logout">Log out</button>'
@@ -1279,7 +814,6 @@ function applyPrefs(){document.body.classList.toggle('dark',!!P.dark);document.d
 function ini(n){var w=String(n).replace('#','').split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase()}
 function countdown(){var d=P.exam,el=$('#cdo');if(!el)return;if(!d){el.textContent='Set a date';return}var n=Math.ceil((new Date(d+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days to go':n===0?'Exam day. You are ready.':'Date has passed.'}
 
-/* diagnostic */
 var D={items:[],i:0,c:0,a:null};
 function initDiag(){D={items:['s2','s6','s7'].map(function(id){return prep(B.filter(function(q){return q.id===id})[0])}),i:0,c:0,a:null};renderDiag()}
 function renderDiag(){
@@ -1288,49 +822,48 @@ function renderDiag(){
  var it=D.items[D.i],a=D.a;
  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Quick 3-Item Diagnostic</h3><span class="tag in">'+(D.i+1)+' / 3</span></div><p class="muted" style="margin:.35rem 0 .7rem">'+(U?'Signed in &amp; synced':'No sign-up needed')+'</p><p style="color:var(--hd);font-weight:600">'+esc(it.q)+'</p>'+it.o.map(function(o,i){var c=a==null?'':i===it.a?' ok':i===a?' bad':'';return '<button class="opt'+c+'" data-dopt="'+i+'"'+(a!=null?' disabled':'')+'><span class="l">'+'ABCD'[i]+'</span><span>'+esc(o)+(a!=null&&i===it.a?'<b class="st">\u2713 Correct</b>':a===i?'<b class="st">\u2715 Incorrect</b>':'')+'</span></button>'}).join('')+(a!=null?'<div class="fb '+(a===it.a?'ok':'bad')+'" role="status"><b>'+(a===it.a?'\u2713 Correct.':'\u2715 Incorrect.')+'</b> '+esc(it.why)+'</div><button class="btn btn-n" style="margin-top:.75rem" data-diag="next">'+(D.i<2?'Next question':'See my score')+'</button>':'')}
 
-/* dashboard */
 function rankInfo(cfg){var L=rows(cfg),i=L.findIndex(function(r){return r.me});return {rank:i+1,L:L}}
 function weakest(){var w=null;Object.keys(S.topics).forEach(function(k){var t=S.topics[k];if(t.t>=3){var p=t.r/t.t;if(!w||p<w.p)w={k:k,p:p,t:t}}});return w}
 function renderDash(){
  loadLB('all');
  var acc=S.total?Math.round(S.right/S.total*100):null,w=weakest(),ri2=rankInfo({scope:'national',per:'all'}),C=2*Math.PI*54;
- var st=acc==null?'Not enough data yet':acc>=75?'\u2713 Passing Pace (\u226575%)':acc>=50?'\u25B2 Above 50% Floor':'\u2715 Below 50% Floor';
+ var st=acc==null?'Not enough data yet':acc>=75?'\u2713 Passing Pace (\u226575%)':acc>=50?'\u25B2 Above 50% Floor':'\u2715 Needs 50%+';
  var col=acc==null?'#94A3B8':acc>=75?'#10B981':acc>=50?'#F59E0B':'#E11D48';
  var maj=S.pref.major,specCnt=maj?officialCount('Spec',maj):'120–150',totalBoard=maj?(300+specCnt):'420–450';
- var poolLen=getAIPool().length;
+ var poolLen=getAIPool().length,qt=todayQuote();
 
  $('#v-dash').innerHTML='<div class="wrap pad">'
- +'<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.1rem">'
- +'<div><h1 style="font-size:clamp(1.65rem,4vw,2.35rem)">Welcome, '+esc(U.name.split(' ')[0])+'</h1><p class="muted" id="cdd" style="margin:0"></p></div>'
+ +'<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem">'
+ +'<div><h1 style="font-size:clamp(1.65rem,4vw,2.3rem)">Welcome, '+esc(U.name.split(' ')[0])+'</h1><p class="muted" id="cdd" style="margin:0"></p></div>'
  +'<div style="min-width:260px"><label for="dashMajor" style="margin-top:0">Your Majorship / Specialization</label>'
- +'<select id="dashMajor"><option value="">-- Not selected yet (Ask first) --</option>'+MAJ.map(function(m){return '<option value="'+esc(m)+'"'+(maj===m?' selected':'')+'>'+esc(m)+' ('+officialCount('Spec',m)+' items)</option>'}).join('')+'</select></div></div>'
+ +'<select id="dashMajor"><option value="">-- Not selected yet --</option>'+MAJ.map(function(m){return '<option value="'+esc(m)+'"'+(maj===m?' selected':'')+'>'+esc(m)+' ('+officialCount('Spec',m)+' items)</option>'}).join('')+'</select></div></div>'
 
- /* Full 3-Part Mock Board Exam Card */
+ +'<div class="quote-bar"><p>'+esc(qt.q)+'</p><span>&mdash; '+esc(qt.a)+'</span></div>'
+
  +'<section class="card board-banner card-elev" style="margin-bottom:1.1rem">'
  +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1.2rem;flex-wrap:wrap">'
  +'<div style="max-width:640px">'
- +'<span class="tag g">Full 3-Part Mock Board Exam • All Areas</span>'
+ +'<span class="tag g">Full 3-Part Mock Board Exam</span>'
  +'<h2 style="margin-top:.35rem">Complete Secondary LEPT Simulation ('+totalBoard+' Items)</h2>'
- +'<p style="margin:.4rem 0 .8rem">Simulates all three PRC board tests in sequence: <b>Part 1: Gen Ed</b> (150 items • 20%), <b>Part 2: Prof Ed</b> (150 items • 40%), and <b>Part 3: '+(maj?esc(maj):'Your Specialization')+'</b> ('+specCnt+' items • 40%). Computes your exact GWA and verifies the <b>75% average + 50% subject floor</b> rule.</p>'
+ +'<p style="margin:.4rem 0 .8rem">3-Part Board Sim: <b>Gen Ed (20%)</b> &bull; <b>Prof Ed (40%)</b> &bull; <b>'+(maj?esc(maj):'Specialization')+' (40%)</b>. Automatic 75% GWA &amp; 50% subject-floor verification.</p>'
  +'<div class="row" style="margin-top:.5rem">'
  +'<button class="btn btn-p" data-act="fullboard">Start Official Full Board ('+totalBoard+' items)</button>'
- +'<button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.3)" data-act="miniboard">Quick 3-Part Rehearsal (45 items)</button>'
+ +'<button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.28)" data-act="miniboard">Quick 3-Part Rehearsal (45 items)</button>'
  +'</div></div>'
- +'<div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.9rem 1rem;min-width:220px">'
- +'<div style="font-size:.8rem;color:#94A3B8;font-weight:700;text-transform:uppercase">Smart AI Bank</div>'
- +'<div class="stat mono" style="color:#fff;font-size:1.6rem">'+poolLen+'</div>'
- +'<div style="font-size:.82rem;color:#CBD5E1">Cached AI items (~18% reused in new sets for speed)</div>'
+ +'<div style="background:rgba(255,255,255,.06);border:1px solid rgba(45,212,191,.2);border-radius:12px;padding:.85rem 1rem;min-width:210px">'
+ +'<div style="font-size:.76rem;color:#5EEAD4;font-weight:700;text-transform:uppercase;letter-spacing:.04em">Shared AI Bank</div>'
+ +'<div class="stat mono" style="color:#fff;font-size:1.55rem">'+poolLen+'</div>'
+ +'<div style="font-size:.8rem;color:#B4CDCE">Cached unseen items ready</div>'
  +'</div></div></section>'
 
- /* Readiness + KPI Row */
  +'<div class="g2" style="margin-bottom:1rem">'
  +'<section class="card" style="display:flex;gap:1.1rem;align-items:center">'
- +'<svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Readiness '+(acc==null?'not available':acc+' percent')+'"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-(acc||0)/100))+'" transform="rotate(-90 65 65)"/><text x="65" y="72" text-anchor="middle" font-size="25" font-weight="800" fill="var(--hd)">'+(acc==null?'--':acc+'%')+'</text></svg>'
- +'<div><h3>Overall Readiness</h3><p style="margin:.25rem 0"><b>'+st+'</b><br><span class="muted">PRC Target: \u226575% GWA, \u226550% per subject</span></p>'+(w?'<span class="tag ro">Focus: '+esc(w.k)+' ('+Math.round(w.p*100)+'%)</span>':'')+'</div>'
+ +'<svg class="ring" viewBox="0 0 130 130" role="img" aria-label="Readiness '+(acc==null?'not available':acc+' percent')+'"><circle cx="65" cy="65" r="54" fill="none" stroke="var(--bd)" stroke-width="11"/><circle cx="65" cy="65" r="54" fill="none" stroke="'+col+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-(acc||0)/100))+'" transform="rotate(-90 65 65)"/><text x="65" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="var(--hd)">'+(acc==null?'--':acc+'%')+'</text></svg>'
+ +'<div><h3>Overall Readiness</h3><p style="margin:.25rem 0"><b>'+st+'</b><br><span class="muted">Goal: 75% GWA &bull; 50% Min</span></p>'+(w?'<span class="tag ro">Focus: '+esc(w.k)+' ('+Math.round(w.p*100)+'%)</span>':'')+'</div>'
  +'</section>'
  +'<div class="g2">'
  +'<div class="card"><div class="muted">Total XP</div><div class="stat mono">'+S.xp+'</div><span class="muted">Rank #'+ri2.rank+'</span></div>'
- +'<div class="card"><div class="muted">Study Streak</div><div class="stat mono">'+S.streak+'d \uD83D\uDD25</div><span class="muted">'+S.passed+'/'+S.exams+' mocks passed</span></div>'
+ +'<div class="card"><div class="muted">Study Streak</div><div class="stat mono">'+S.streak+'d</div><span class="muted">'+S.passed+'/'+S.exams+' mocks passed</span></div>'
  +'</div></div>'
 
  +'<section class="card" id="setup" style="margin-bottom:1rem"></section>'
@@ -1341,9 +874,8 @@ function renderDash(){
  +'</div></div>';
  renderSetup();countdown2();
 }
-function countdown2(){var el=$('#cdd');if(!el)return;if(!P.exam){el.textContent='Set your PRC exam date below to activate your countdown.';return}var n=Math.ceil((new Date(P.exam+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days remaining until your PRC LEPT exam.':'Exam date reached.'}
+function countdown2(){var el=$('#cdd');if(!el)return;if(!P.exam){el.textContent='Set your exam date & major below.';return}var n=Math.ceil((new Date(P.exam+'T00:00:00')-Date.now())/864e5);el.textContent=n>0?n+' days remaining until your PRC LEPT exam.':'Exam date reached.'}
 
-/* ---------- Exam-Day HUD & Quiz Renderer ---------- */
 function fmt(s){
   var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
   if(h>0)return h+':'+('0'+m).slice(-2)+':'+('0'+sec).slice(-2);
@@ -1367,22 +899,16 @@ function renderQ(){
  var un=Q.items.filter(function(x,i){return Q.ans[i]==null}).length;
  var pal=Q.items.map(function(x,i){return '<button class="pb'+(i===Q.i?' cur':'')+(Q.ans[i]!=null?' done':'')+(Q.flag[i]?' flg':'')+'" data-jump="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+(Q.flag[i]?'\u2691':'')+'</button>'}).join('');
  var bMeta=Q.boardMeta;
- var bState=Q.batchState;
  var secTag=bMeta
   ?'<span class="tag g">'+esc(bMeta.partLabel)+' ('+Math.round(bMeta.weight*100)+'%)</span>'
   :'<span class="tag in">'+esc(TRN[Q.track]||Q.track)+' ('+(TRW[Q.track]||'')+')</span>';
- var batchBadge=(bState&&bState.active)
-  ?'<span class="batch-pill"><span class="spin"></span> Loading batch '+(bState.done+1)+'/'+bState.total+' ('+Q.items.length+'/'+bState.target+' ready)</span>'
-  :'';
 
  $('#v-quiz').innerHTML=
-  /* Sticky Exam-Day HUD */
   '<div class="hud"><div class="wrap hud-row">'
   +'<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">'
   +'<button class="btn btn-o sm" data-act="exit">Exit</button>'
   +secTag
   +'<b class="mono" style="color:var(--hd)">Item '+(Q.i+1)+' / '+Q.items.length+'</b>'
-  +batchBadge
   +'</div>'
   +'<div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">'
   +toolbar()
@@ -1390,11 +916,10 @@ function renderQ(){
   +'</div></div>'
   +'<div class="wrap" style="margin-top:.55rem"><div class="prog"><i style="width:'+((Q.i+1)/Q.items.length*100)+'%"></i></div></div></div>'
 
-  /* Question & Palette Layout */
-  +'<div class="wrap" style="padding:1.2rem 1.2rem 4rem;max-width:960px">'
+  +'<div class="wrap" style="padding:1.2rem 1.2rem 4rem;max-width:940px">'
   +'<article class="card card-elev">'
   +'<div style="margin-bottom:.6rem"><span class="tag g">'+(it.rep?'Seen before':'Fresh')+'</span><span class="tag">'+esc(it.comp)+'</span><span class="tag">'+esc(it.diff)+'</span><span class="tag">'+esc(it.lvl)+'</span><span class="tag em">'+esc(it.mode)+'</span></div>'
-  +'<p style="color:var(--hd);font-weight:600;font-size:1.08rem;line-height:1.65">'+esc(it.q)+'</p>'
+  +'<p style="color:var(--hd);font-weight:600;font-size:1.06rem;line-height:1.68">'+esc(it.q)+'</p>'
   +'<div role="group" aria-label="Answer choices">'
   +it.o.map(function(o,i){
     var c='',s='';
@@ -1412,7 +937,7 @@ function renderQ(){
   +'<button class="btn btn-p" data-submit style="margin-left:auto">'+(bMeta&&bMeta.partNum<3?'Submit Part '+bMeta.partNum+' &amp; Continue':'Submit Exam')+(un?' ('+un+' unanswered)':'')+'</button>'
   +'</div>'
 
-  +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem"><b style="color:var(--hd)">Question Navigator ('+(Q.items.length-un)+'/'+Q.items.length+' answered)</b><span class="muted">Amber border = Flagged</span></div><div class="pal">'+pal+'</div></div>'
+  +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem"><b style="color:var(--hd)">Question Navigator ('+(Q.items.length-un)+'/'+Q.items.length+' answered)</b><span class="muted">Gold border = Flagged &middot; Shortcuts: A-D, Arrows, Enter</span></div><div class="pal">'+pal+'</div></div>'
   +'</div>';
  saveS();
 }
@@ -1433,7 +958,6 @@ function finish(){
  S.lastS={track:Q.track,mode:Q.mode,pct:Math.round(pct),d:today()};
  S.sess.unshift({d:today(),track:Q.track,mode:Q.mode,pct:Math.round(pct),n:n});S.sess=S.sess.slice(0,30);saveS();
 
- /* Check if inside a 3-Part Full Mock Board Exam */
  if(FBQ&&Q.boardMeta){
    var curPart=FBQ.parts[FBQ.partIdx];
    FBQ.results.push({label:curPart.label,track:curPart.track,weight:curPart.weight,c:c,n:n,pct:pct,floorOk:pct>=50});
@@ -1449,7 +973,6 @@ function finish(){
        +'</div></div>';
      return;
    }else{
-     /* Render Official 3-Part PRC Board Rating Report */
      var resList=FBQ.results;
      var gwa=resList.reduce(function(acc,r){return acc+r.pct*r.weight},0);
      var allFloors=resList.every(function(r){return r.floorOk});
@@ -1475,7 +998,6 @@ function finish(){
  +'<div class="card" style="margin-top:1rem"><h3>Breakdown by competency</h3>'+Object.keys(by).map(function(k){var b=by[k],p=Math.round(b.r/b.t*100);return '<p style="margin:.6rem 0 .2rem;color:var(--hd)"><b>'+esc(k)+'</b>: '+(p>=75?'\u2713':'\u2715')+' '+b.r+'/'+b.t+' ('+p+'%)</p><div class="prog"><i style="width:'+p+'%;background:'+(p>=75?'var(--em)':'var(--ro)')+'"></i></div>'}).join('')+'</div>'
  +'<h3 style="margin-top:1.2rem">Answer review</h3>'+Q.items.map(function(it,i){var a=Q.ans[i],ok=a===it.a;return '<details class="card" style="margin-bottom:.6rem"'+(ok?'':' open')+'><summary>'+(ok?'\u2713 Correct':'\u2715 Incorrect')+(Q.flag[i]?' \u2691':'')+' - Q'+(i+1)+': '+esc(it.q.slice(0,90))+'</summary><p>Your answer: <b>'+(a==null?'Skipped':'ABCD'[a]+'. '+esc(it.o[a]))+'</b><br>Correct: <b>'+'ABCD'[it.a]+'. '+esc(it.o[it.a])+'</b></p><p>'+esc(it.why)+'</p><b>Why each wrong option is tempting:</b><ul>'+it.o.map(function(o,j){return j===it.a?'':'<li><b>'+'ABCD'[j]+'.</b> '+esc(it.x[j])+'</li>'}).join('')+'</ul></details>'}).join('')+'</div>'}
 
-/* ---------- leaderboard ---------- */
 var BD={scope:'national',track:'GenEd',major:'All',per:'weekly'},PEERS=null;
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function peers(){if(PEERS)return PEERS;var r=rng(7),F=['Maria','Juan','Angelica','Carlo','Bea','Miguel','Kristine','Paolo','Jasmine','Rafael','Trixie','Dennis','Hazel','Joshua','Liza','Marco','Nica','Ramon','Sophia','Vince'],Ln=['Santos','Reyes','Cruz','Bautista','Garcia','Mendoza','Torres','Flores','Ramos','Aquino'];PEERS=[];
@@ -1492,7 +1014,7 @@ function tl(r){return r.track==='Spec'?'Majorship: '+(r.major||'General'):TRN[r.
 function renderBoard(){
  loadLB(BD.per);var L=rows(BD),top=L.slice(0,3),med=['m1','m2','m3'];
  var pod=[1,0,2].map(function(i){var r=top[i];if(!r)return '<div class="card">Open spot</div>';return '<div class="card p'+(i+1)+'"><span class="medal '+med[i]+'">#'+(i+1)+(i===0?' Gold':i===1?' Silver':' Bronze')+'</span><div style="margin:.5rem 0"><span class="av">'+esc(ini(r.name))+'</span></div><b style="color:var(--hd)">'+esc(r.name)+'</b>'+(r.ver?' \u2713':'')+'<div class="muted">'+esc(tl(r))+'</div><div class="muted">'+r.acc+'% accuracy</div><div class="stat mono">'+r.xp+' XP</div></div>'}).join('');
- var tb=L.slice(3,20).map(function(r,i){var mv=r.me?'-':r.mv>0?'<span class="up">\u25B2'+r.mv+'</span>':r.mv<0?'<span class="dn">\u25BC'+(-r.mv)+'</span>':'-';return '<tr'+(r.me?' class="me"':'')+'><td>#'+(i+4)+' '+mv+'</td><td><span class="av" style="width:1.8rem;height:1.8rem">'+esc(ini(r.name))+'</span> '+esc(r.name)+(r.ver?' \u2713':'')+(r.me?' (you)':'')+'</td><td>'+esc(tl(r))+'</td><td>'+r.passed+'</td><td>'+r.acc+'%</td><td>'+r.streak+'d \uD83D\uDD25</td><td><b>'+r.xp+'</b></td></tr>'}).join('');
+ var tb=L.slice(3,20).map(function(r,i){var mv=r.me?'-':r.mv>0?'<span class="up">\u25B2'+r.mv+'</span>':r.mv<0?'<span class="dn">\u25BC'+(-r.mv)+'</span>':'-';return '<tr'+(r.me?' class="me"':'')+'><td>#'+(i+4)+' '+mv+'</td><td><span class="av" style="width:1.8rem;height:1.8rem">'+esc(ini(r.name))+'</span> '+esc(r.name)+(r.ver?' \u2713':'')+(r.me?' (you)':'')+'</td><td>'+esc(tl(r))+'</td><td>'+r.passed+'</td><td>'+r.acc+'%</td><td>'+r.streak+'d</td><td><b>'+r.xp+'</b></td></tr>'}).join('');
  var me='';
  if(!U)me='<div class="mine">Log in to see your rank. <button class="btn btn-p sm" data-auth="signup">Start Reviewing Free</button></div>';
  else{var idx=L.findIndex(function(r){return r.me});if(idx<0)me='<div class="mine">You are not ranked in this filter.</div>';else{var rk=idx+1,xp=L[idx].xp;me='<div class="mine"><b>You are #'+rk+'</b> with '+xp+' XP.</div>'}}
@@ -1509,7 +1031,6 @@ async function syncNow(){if(!U||!U.fb||!S||!window.LEPT_FB)return;try{await wind
 function loadLB(per){var c=LB[per];if(!window.LEPT_FB||(c&&(c.loading||Date.now()-c.t<30000)))return;LB[per]={loading:true,t:Date.now(),ok:c&&c.ok,rows:c&&c.rows};window.LEPT_FB.topLB(per).then(function(r){LB[per]={ok:true,rows:r,t:Date.now()}}).catch(function(){LB[per]={ok:false,t:Date.now()}}).then(function(){if(!$('#v-board').hidden)renderBoard()})}
 function lbNote(){var c=LB[BD.per];return (c&&c.ok?'Live leaderboard of signed-in reviewees.':'Sample reviewees shown alongside your real XP.')}
 
-/* ---------- events ---------- */
 document.addEventListener('click',function(e){
  var t=e.target,c;if(uiClick(t,e))return;
  if((c=t.closest('[data-go]'))){e.preventDefault();var h=c.getAttribute('href');go(c.dataset.go);if(h&&h.length>1)setTimeout(function(){var n=$(h);if(n)n.scrollIntoView()},40);return}
@@ -1605,6 +1126,7 @@ document.addEventListener('keydown',function(e){
  if(!Q||Q.fin||$('#v-quiz').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  var k=e.key.toLowerCase(),n='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
  if(k.length===1&&n>=0){pick(n);return}
+ if(e.key==='Enter'&&Q.ans[Q.i]!=null&&Q.i<Q.items.length-1){e.preventDefault();nav(1);return}
  if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);else if(k==='f'){Q.flag[Q.i]=!Q.flag[Q.i];renderQ()}
 });
 
@@ -1620,7 +1142,7 @@ try{
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,sendPasswordResetEmail,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,signOut} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,query,orderBy,limit,getDocs} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-/* Web app config (public by design; access is controlled by Firebase Auth and Firestore rules). */
+
 const firebaseConfig={apiKey:'AIzaSyAyF4NliszDjnITYXXb3eMQM5PpA2pDBU4',authDomain:'lept-hub.firebaseapp.com',projectId:'lept-hub',storageBucket:'lept-hub.firebasestorage.app',messagingSenderId:'166399357416',appId:'1:166399357416:web:adb86da7786789e4c8745d',measurementId:'G-S0NKWJ35Z7'};
 try{
  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),LINK_KEY='lept_hub_v1_linkEmail';
