@@ -1,230 +1,188 @@
 /**
- * LEPT Hub — Interactive Board Exam UX Controller
- * Handles:
- * 1. Distractor Elimination (Right-click or slash button)
- * 2. Confidence Tagging (Sure vs. Guessing) + Misconception Analytics
- * 3. Keyboard Shortcuts (A-D / 1-4, F to flag, S for confidence, Enter to advance)
- * 4. "Drill Similar Competency" 1-click follow-up trigger
+ * LEPT Hub — Non-Destructive Interactive Exam UX Controller
+ * Tailored for original index.html (.opt, #v-quiz, body.dark)
  */
 (function () {
   const LETTERS = ["A", "B", "C", "D"];
 
   const uxState = {
-    eliminated: {},   // { [questionIndex]: Set<optionIndex> }
-    confidence: {},   // { [questionIndex]: 'sure' | 'guessing' }
-    currentIndex: 0
+    eliminated: {},
+    confidence: {}
   };
 
-  function getQuestionKey() {
-    const stemEl = document.querySelector("#question-stem, .question-text, [data-question-stem]");
-    return stemEl ? stemEl.textContent.trim().slice(0, 80) : `q_${uxState.currentIndex}`;
+  function getActiveStemKey() {
+    const stemEl = document.querySelector("#v-quiz article.card p");
+    return stemEl ? stemEl.textContent.trim().slice(0, 90) : "default_q";
   }
 
-  function getOptionButtons() {
-    return Array.from(document.querySelectorAll(".option-btn, [data-option-index]"));
-  }
+  function enhanceQuizView() {
+    const quizRoot = document.getElementById("v-quiz");
+    if (!quizRoot || quizRoot.hidden) return;
 
-  /* 1. Enhance Option Buttons with Strikethrough & Shortcut Badges */
-  function enhanceOptions() {
-    const qKey = getQuestionKey();
-    if (!uxState.eliminated[qKey]) uxState.eliminated[qKey] = new Set();
+    const opts = Array.from(quizRoot.querySelectorAll(".opt[data-opt]"));
+    if (opts.length > 0) {
+      const qKey = getActiveStemKey();
+      if (!uxState.eliminated[qKey]) uxState.eliminated[qKey] = new Set();
 
-    const options = getOptionButtons();
-    options.forEach((btn, idx) => {
-      if (btn.dataset.uxEnhanced === "true") return;
-      btn.dataset.uxEnhanced = "true";
+      opts.forEach((btn) => {
+        const idx = parseInt(btn.dataset.opt, 10);
+        if (btn.dataset.uxDone === "1") return;
+        btn.dataset.uxDone = "1";
 
-      const letter = LETTERS[idx] || String(idx + 1);
-      const rawText = btn.textContent.trim().replace(/^[A-D1-4][.)]\s*/, "");
+        const badge = btn.querySelector(".l");
+        const textSpan = btn.querySelector("span:not(.l)");
+        if (!badge || !textSpan) return;
 
-      btn.innerHTML = `
-        <span class="option-main">
-          <span class="option-kbd-hint">${letter}</span>
-          <span class="option-text">${rawText}</span>
-        </span>
-        <button type="button" class="eliminate-btn" title="Cross out distractor (Right-click)" aria-label="Cross out option ${letter}">
-          <i class="fa-solid fa-eye-slash"></i>
-        </button>
-      `;
+        textSpan.classList.add("opt-text-body");
 
-      const elimBtn = btn.querySelector(".eliminate-btn");
+        const wrap = document.createElement("span");
+        wrap.className = "opt-content-wrap";
+        wrap.appendChild(badge);
+        wrap.appendChild(textSpan);
+        btn.innerHTML = "";
+        btn.appendChild(wrap);
 
-      const toggleEliminate = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        const elimBtn = document.createElement("button");
+        elimBtn.type = "button";
+        elimBtn.className = "eliminate-btn";
+        elimBtn.title = "Cross out distractor (or Right-click option)";
+        elimBtn.setAttribute("aria-label", `Strike out option ${LETTERS[idx] || idx + 1}`);
+        elimBtn.textContent = "\u2715";
+
+        const toggleStrike = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (btn.disabled) return;
+          if (uxState.eliminated[qKey].has(idx)) {
+            uxState.eliminated[qKey].delete(idx);
+            btn.classList.remove("eliminated");
+          } else {
+            uxState.eliminated[qKey].add(idx);
+            btn.classList.add("eliminated");
+          }
+        };
+
+        btn.addEventListener("contextmenu", toggleStrike);
+        elimBtn.addEventListener("click", toggleStrike);
+
+        btn.addEventListener("click", () => {
+          if (uxState.eliminated[qKey].has(idx)) {
+            uxState.eliminated[qKey].delete(idx);
+            btn.classList.remove("eliminated");
+          }
+        });
+
         if (uxState.eliminated[qKey].has(idx)) {
-          uxState.eliminated[qKey].delete(idx);
-          btn.classList.remove("eliminated");
-        } else {
-          uxState.eliminated[qKey].add(idx);
           btn.classList.add("eliminated");
         }
-      };
 
-      // Right-click anywhere on the option crosses it out
-      btn.addEventListener("contextmenu", toggleEliminate);
-      // Tapping the slash icon also crosses it out (mobile friendly)
-      elimBtn.addEventListener("click", toggleEliminate);
-
-      // Selecting an eliminated option automatically un-eliminates it
-      btn.addEventListener("click", () => {
-        if (uxState.eliminated[qKey].has(idx)) {
-          uxState.eliminated[qKey].delete(idx);
-          btn.classList.remove("eliminated");
-        }
+        btn.appendChild(elimBtn);
       });
 
-      if (uxState.eliminated[qKey].has(idx)) {
-        btn.classList.add("eliminated");
+      const optGroup = opts[0].parentElement;
+      if (optGroup && !quizRoot.querySelector("#lept-conf-bar")) {
+        const currentConf = uxState.confidence[qKey] || "sure";
+        uxState.confidence[qKey] = currentConf;
+
+        const bar = document.createElement("div");
+        bar.id = "lept-conf-bar";
+        bar.className = "confidence-bar";
+        bar.innerHTML = `
+          <div style="display:flex;align-items:center;gap:0.55rem;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--hd);">Confidence:</span>
+            <div class="confidence-pills">
+              <button type="button" class="conf-pill ${currentConf === "sure" ? "active" : ""}" data-conf="sure">\u25CE Sure</button>
+              <button type="button" class="conf-pill ${currentConf === "guessing" ? "active" : ""}" data-conf="guessing">\u2684 Guessing</button>
+            </div>
+          </div>
+          <div class="kbd-legend">
+            <span><kbd>A–D</kbd> Select</span>
+            <span><kbd>Right-Click</kbd> Cross out</span>
+            <span><kbd>S</kbd> Sure/Guess</span>
+            <span><kbd>F</kbd> Flag</span>
+            <span><kbd>\u2190/\u2192</kbd> Navigate</span>
+          </div>
+        `;
+
+        bar.querySelectorAll(".conf-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const val = pill.dataset.conf;
+            uxState.confidence[getActiveStemKey()] = val;
+            bar.querySelectorAll(".conf-pill").forEach((p) => p.classList.toggle("active", p === pill));
+          });
+        });
+
+        optGroup.insertAdjacentElement("afterend", bar);
       }
-    });
 
-    injectConfidenceBar(qKey);
-  }
-
-  /* 2. Inject Confidence Toggle (Sure vs. Guessing) + Keyboard Legend */
-  function injectConfidenceBar(qKey) {
-    const optionsContainer = getOptionButtons()[0]?.parentElement;
-    if (!optionsContainer || document.getElementById("lept-confidence-bar")) return;
-
-    const currentConf = uxState.confidence[qKey] || "sure";
-    uxState.confidence[qKey] = currentConf;
-
-    const bar = document.createElement("div");
-    bar.id = "lept-confidence-bar";
-    bar.className = "confidence-bar";
-    bar.innerHTML = `
-      <div style="display:flex;align-items:center;gap:0.5rem;">
-        <span style="font-size:0.8rem;font-weight:600;color:#334155;">Confidence:</span>
-        <div class="confidence-pills">
-          <button type="button" class="conf-pill ${currentConf === "sure" ? "active" : ""}" data-conf="sure">
-            <i class="fa-solid fa-bullseye"></i> Sure
-          </button>
-          <button type="button" class="conf-pill ${currentConf === "guessing" ? "active" : ""}" data-conf="guessing">
-            <i class="fa-solid fa-dice"></i> Guessing
-          </button>
-        </div>
-      </div>
-      <div class="kbd-legend">
-        <span><kbd>A-D</kbd> Answer</span>
-        <span><kbd>Right-Click</kbd> Eliminate</span>
-        <span><kbd>S</kbd> Confidence</span>
-        <span><kbd>F</kbd> Flag</span>
-        <span><kbd>Enter</kbd> Next</span>
-      </div>
-    `;
-
-    bar.querySelectorAll(".conf-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const val = pill.dataset.conf;
-        uxState.confidence[getQuestionKey()] = val;
-        bar.querySelectorAll(".conf-pill").forEach((p) => p.classList.toggle("active", p === pill));
-      });
-    });
-
-    optionsContainer.insertAdjacentElement("afterend", bar);
-  }
-
-  /* 3. Keyboard-First Navigation */
-  document.addEventListener("keydown", (e) => {
-    const tag = document.activeElement?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-    const key = e.key.toUpperCase();
-    const options = getOptionButtons();
-
-    // Select A-D or 1-4
-    const letterIdx = LETTERS.indexOf(key);
-    const numIdx = ["1", "2", "3", "4"].indexOf(key);
-    const targetIdx = letterIdx !== -1 ? letterIdx : numIdx;
-
-    if (targetIdx !== -1 && options[targetIdx]) {
-      e.preventDefault();
-      options[targetIdx].click();
-      return;
-    }
-
-    // Toggle Sure / Guessing with 'S'
-    if (key === "S") {
-      const inactivePill = document.querySelector(".conf-pill:not(.active)");
-      if (inactivePill) {
-        e.preventDefault();
-        inactivePill.click();
-      }
-      return;
-    }
-
-    // Flag question with 'F'
-    if (key === "F") {
-      const flagBtn = document.querySelector("#btn-flag, [data-action='flag'], .flag-btn");
-      if (flagBtn) {
-        e.preventDefault();
-        flagBtn.click();
-      }
-      return;
-    }
-
-    // Advance / Submit with 'Enter'
-    if (e.key === "Enter") {
-      const nextBtn = document.querySelector("#btn-next, #btn-check, [data-action='next']");
-      if (nextBtn && !nextBtn.disabled) {
-        e.preventDefault();
-        nextBtn.click();
+      const navBtn = quizRoot.querySelector("[data-nav]");
+      if (navBtn && navBtn.parentElement) {
+        navBtn.parentElement.classList.add("quiz-action-bar");
       }
     }
-  });
 
-  /* 4. Observe DOM Changes When Questions Re-Render */
-  const observer = new MutationObserver(() => {
-    if (getOptionButtons().length > 0) {
-      enhanceOptions();
-    }
-  });
-
-  document.addEventListener("DOMContentLoaded", () => {
-    observer.observe(document.body, { childList: true, subtree: true });
-    enhanceOptions();
-  });
-
-  // Expose confidence data so your existing results summary can read it
-  window.LeptUX = {
-    getState: () => uxState,
-    reset: () => {
-      uxState.eliminated = {};
-      uxState.confidence = {};
-      uxState.currentIndex = 0;
-    },
-    renderConfidenceSummary: (items, userAnswers) => {
+    const summaryDetails = quizRoot.querySelectorAll("details.card");
+    const resultsHeaderCard = quizRoot.querySelector(".card.card-elev");
+    if (summaryDetails.length > 0 && resultsHeaderCard && !quizRoot.querySelector("#lept-conf-summary")) {
       let mastered = 0;
       let lucky = 0;
       let misconceptions = 0;
 
-      items.forEach((item, idx) => {
-        const key = (item.question || "").trim().slice(0, 80) || `q_${idx}`;
-        const conf = uxState.confidence[key] || "sure";
-        const isCorrect = userAnswers[idx] === item.answerIndex;
+      summaryDetails.forEach((det) => {
+        const sumText = det.querySelector("summary")?.textContent || "";
+        const isCorrect = sumText.includes("\u2713 Correct");
+        const stemMatch = sumText.split(/-\s*Q\d+:\s*/)[1] || "";
+        const key = Object.keys(uxState.confidence).find((k) => stemMatch && k.startsWith(stemMatch.slice(0, 40)));
+        const conf = key ? uxState.confidence[key] : "sure";
 
         if (isCorrect && conf === "sure") mastered++;
         else if (isCorrect && conf === "guessing") lucky++;
         else if (!isCorrect && conf === "sure") misconceptions++;
       });
 
-      return `
-        <div class="confidence-grid">
-          <div class="conf-stat-card mastered">
-            <div style="font-size:1.35rem;font-weight:800;color:#059669;">${mastered}</div>
-            <div style="font-size:0.78rem;font-weight:600;color:#334155;">Mastered (Sure & Right)</div>
-          </div>
-          <div class="conf-stat-card lucky">
-            <div style="font-size:1.35rem;font-weight:800;color:#d97706;">${lucky}</div>
-            <div style="font-size:0.78rem;font-weight:600;color:#334155;">Lucky Guesses (Review)</div>
-          </div>
-          <div class="conf-stat-card misconception">
-            <div style="font-size:1.35rem;font-weight:800;color:#dc2626;">${misconceptions}</div>
-            <div style="font-size:0.78rem;font-weight:600;color:#334155;">Misconceptions (Sure & Wrong)</div>
-          </div>
+      const grid = document.createElement("div");
+      grid.id = "lept-conf-summary";
+      grid.className = "confidence-grid";
+      grid.innerHTML = `
+        <div class="conf-stat-card mastered">
+          <div class="stat mono" style="font-size:1.45rem;color:var(--em)">${mastered}</div>
+          <div class="muted" style="font-weight:700">Mastered (Sure &amp; Right)</div>
+        </div>
+        <div class="conf-stat-card lucky">
+          <div class="stat mono" style="font-size:1.45rem;color:var(--amber)">${lucky}</div>
+          <div class="muted" style="font-weight:700">Lucky Guesses (Review)</div>
+        </div>
+        <div class="conf-stat-card misconception">
+          <div class="stat mono" style="font-size:1.45rem;color:var(--ro)">${misconceptions}</div>
+          <div class="muted" style="font-weight:700">Misconceptions (Sure &amp; Wrong)</div>
         </div>
       `;
+
+      const actionRow = resultsHeaderCard.querySelector("div[style*='justify-content:center']");
+      if (actionRow) {
+        actionRow.insertAdjacentElement("beforebegin", grid);
+      }
     }
-  };
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key.toLowerCase() === "s") {
+      const inactivePill = document.querySelector("#lept-conf-bar .conf-pill:not(.active)");
+      if (inactivePill) {
+        e.preventDefault();
+        inactivePill.click();
+      }
+    }
+  });
+
+  const observer = new MutationObserver(() => enhanceQuizView());
+  document.addEventListener("DOMContentLoaded", () => {
+    const quizRoot = document.getElementById("v-quiz");
+    if (quizRoot) {
+      observer.observe(quizRoot, { childList: true, subtree: true, attributes: true });
+      enhanceQuizView();
+    }
+  });
 })();
