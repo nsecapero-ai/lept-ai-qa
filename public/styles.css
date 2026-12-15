@@ -1,58 +1,33 @@
 /* =========================================================
-   LEPT HUB — INTERACTIVE EXAM UX UPGRADES
+   LEPT HUB — THEME-AWARE INTERACTIVE UX & MOBILE POLISH
    ========================================================= */
 
-/* Option Row Layout with Eliminate Button */
-.option-btn {
-  display: flex;
+#v-quiz .opt {
+  position: relative;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  position: relative;
-  transition: transform 0.12s ease, opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.12s ease, opacity 0.18s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.option-main {
+#v-quiz .opt-content-wrap {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.8rem;
   flex: 1;
   text-align: left;
 }
 
-.option-kbd-hint {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  flex-shrink: 0;
-}
-
-.option-btn.selected .option-kbd-hint {
-  background: #059669;
-  color: #ffffff;
-  border-color: #059669;
-}
-
-/* Distractor Strikethrough State */
-.option-btn.eliminated {
-  opacity: 0.48;
-  background: #f8fafc;
+#v-quiz .opt.eliminated {
+  opacity: 0.45;
   border-style: dashed;
+  background: var(--card2);
 }
 
-.option-btn.eliminated .option-text {
+#v-quiz .opt.eliminated .opt-text-body {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
-  text-decoration-color: #94a3b8;
-  color: #64748b;
+  text-decoration-color: var(--tx);
 }
 
 .eliminate-btn {
@@ -61,137 +36,129 @@
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border-radius: 0.5rem;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #94a3b8;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--card2);
+  color: var(--tx);
+  font-size: 0.85rem;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
 .eliminate-btn:hover {
-  background: #fee2e2;
-  color: #dc2626;
-  border-color: #fecaca;
+  border-color: var(--ro);
+  background: var(--rob);
+  color: var(--ro);
 }
 
-.option-btn.eliminated .eliminate-btn {
-  background: #fee2e2;
-  color: #dc2626;
+#v-quiz .opt.eliminated .eliminate-btn {
+  border-color: var(--ro);
+  background: var(--rob);
+  color: var(--ro);
 }
 
-/* Confidence Toggle Bar (Drill Mode) */
 .confidence-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1rem;
-  padding: 0.65rem 0.9rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
+  margin-top: 0.95rem;
+  padding: 0.7rem 0.95rem;
+  background: var(--card2);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
 }
 
 .confidence-pills {
   display: inline-flex;
-  background: #e2e8f0;
+  background: var(--bg);
+  border: 1px solid var(--bd);
   padding: 0.2rem;
-  border-radius: 0.55rem;
-  gap: 0.2rem;
+  border-radius: 9px;
+  gap: 0.25rem;
 }
 
 .conf-pill {
   border: none;
   background: transparent;
-  padding: 0.35rem 0.8rem;
-  border-radius: 0.42rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #475569;
+  padding: 0.35rem 0.85rem;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tx);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .conf-pill.active[data-conf="sure"] {
-  background: #059669;
+  background: var(--em);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .conf-pill.active[data-conf="guessing"] {
-  background: #d97706;
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  background: var(--amber);
+  color: #0B1120;
 }
 
-/* Confidence Breakdown Cards on Results Screen */
+.kbd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--tx);
+}
+
+.kbd-legend kbd {
+  background: var(--card);
+  border: 1px solid var(--bd2);
+  border-radius: 5px;
+  padding: 0.08rem 0.38rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--hd);
+}
+
 .confidence-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
   margin: 1rem 0;
-}
-
-.conf-stat-card {
-  padding: 0.85rem;
-  border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
   text-align: center;
 }
 
-.conf-stat-card.mastered { border-left: 4px solid #059669; }
-.conf-stat-card.lucky { border-left: 4px solid #d97706; }
-.conf-stat-card.misconception { border-left: 4px solid #dc2626; }
-
-/* Keyboard Shortcut Legend */
-.kbd-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  font-size: 0.75rem;
-  color: #64748b;
-  margin-top: 0.75rem;
+.conf-stat-card {
+  padding: 0.9rem;
+  border-radius: 13px;
+  border: 1px solid var(--bd);
+  background: var(--card2);
 }
 
-.kbd-legend kbd {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  padding: 0.1rem 0.35rem;
-  font-family: monospace;
-  font-size: 0.72rem;
-  color: #334155;
-}
+.conf-stat-card.mastered { border-left: 4px solid var(--em); }
+.conf-stat-card.lucky { border-left: 4px solid var(--amber); }
+.conf-stat-card.misconception { border-left: 4px solid var(--ro); }
 
-/* Sticky Mobile Thumb-Zone Action Bar */
-@media (max-width: 768px) {
-  .quiz-nav-actions {
+@media (max-width: 840px) {
+  #v-quiz .quiz-action-bar {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 50;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid #e2e8f0;
-    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    z-index: 32;
+    background: var(--card);
+    border-top: 1px solid var(--bd);
+    padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom));
+    margin: 0 !important;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.15);
   }
 
-  .quiz-nav-actions button {
+  #v-quiz .quiz-action-bar .btn {
     flex: 1;
-    min-height: 2.75rem;
-  }
-
-  #quiz-stage {
-    padding-bottom: 5.5rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.84rem;
   }
 
   .confidence-grid {
